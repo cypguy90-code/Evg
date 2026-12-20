@@ -1,0 +1,58 @@
+
+#navBackPill{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:45;display:none;align-items:center;gap:4px;min-height:44px;padding:0 15px 0 9px;border-radius:999px;background:#19152af2;color:#fff;border:1px solid #ffffff2e;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;font-weight:800;box-shadow:0 6px 22px #0009;touch-action:manipulation}
+#navBackPill.on{display:flex}
+#navBackPill svg{width:20px;height:20px;flex-shrink:0;color:#70f0d6}
+.tab-panel:focus{outline:none}
+body.teaser-active #navBackPill,body.f-driving #navBackPill{display:none!important}
+/* v7 : bouton central « Sur place », barre compacte, recherche, boutons flottants retirés */
+.permanent-floating-btn{display:none!important}
+#navTop{position:fixed;top:0;left:0;right:0;z-index:44;display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:#100b1cf5;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #ffffff1f;transform:translateY(-110%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+#navTop.on{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s}
+#navTop button{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1a;color:#fff;font-size:13px;font-weight:800;flex-shrink:0}
+#navTop svg{width:21px;height:21px;flex-shrink:0}
+#navTop #ntBack svg{color:#70f0d6}#navTop #ntWho svg{color:#56e8da;width:17px}
+#navTop .ntBolt svg,.ntBolt svg{color:#ffd166}
+#ntTitle{flex:1;min-width:0;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ntName{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crewbar .ntIcon{width:42px;min-width:42px;padding:0;justify-content:center}
+body:has(#whoModal) #navTop{display:none}
+body.teaser-active #navTop,body.f-driving #navTop{display:none!important}
+@media(max-width:360px){#ntName{display:none}#navTop{gap:4px;padding-left:6px;padding-right:6px}}
+@media(prefers-reduced-motion:reduce){#navTop,#navTop.on{transition:none}}
+#gsearch{margin:calc(10px + env(safe-area-inset-top)) auto auto!important}
+#gsInput{width:100%;min-height:50px;border-radius:14px;background:#0f0b1c;border:1px solid #ffffff2e;color:#fff;padding:0 14px;font-size:16px;-webkit-appearance:none;appearance:none}
+#gsInput:focus-visible{outline:2px solid #61ffef;outline-offset:1px}
+#gsOut{margin-top:6px;max-height:50dvh;overflow:auto;overscroll-behavior:contain}
+.gsLabel{margin:12px 2px 0;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#b9b2d9}
+.gsRow{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin-top:6px;padding:8px 12px;border-radius:14px;background:#1b172b;border:1px solid #ffffff12;color:#fff;text-align:left;transition:background .16s}
+.gsRow:hover,.gsRow:focus-visible{background:#412f52}
+.gsRow.gsPlayed{background:#ff338530;border-color:#ff74ae}
+.gsIco{width:28px;font-size:20px;text-align:center;flex-shrink:0}
+.gsTx{flex:1;min-width:0}
+.gsTx b{display:block;font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gsTx small{display:block;font-size:12px;color:#b9b2d9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gsGo{font-size:22px;color:#a791c9}
+.gsEmpty{margin:18px 4px;color:#b9b2d9;font-size:14px}
+.tools .gsOpen{grid-column:1/-1;justify-content:flex-start;padding:0 16px;color:#cbc4e0!important}
+.tools button .ntBadge{font-style:normal;font-size:12px;font-weight:900;padding:2px 8px;border-radius:99px;background:#00000066;color:#7ce6ff}
+
+/* v8 : barre à 6 entrées (Actions visible en permanence) */
+nav.evg-nav[aria-label]{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+nav.evg-nav .mobile-tab-btn span{font-size:9.5px!important;white-space:nowrap}
+nav.evg-nav [data-tab=map] svg{width:21px!important;height:21px!important;margin-top:0!important;background:none!important;color:inherit!important;padding:0!important;border-radius:0!important;fill:none!important}
+nav.evg-nav [data-tab=fast] svg{width:34px;height:34px;margin-top:-13px;border-radius:12px;background:#ffd16b;color:#180f26;padding:6px;fill:currentColor}
+nav.evg-nav [data-tab=fast]{color:#ffd16b}
+/* menu : onglets et sous-onglets */
+.smTree{display:flex;flex-direction:column;gap:10px}
+.smSearch{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 16px;border-radius:14px;background:#282039;border:1px solid #ffffff12;color:#cbc4e0;font-size:14px;font-weight:800}
+.smSearch svg{width:20px;height:20px;color:#58eadb}
+.smTab{border-radius:16px;background:#1b172b;border:1px solid #ffffff12;padding:6px 6px 10px}
+.smHead{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 10px;border-radius:12px;color:#fff;font-size:15px;text-align:left}
+.smHead b{flex:1;font-weight:900}
+.smHead i{font-style:normal;font-size:22px;color:#a791c9}
+.smIco{width:26px;text-align:center;font-size:18px}
+.smHead.on{background:#ff338520;color:#ff74ae}
+.smSubs{display:flex;flex-wrap:wrap;gap:6px;padding:2px 8px 0 44px}
+.smChip{min-height:38px;padding:0 13px;border-radius:99px;background:#ffffff0f;border:1px solid #ffffff1a;color:#e4def2;font-size:13px;font-weight:700}
+.smChip:hover,.smHead:hover{background:#412f52}
+.smApp{margin-top:18px!important}

@@ -1,0 +1,52 @@
+
+.funSheet{padding:0;width:min(96vw,440px);max-height:92dvh;border-radius:28px;border:2px solid #ff86b466;background:#110c20;color:#fff;overflow:hidden}
+.funSheet[open]{display:flex;flex-direction:column}
+.fsHead{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(110deg,#4b1847,#1d1532 60%,#102a3d);border-bottom:1px solid #ffffff18}
+.fsHead img{height:30px;width:auto;max-width:70%;filter:drop-shadow(0 0 10px rgba(255,42,133,.6))}
+.fsHead button{margin-left:auto;min-width:42px;min-height:42px;border-radius:12px;background:#ffffff14;color:#fff;font:900 16px system-ui}
+.fsBody{flex:1;overflow-y:auto;padding:14px;overscroll-behavior:contain;background:radial-gradient(circle at 15% 0,#2a1646 0,transparent 55%),#110c20}
+.fsBody p{font:600 14px/1.45 system-ui;color:#eee4fb;margin:0 0 10px}
+.fsBody h3{font:900 18px/1.25 system-ui;color:#fff;margin:4px 0 12px}
+.fsSmall{font:900 10px system-ui;letter-spacing:.12em;color:#7dffe6;text-transform:uppercase}
+.fsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+.fsGrid button{min-height:42px;border-radius:12px;background:#2a1f3e;border:1px solid #ffffff22;color:#fff;font:800 12px system-ui;padding:4px}
+.fsGrid button[aria-pressed=true]{background:#ffda69;color:#24122c;border-color:#ffda69}
+.fsAns{display:grid;gap:8px}
+.fsAns button{min-height:50px;border-radius:15px;padding:10px 13px;text-align:left;font:800 14.5px/1.3 system-ui;background:#1f2b4a;color:#fff;border:1px solid #58fff244}
+.fsAns button.ok{background:#127a52;border-color:#43ffbe}
+.fsAns button.ko{background:#7a1d3a;border-color:#ff6b8f}
+.fsAns button:disabled{opacity:1}
+.fsMain{width:100%;min-height:50px;border-radius:15px;background:#ffda69;color:#24122c;font:900 15px system-ui;margin-top:10px}
+.fsGhost{width:100%;min-height:46px;border-radius:15px;background:#2a1f3e;color:#fff;border:1px solid #ffffff22;font:800 14px system-ui;margin-top:8px}
+.fsTimer{height:8px;border-radius:9px;background:#3a2a4f;overflow:hidden;margin:6px 0 12px}
+.fsTimer i{display:block;height:100%;background:linear-gradient(90deg,#43ffbe,#ffd166,#ff2a85);width:100%}
+.fsTurn{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.fsTurn b{font:900 15px system-ui;color:#ffd166}
+.fsReact{margin-top:12px;padding:11px 13px;border-radius:15px;background:#2a1c3f;font:700 14px/1.4 system-ui;animation:fsIn .25s ease-out both}
+.fsReact small{display:block;font:900 10px system-ui;color:#ff9cc4;letter-spacing:.06em;margin-bottom:2px}
+.fsStamp{display:block;text-align:center;font:400 clamp(30px,9vw,42px)/1 'EVG Pricedown','Pricedown','Pricedown','Bebas Neue',Impact,sans-serif;margin:10px 0 0;text-shadow:3px 3px 0 #000;animation:fsStamp .35s ease-out both}
+.fsStamp.ok{color:#43ffbe}.fsStamp.ko{color:#ff3d6e}
+.fsStampImg{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0 0;animation:fsStamp .35s ease-out both}
+.fsStampImg img{height:44px;width:auto;max-width:80%}
+.fsStampImg b{font:900 22px system-ui;color:#43ffbe;text-shadow:2px 2px 0 #000}
+.fsPod{display:grid;gap:8px;margin:8px 0}
+.fsPod div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#1d1532;border:1px solid #ffffff18}
+.fsPod div:first-child{border-color:#ffd166;background:#3a2a14}
+.fsPod b{font:900 22px system-ui;width:34px;text-align:center}
+.fsPod span{flex:1;font:800 15px system-ui}
+.fsPod em{font:900 14px system-ui;font-style:normal;color:#ffd166}
+.fsPod small{display:block;font:700 11px system-ui;color:#cfc4ea}
+.exBubble{margin:8px 0 14px;padding:14px 15px;border-radius:20px 20px 20px 6px;background:linear-gradient(135deg,#0f6e74,#164a7a);font:700 16px/1.45 system-ui;color:#fff;min-height:96px;animation:fsIn .25s ease-out both}
+.exBubble small{display:block;font:900 10px system-ui;letter-spacing:.06em;color:#c6fff6;margin-bottom:4px}
+.exVerdict{font:800 13px system-ui;color:#ffd166;text-align:center;margin:0 0 6px}
+.exRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exRow .fsGhost{margin-top:0}
+#funDuo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+#funDuo button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 12px;border-radius:16px;text-align:left;color:#fff;border:1px solid #58fff244;background:linear-gradient(140deg,#123150,#231932 70%)}
+#funDuo button+button{border-color:#ffd16655;background:linear-gradient(140deg,#4a2a14,#231932 70%)}
+#funDuo i{font-style:normal;font-size:24px;line-height:1}
+#funDuo b{font:900 14px system-ui}
+#funDuo span{font:600 11.5px/1.3 system-ui;color:#e6dcf7}
+@keyframes fsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fsStamp{0%{opacity:0;transform:scale(1.6) rotate(-6deg)}100%{opacity:1;transform:rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.fsReact,.fsStamp,.exBubble{animation:none}}

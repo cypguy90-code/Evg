@@ -1,0 +1,160 @@
+
+/* Un seul accès au menu : le bouton Menu de la navigation. Les ☰ d'en-tête disparaissent. */
+.crewbar button[onclick*="panel('more')"],#ntMenu{display:none!important}
+/* La navigation : 5 entrées égales, cibles de 48 px. */
+.evg-nav .mobile-tab-btn{min-height:48px}
+.evg-nav .mobile-tab-btn[data-tab="menu"][aria-expanded="true"]{color:#fff}
+/* Sortir : un sélecteur clair entre Lieux & soirées et Sur place. */
+.vzSeg{display:flex;gap:6px;padding:5px;margin:0 0 14px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff1a}
+.vzSeg button{flex:1;min-height:44px;border-radius:14px;font-weight:800;font-size:14px;color:#cbd5e1;display:flex;align-items:center;justify-content:center;gap:6px}
+.vzSeg button[aria-selected="true"]{background:#ff2a8a;color:#fff;box-shadow:0 0 18px #ff2a8a66}
+/* En-tête de page commun (Budget), même allure que Jouer. */
+.vzHead{padding:18px 20px;border-radius:24px;background:linear-gradient(135deg,#1d1436,#14102a);border:1px solid #ffffff1f}
+.vzHead small{display:block;font-size:11px;font-weight:900;letter-spacing:.18em;color:#ffd166}
+.vzHead h2{margin:4px 0 2px;font-size:30px;line-height:1.1;color:#fff;font-weight:700}
+.vzHead p{font-size:14px;color:#cbd5e1}
+/* Most Wanted : étoiles de notation assez grandes pour le doigt. */
+button[onclick^="setWantedStars"]{min-width:40px;min-height:40px}
+/* Jouer : un seul titre de page. */
+#spZone .sp-hero{display:none!important}
+/* La bulle Thomas / Ambre seulement sur l'accueil du QG (plus de répétition sur chaque page). */
+.tab-panel:not(#tab-qg) .couple11,#tab-qg .subview .couple11,dialog .couple11{display:none!important}
+/* Instantané (ex-Actions rapides) en haut du Menu. */
+.vzInstant{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 12px}
+.vzInstant button{min-height:52px;padding:0 6px;text-align:center;line-height:1.15;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1a;color:#fff;font-weight:800;font-size:14px}
+.vzInstant svg{width:20px;height:20px}
+.vzInstantLabel{margin:6px 2px 4px;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#94a3b8}
+/* Cibles tactiles : jamais moins de 44 px. */
+.sp-chip,.dos-lvl,.smChip,.smSub,.smToggle,.v13-secondary{min-height:44px}
+.dos-lvl{min-width:44px}
+#tab-qg button[onclick="drawRandomPredictionToast()"]{min-height:44px}
+
+/* Tablette et ordinateur : les grilles respirent, le contenu reste lisible. */
+@media (min-width:768px){
+  .vzSeg{max-width:520px}
+}
+@media (prefers-reduced-motion:reduce){.vzSeg button{transition:none}}
+/* ===================== V17 · Dock du bas et barre du haut ===================== */
+/* Dock : collé en bas, pleine largeur, liseré néon sang-et-or → cyan, Jouer au centre en gros bouton. */
+nav.evg-nav.evg-nav[aria-label]{left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;top:auto!important;bottom:0!important;
+  border-radius:24px 24px 0 0!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;gap:0!important;
+  background:linear-gradient(180deg,#1c1531f5 0%,#0d0a18fc 100%)!important;border:0!important;border-top:1px solid #ffffff14!important;
+  box-shadow:0 -12px 32px #05020ecc!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:end;overflow:visible}
+nav.evg-nav.evg-nav[aria-label]::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff2a85,#ffd166 50%,#58fff2);opacity:.75}
+nav.evg-nav.evg-nav .mobile-tab-btn{position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;
+  min-height:58px!important;min-width:0!important;padding:6px 0 4px!important;margin:0!important;border-radius:16px!important;background:none!important;box-shadow:none!important;border:0!important;
+  color:#9a92b6!important;font:800 11px/1 system-ui,-apple-system,sans-serif!important;letter-spacing:.01em;transition:color .15s}
+nav.evg-nav.evg-nav .mobile-tab-btn svg{display:block!important;width:24px!important;height:24px!important;margin:0!important;padding:0!important;background:none!important;border-radius:0!important;fill:none!important;color:inherit!important;transition:transform .15s}
+nav.evg-nav.evg-nav .mobile-tab-btn span{font-size:11px!important;font-weight:800!important;white-space:nowrap!important;letter-spacing:.01em!important}
+nav.evg-nav.evg-nav .mobile-tab-btn:hover{background:none!important;color:#fff!important}
+nav.evg-nav.evg-nav .mobile-tab-btn[aria-current=page]{color:#fff!important}
+nav.evg-nav.evg-nav .mobile-tab-btn[aria-current=page] svg{color:#ffd166!important;transform:translateY(-1px);filter:drop-shadow(0 0 6px #ffd16699)}
+nav.evg-nav.evg-nav .mobile-tab-btn[aria-current=page]::after{content:"";position:absolute;top:1px;left:50%;width:18px;height:3px;margin-left:-9px;border-radius:3px;background:#ff2a85;box-shadow:0 0 10px #ff2a85}
+/* Jouer : le bouton central, rond, surélevé, toujours visible. */
+nav.evg-nav.evg-nav .mobile-tab-btn[data-tab=challenges] svg{width:56px!important;height:56px!important;padding:14px!important;margin-top:-26px!important;border-radius:50%!important;
+  background:radial-gradient(circle at 35% 30%,#ff5aa5,#ff2a85 45%,#c2185b)!important;color:#fff!important;box-shadow:0 0 0 5px #120d22,0 8px 22px #ff2a8580,0 0 24px #ff2a8555!important;filter:none!important}
+nav.evg-nav.evg-nav .mobile-tab-btn[data-tab=challenges][aria-current=page] svg{background:radial-gradient(circle at 35% 30%,#ffe08a,#ffd166 45%,#f2a400)!important;color:#1a1026!important;box-shadow:0 0 0 5px #120d22,0 8px 22px #ffd16680,0 0 26px #ffd16666!important}
+nav.evg-nav.evg-nav .mobile-tab-btn[data-tab=challenges]::after{display:none}
+nav.evg-nav.evg-nav .mobile-tab-btn[data-tab=challenges]{color:#ffb4d5!important}
+nav.evg-nav.evg-nav .mobile-tab-btn[data-tab=menu][aria-expanded=true]{color:#fff!important}
+@media (max-width:1023px){body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}}
+/* Ordinateur : la même navigation en colonne, collée à gauche sur toute la hauteur. */
+@media (min-width:1024px){
+  body{padding-left:96px!important}
+  nav.evg-nav.evg-nav[aria-label]{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:96px!important;height:100vh!important;border-radius:0 24px 24px 0!important;
+    grid-template-columns:1fr!important;grid-auto-rows:min-content;align-content:center;gap:14px!important;padding:20px 8px!important;border-top:0!important;border-right:1px solid #ffffff14!important;box-shadow:12px 0 32px #05020e99!important}
+  nav.evg-nav.evg-nav[aria-label]::before{left:auto;right:0;top:18px;bottom:18px;width:2px;height:auto;background:linear-gradient(180deg,#ff2a85,#ffd166 50%,#58fff2)}
+  nav.evg-nav.evg-nav .mobile-tab-btn{min-height:64px!important;justify-content:center!important}
+  nav.evg-nav.evg-nav .mobile-tab-btn[aria-current=page]::after{top:50%;left:0;width:3px;height:22px;margin:-11px 0 0}
+  nav.evg-nav.evg-nav .mobile-tab-btn[data-tab=challenges] svg{margin-top:0!important;width:52px!important;height:52px!important;padding:13px!important}
+}
+/* Barre du haut : loupe ronde, étoiles sans cadre, profil en pastille avec initiale. */
+.crewbar{gap:8px!important;align-items:center}
+.crewbar .ntIcon,.crewbar .vzPhoneBtn{display:flex!important;align-items:center!important;justify-content:center!important;flex:none;width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;border-radius:50%!important;background:#ffffff0f!important;border:1px solid #ffffff1a!important;color:#fff;line-height:0}
+.crewbar .ntIcon svg{display:block;margin:0!important}
+.crewbar .vzPhoneBtn{position:relative;font-size:20px;line-height:1}
+.crewbar .vzPhoneBtn em{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff2a85;color:#fff;font:900 11px/18px system-ui;font-style:normal;text-align:center;box-shadow:0 0 0 2px #120d22}
+.crewbar .vzPhoneBtn em:empty{display:none}
+.crewbar .ntIcon svg{width:20px!important;height:20px!important}
+.crewbar .vzWanted{background:none!important;border:0!important;padding:0 2px!important;min-height:42px;font-size:14px;letter-spacing:0;color:#ffffff30}
+.crewbar .vzWanted .on{color:#ffd166!important;text-shadow:0 0 8px #ffd16699!important}
+.crewbar .who{height:42px;min-height:42px!important;padding:0 12px 0 4px!important;border-radius:999px!important;background:#ffffff0f!important;border:1px solid #ffffff1a!important;gap:8px!important;font-size:14px!important;font-weight:800!important;max-width:46vw}
+.crewbar .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.vzAv{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ff2a85,#ffd166);color:#1a1026;font:900 14px system-ui}
+.crewbar .connection .evg-dot{width:8px;height:8px}
+.crewbar .who svg{display:none!important}
+@media (max-width:480px){.crewbar{gap:6px!important}.crewbar .vzWanted{font-size:11px;letter-spacing:-1px}.crewbar .who{max-width:none;flex-shrink:0}}
+@media (max-width:430px){.crewbar .vzWanted span:not(.on){display:none}}
+
+/* ===================== V28 · Navigation moderne ===================== */
+/* Dock : pilule flottante en verre, indicateur en capsule, se cache quand on fait défiler vers le bas. */
+@media (max-width:1023px){
+  nav.evg-nav.evg-nav[aria-label]{left:10px!important;right:10px!important;width:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;
+    border-radius:26px!important;padding:6px!important;border:1px solid #ffffff1f!important;background:#140d24d9!important;
+    box-shadow:0 14px 40px #05020ee6,inset 0 1px 0 #ffffff14!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s}
+  nav.evg-nav.evg-nav[aria-label]::before{left:28px;right:28px;top:-1px;height:1px}
+  nav.evg-nav.evg-nav[aria-label].vzHide{transform:translateY(130%)!important;opacity:0}
+  body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+}
+nav.evg-nav.evg-nav .mobile-tab-btn:not([data-tab=challenges])[aria-current=page]{background:#ffffff12!important}
+nav.evg-nav.evg-nav .mobile-tab-btn[aria-current=page]::after{display:none}
+nav.evg-nav.evg-nav .mobile-tab-btn:active svg{transform:scale(.9)}
+/* Menu : feuille plein écran, sections en cartes. */
+#more.vzM{width:100%;max-width:560px;max-height:100dvh;height:100dvh;margin:0 auto;padding:0;border:0;border-radius:0;background:#0d0818;color:#fff}
+@media (min-width:600px){#more.vzM{height:min(92dvh,900px);margin-top:4dvh;border-radius:28px;border:1px solid #ffffff1a}}
+#more.vzM>div{height:100%;display:flex;flex-direction:column}
+#more.vzM .sheethead,#more.vzM .smTree,#more.vzM .smApp,#more.vzM .tools{display:none!important}
+.vzMHead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(180deg,#0d0818 70%,#0d081800)}
+.vzMHead .av{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ff2a85,#ffd166);color:#1a1026;font:900 19px system-ui}
+.vzMHead .id{flex:1;min-width:0}.vzMHead .id b{display:block;font:900 18px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vzMHead .id small{display:block;font:700 12px system-ui;color:#b9add6}.vzMHead .id small i{font-style:normal;color:#ffd166}
+.vzMHead .x{flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff12;border:1px solid #ffffff1f;color:#fff;font:900 16px system-ui}
+.vzMBody{flex:1;overflow-y:auto;padding:0 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.vzMSearch{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1a;margin-bottom:16px}
+.vzMSearch input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:600 16px system-ui}
+.vzMSearch input::placeholder{color:#8f86ab}
+.vzMLbl{margin:18px 2px 8px;font:900 11px system-ui;letter-spacing:.18em;text-transform:uppercase;color:#8f86ab}
+.vzMHero{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vzMHero button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;min-height:96px;padding:12px;border-radius:20px;text-align:left;color:#fff;overflow:hidden;border:1px solid #ffffff1a;box-shadow:inset 0 1px 0 #ffffff1f}
+.vzMHero button:first-child{grid-column:1/-1;min-height:118px}
+.vzMHero button:last-child:nth-child(even){grid-column:1/-1;min-height:80px}
+.vzMHero button i{position:absolute;right:10px;top:8px;font-style:normal;font-size:34px;filter:drop-shadow(0 4px 8px #0008)}
+.vzMHero button:first-child i{font-size:46px}
+.vzMHero button b{font:900 16px/1.1 system-ui}.vzMHero button span{font:600 12px/1.25 system-ui;color:#ffffffc8}
+.vzMHero button:active{transform:scale(.98)}
+.vzMSec{border-radius:22px;background:#ffffff08;border:1px solid #ffffff12;padding:6px 0 10px;margin-bottom:10px}
+.vzMSec>button.h{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;color:#fff;text-align:left}
+.vzMSec>button.h i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ffffff10;font-style:normal;font-size:19px}
+.vzMSec>button.h b{flex:1;min-width:0;font:900 16px system-ui;white-space:nowrap}.vzMSec>button.h em{font-style:normal;color:#8f86ab;font:800 13px system-ui}
+.vzMSec h4{margin:8px 14px 6px;font:800 11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#b9add6}
+.vzMRow{display:flex;gap:8px;overflow-x:auto;padding:0 14px 4px;scrollbar-width:none}
+.vzMRow::-webkit-scrollbar{display:none}
+.vzMRow button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff1a;color:#f1ecff;font:700 13.5px system-ui;white-space:nowrap}
+.vzMRow button:active{background:#ff2a8555}
+.vzMApp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vzMApp>*{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;min-height:48px;padding:0 12px!important;border-radius:14px!important;background:#ffffff0d!important;border:1px solid #ffffff1a!important;color:#fff!important;font:700 13.5px system-ui!important;text-decoration:none;width:auto!important;margin:0!important}
+.vzMApp .danger{grid-column:1/-1;border-color:#ff3d6e66!important;color:#ffc2d1!important;background:#2a0f22!important}
+.vzMEmpty{padding:20px;text-align:center;color:#8f86ab;font:700 14px system-ui}
+.vzMHit{display:grid;gap:6px}
+.vzMHit button{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1a;color:#fff;font:700 15px system-ui;text-align:left}
+.vzMHit button small{color:#8f86ab;font:700 12px system-ui}
+
+.vzMAcc{margin-bottom:10px;border-radius:20px;background:#ffffff08;border:1px solid #ffffff14;overflow:hidden}
+.vzMBig{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;color:#fff;text-align:left;background:none}
+.vzMBig i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#ffffff12;font-style:normal;font-size:21px}
+.vzMBig span{flex:1;min-width:0}.vzMBig b{display:block;font:900 17px system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vzMBig small{display:block;font:700 12px system-ui;color:#9a92b6}
+.vzMBig em{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffffff10;font-style:normal;font-size:20px;line-height:1;color:#ffd166;transition:transform .2s}
+.vzMBig[aria-expanded=true]{background:#ffffff0a}.vzMBig[aria-expanded=true] em{transform:rotate(180deg)}
+.vzMList{display:grid;gap:6px;padding:4px 10px 12px}
+.vzMItem{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:0 14px;border-radius:14px;background:#ffffff0c;border:1px solid #ffffff12;color:#f1ecff;font:700 15px system-ui;text-align:left}
+.vzMItem span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vzMItem em{flex:none;font-style:normal;color:#9a92b6;font-size:20px}
+.vzMItem.go{background:#ff2a8522;border-color:#ff2a8555;color:#fff}.vzMItem.go em{color:#ff8fc0}
+.vzMItem:active{background:#ff2a8544}
+.vzMAcc.sub{margin:2px 0 0;border-radius:16px;background:#ffffff06}
+.vzMAcc.sub .vzMBig{min-height:54px;padding:6px 10px}.vzMAcc.sub .vzMBig i{width:34px;height:34px;font-size:17px;border-radius:11px}.vzMAcc.sub .vzMBig b{font-size:15px}
+.vzMBody,#more.vzM{overflow-x:hidden}
+.vzMApp{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.vzMApp>*{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){nav.evg-nav.evg-nav[aria-label]{transition:none}}

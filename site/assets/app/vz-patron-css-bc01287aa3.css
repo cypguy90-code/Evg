@@ -1,0 +1,30 @@
+
+/* El Patrón de Saragosse : boîte de texte reliée à la synthèse vocale Fish Audio. */
+#vzPatron{width:min(520px,94vw);max-height:92vh;overflow:auto;padding:0;border:0;border-radius:24px;background:#120b20;color:#fff;box-shadow:0 30px 80px #000c}
+#vzPatron::backdrop{background:#07040dcc;backdrop-filter:blur(3px)}
+#vzPatron .vpHead{position:relative;padding:20px 20px 16px;background:linear-gradient(135deg,#c8102e,#5b0f3f 55%,#1d0f33);border-bottom:4px solid #ffd21f}
+#vzPatron .vpHead small{display:block;font:900 10px system-ui;letter-spacing:.2em;color:#ffd21f}
+#vzPatron .vpHead h2{margin:4px 0 2px;font:900 24px/1.1 system-ui;text-transform:uppercase;letter-spacing:.02em;text-shadow:3px 3px 0 #07040d}
+#vzPatron .vpHead p{margin:0;font-size:13px;color:#ffe9ef}
+#vzPatron .vpClose{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:#07040d99;color:#fff;font-size:20px}
+#vzPatron .vpBody{padding:16px 18px 20px;display:grid;gap:12px}
+#vzPatron label{font:900 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#ffdc79}
+#vzPatron textarea,#vzPatron input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0d;color:#fff;font:600 16px system-ui}
+#vzPatron textarea{min-height:96px;resize:vertical}
+#vzPatron .vpCount{justify-self:end;margin-top:-8px;font-size:11px;color:#9b93bb}
+#vzPatron .vpChips{display:flex;flex-wrap:wrap;gap:6px}
+#vzPatron .vpChips button{padding:7px 10px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff10;color:#fff;font:700 12.5px system-ui}
+#vzPatron .vpGo{min-height:54px;border:0;border-radius:16px;background:#ffd21f;color:#120b20;font:900 17px system-ui;box-shadow:4px 4px 0 #c8102e}
+#vzPatron .vpGo:disabled{opacity:.55}
+#vzPatron .vpGo[aria-busy=true]{animation:vpPulse 1s ease-in-out infinite}
+@keyframes vpPulse{50%{transform:scale(.98);opacity:.8}}
+#vzPatron .vpMsg{min-height:18px;font-size:13px;color:#ffb3c4}
+#vzPatron .vpMsg.ok{color:#9ff5c8}
+#vzPatron audio{width:100%}
+#vzPatron .vpRow{display:flex;gap:8px;flex-wrap:wrap}
+#vzPatron .vpRow a,#vzPatron .vpRow button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font:800 13px system-ui;text-decoration:none}
+#vzPatron details{border-top:1px solid #ffffff14;padding-top:10px}
+#vzPatron summary{cursor:pointer;font:800 13px system-ui;color:#cfc8ea}
+#vzPatron details p{font-size:12.5px;color:#b7b0d4;line-height:1.4}
+.vzStar[data-star=patron]{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:72px;background:linear-gradient(120deg,#c8102e,#4a0f3a 60%,#1d0f33);border-color:#ffd21f88}
+.vzStar[data-star=patron] i{font-size:30px}

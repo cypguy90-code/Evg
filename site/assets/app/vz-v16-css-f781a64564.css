@@ -1,0 +1,97 @@
+
+/* ---------- Le plan ---------- */
+.vzHead .vzT{display:block;height:46px;width:auto;margin:6px 0 4px}
+.vzBack{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;margin:-4px 0 8px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff1f;color:#70f0d6;font-weight:800;font-size:13px}
+.vzBlock{padding:16px;border-radius:24px;background:#14102a;border:1px solid #ffffff1a}
+.vzBlock>h3{font-size:18px;font-weight:800;color:#fff;margin:0 0 2px}
+.vzMuted{font-size:13px;color:#a9a3c4;margin:0 0 12px}
+.vzCards{display:grid;gap:10px}
+@media (min-width:700px){.vzCards{grid-template-columns:repeat(3,1fr)}#vzNight{grid-template-columns:repeat(2,1fr)}}
+.vzCard{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:#1d1636;border:1px solid #ffffff1a;min-height:120px}
+.vzCard header{display:flex;align-items:center;gap:10px}
+.vzBlip{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;background:#0b0816;border:2px solid currentColor;box-shadow:0 0 12px currentColor}
+.vzCard b{display:block;font-size:15px;color:#fff;line-height:1.2}
+.vzCard small{display:block;font-size:12px;color:#a9a3c4}
+.vzChip{align-self:flex-start;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#ffd16622;color:#ffd166;border:1px solid #ffd16655}
+.vzChip.on{background:#43ffbe22;color:#43ffbe;border-color:#43ffbe55}
+.vzActs{display:flex;gap:8px;margin-top:auto}
+.vzActs button,.vzActs a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:800;font-size:13px;background:#ffffff12;border:1px solid #ffffff1f;color:#fff;text-decoration:none}
+.vzActs .main{background:#ff2a8a;border-color:#ff2a8a;color:#fff}
+.vzRow{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 16px;border-radius:20px;background:#14102a;border:1px solid #ffffff1a;color:#fff;text-align:left;font-weight:800}
+.vzRow i{font-style:normal;font-size:22px}
+.vzRow span{flex:1}
+.vzRow small{display:block;font-weight:600;color:#a9a3c4;font-size:12px}
+.vzMore{margin-top:12px;width:100%;min-height:44px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1a;color:#70f0d6;font-weight:800}
+#vzDays .plan{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+#vzDays .plan>h3{display:none}
+.vzSecret{text-align:center;background:linear-gradient(135deg,#2a0f22,#14102a)}
+.vzSecret img{height:44px;width:auto;margin:4px auto 8px}
+.vzSecret p{color:#e7e1ff;font-size:15px}
+/* ---------- QG épuré ---------- */
+#hqHome>.quick,#hqHome .qgDuo,#hqHome #funDuo,#hqHome #kylianVm:not(.playing),#hqHome #zemmourVm:not(.playing),#hqHome>#tf,#hqHome>.overview,#hqHome>.mwJump{display:none!important}
+/* Les messages de Kylian et d'Éric s'affichent (avec le texte surligné) seulement pendant l'écoute. */
+.vzPlanTeaser{margin-top:4px}
+/* ---------- Accès Thomas ---------- */
+body.vz-thomas .vzPlanBook,body.vz-thomas .vzPlanBudget,body.vz-thomas #tab-budget{display:none!important}
+body:not(.vz-thomas) .vzSecret{display:none!important}
+body.vz-thomas #participantsBar button:not([data-me]){display:none}
+#vzCode{max-width:420px}
+#vzCode .vzCodeBox{padding:18px;text-align:center}
+#vzCode img{height:42px;width:auto;margin:0 auto 10px}
+#vzCode p{color:#cbd5e1;font-size:14px;margin:0 0 12px}
+#vzCode input{width:100%;min-height:56px;border-radius:14px;background:#0b0816;border:2px solid #ffffff2e;color:#fff;font-size:26px;font-weight:800;letter-spacing:.3em;text-align:center}
+#vzCode input:focus{outline:none;border-color:#ffd166}
+#vzCode .err{color:#ff5a7a;font-weight:800;min-height:20px;margin:8px 0 0}
+#vzCode .row{display:flex;gap:8px;margin-top:12px}
+#vzCode .row button{flex:1;min-height:48px;border-radius:14px;font-weight:900}
+#vzCode .ok{background:#ffd166;color:#0b0816}
+#vzCode .ko{background:#ffffff12;color:#fff;border:1px solid #ffffff1f}
+.vzThomasNote{margin-top:10px;padding:10px 12px;border-radius:14px;background:#ffd16614;border:1px solid #ffd16644;color:#ffe9b0;font-size:13px;font-weight:700}
+.vzThomasNote button{display:block;margin-top:8px;min-height:40px;padding:0 12px;border-radius:10px;background:#ffffff12;color:#fff;font-weight:800}
+/* ---------- Jouer : les incontournables ---------- */
+.vzStarsSec{margin:0 0 14px}
+.vzStarsSec h3,.vzAllLabel{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#ffd166;margin:0 0 8px}
+.vzAllLabel{margin:18px 0 8px;color:#94a3b8}
+.vzStarGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:700px){.vzStarGrid{grid-template-columns:repeat(4,1fr)}}
+.vzStar{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:12px;border-radius:18px;background:linear-gradient(160deg,#2a1640,#15102a);border:1px solid #ffffff22;color:#fff;text-align:left}
+.vzStar i{font-style:normal;font-size:24px}
+.vzStar b{font-size:14px;line-height:1.2}
+.vzStar small{font-size:11.5px;color:#b7b0d4;line-height:1.25}
+/* ---------- GTA : niveau de recherche ---------- */
+.vzWanted{display:flex;align-items:center;gap:1px;min-height:40px;padding:0 8px;border-radius:12px;background:#0b0816cc;border:1px solid #ffffff1f;font-size:15px;line-height:1;color:#4b4566;letter-spacing:-1px}
+.vzWanted .on{color:#fff;text-shadow:0 0 6px #fff,0 0 12px #ffd166}
+.vzWanted.flash .on{animation:vzFlash .35s steps(2) 6}
+@keyframes vzFlash{50%{color:#ff2a5a;text-shadow:0 0 10px #ff2a5a}}
+@media (max-width:380px){.vzWanted{font-size:12px;padding:0 6px}}
+/* ---------- GTA : Mission passed / Wasted ---------- */
+#vzGtaFx{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;opacity:0;transition:opacity .25s}
+#vzGtaFx.on{opacity:1}
+#vzGtaFx.wasted{background:radial-gradient(circle,#000a 0,#000d 70%);filter:saturate(.6)}
+#vzGtaFx.passed{background:linear-gradient(180deg,transparent 30%,#000b 45%,#000b 60%,transparent 75%)}
+#vzGtaFx img{width:min(86vw,560px);height:auto}
+#vzGtaFx p{color:#fff;font-weight:800;font-size:18px;text-align:center;padding:0 20px;text-shadow:0 2px 6px #000}
+@media (prefers-reduced-motion:reduce){#vzGtaFx{transition:none}.vzWanted.flash .on{animation:none}}
+.vzExpressRes{display:flex;gap:8px;margin-top:10px}
+.vzExpressRes button{flex:1;min-height:44px;border-radius:12px;font-weight:900;font-size:13px}
+.vzExpressRes .ok{background:#43ffbe;color:#0b0816}
+.vzExpressRes .ko{background:#ff2a5a;color:#fff}
+/* ---------- Radio Vice Zaragoza ---------- */
+#vzRadio{max-width:460px}
+#vzRadio .rBox{padding:14px 14px 20px;text-align:center}
+#vzRadio .rTitle{height:34px;width:auto;margin:0 auto 6px}
+.rWheel{position:relative;width:min(84vw,340px);aspect-ratio:1;margin:8px auto 0;border-radius:50%;background:radial-gradient(circle,#1d1636 0 34%,#0b0816 35% 100%);border:2px solid #ffffff22}
+.rWheel button{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#1d1636;border:2px solid #ffffff2a;color:#fff;font-size:10.5px;font-weight:800;line-height:1.1}
+.rWheel button i{font-style:normal;font-size:24px}
+.rWheel button[aria-pressed="true"]{border-color:#ffd166;box-shadow:0 0 16px #ffd16699;background:#2a1a3a}
+.rNow{position:absolute;left:50%;top:50%;width:38%;transform:translate(-50%,-50%);color:#fff;font-size:12px;font-weight:800}
+.rNow b{display:block;font-size:14px;color:#ffd166}
+.rNow small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a9a3c4}
+.rNow .rDice{position:static;margin:0 auto;width:96px;height:96px;border-radius:50%;flex-direction:column;font-size:34px;background:radial-gradient(circle at 35% 30%,#ff5aa5,#ff2a85 50%,#c2185b);border:0;box-shadow:0 0 20px #ff2a8566}
+.rNow .rDice span{font-size:11px;font-weight:900;margin-top:2px}
+.rCtl{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.rCtl button{position:static;margin:0;width:40px;height:40px;border-radius:50%;font-size:16px;background:#ffffff14;border:1px solid #ffffff2a}
+.rWheel button.dim{opacity:.55}
+.rHint{font-size:13px;color:#cbd5e1;margin:0 0 6px}
+.rFoot{margin-top:14px}
+.rAll{width:100%;min-height:46px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1a;color:#70f0d6;font-weight:800}

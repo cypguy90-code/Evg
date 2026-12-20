@@ -1,0 +1,30 @@
+#modeBar,#fugaStage{max-width:620px;margin:12px auto}
+#modeBar,.f-controls{display:flex;gap:7px}
+#modeBar button,.f-controls button,#fugaStage button{min-height:44px;font-weight:850;font-size:13px;border-radius:13px;touch-action:manipulation}
+#modeBar button,.f-controls button{flex:1;background:#221933;border:1px solid #ffffff1a}
+#modeBar button[aria-pressed=true]{color:#160e28;background:#ffcd68}
+.f-bio{display:flex}.f-stage{position:relative;overflow:hidden;border-radius:21px;border:1px solid #ffffff30;background:#150c24;isolation:isolate}
+#f-road{display:block;width:100%;height:clamp(340px,59vh,635px);height:clamp(310px,59dvh,635px);touch-action:none}
+.f-hud,.f-dash{position:absolute;display:flex;align-items:center;gap:10px;left:0;right:0;padding:12px 14px;z-index:2;background:linear-gradient(#090616df,transparent);font-variant-numeric:tabular-nums}
+.f-hud div:first-child{margin-right:auto}.f-hud strong,.f-hud small{display:block;white-space:nowrap}.f-hud small,#f-tag,#fugaStage h3 span{color:#ffdc79;letter-spacing:1px;font-size:10px;font-weight:900}.f-hud strong{font-size:18px;font-weight:900}
+#fugaStage .f-hud button{min-width:40px;padding:0 7px;background:#100b25bb;font-size:11px}
+.f-dash{bottom:0;justify-content:space-between;font-size:15px;font-weight:900;background:linear-gradient(transparent,#070618);pointer-events:none}
+#f-life{color:#ff638c}#f-chain{color:#ffd679}#f-speed{color:#77f9fb}
+#f-cover{position:absolute;inset:auto 0 0;z-index:3;text-align:center;padding:44px 20px 20px;background:linear-gradient(transparent,#110821f2 32%,#0b071a)}
+#f-title{font:italic 900 clamp(34px,10vw,62px)/1 'EVG Pricedown','Pricedown','Pricedown Bl','Bebas Neue',Impact,sans-serif;color:#fff;text-shadow:3px 4px #ed1675,6px 6px #100621;letter-spacing:.015em;text-transform:uppercase;margin:5px 0 10px}
+#f-tip,#f-driver,#fugaStage details{font-size:13px;color:#ded6f5;line-height:1.55}
+#f-go,#f-again{margin-top:12px;padding:0 16px;background:#ff337c;color:white}#f-again{background:#282142;margin-left:6px}
+#f-call{position:absolute;top:17%;width:100%;pointer-events:none;text-align:center;font-size:14px;font-weight:900;text-shadow:0 2px 6px #08051c,1px 1px 1px black;color:#fff5a4}
+.f-controls{margin:8px 0;user-select:none;-webkit-user-select:none}
+#fugaStage .f-controls button{min-height:54px;font-size:19px}
+#fugaStage #f-nitro{flex:1.65;color:#17102a;background:#58fff2;font-size:14px}
+#fugaStage #f-nitro:disabled{background:#173049;color:#a6f1ff}
+#f-driver{color:#66e8df;font-weight:700}#fugaStage summary{padding:10px 0;cursor:pointer}#fugaStage h3{margin-top:12px;font-size:19px;font-weight:900}
+body.f-driving{overflow:hidden}body.f-driving nav.evg-nav{display:none!important}
+body.f-driving #fugaStage{position:fixed;inset:0;z-index:46;margin:0 auto;background:#0a0817;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);height:100dvh}
+body.f-driving #fugaStage>:not(.f-stage,.f-controls){display:none}
+body.f-driving .f-stage{flex:1;min-height:0;border-radius:0}
+body.f-driving #f-road{height:100%}
+body.f-driving .f-controls{padding:0 10px}
+body.f-driving #tab-qg{animation:none;transform:none}
+@media(max-height:500px){#f-cover{padding:14px 8px}#f-tip{font-size:11px}.f-hud{padding:4px 8px}.f-controls{margin:3px}#fugaStage .f-controls button{min-height:42px}}

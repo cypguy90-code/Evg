@@ -1,0 +1,50 @@
+
+html{scroll-padding:calc(64px + env(safe-area-inset-top)) 0 calc(92px + env(safe-area-inset-bottom))}
+#navTop button[hidden]{display:none!important}
+#navTop{padding-inline:max(10px,env(safe-area-inset-left),calc((100vw - 1032px)/2)) max(10px,env(safe-area-inset-right),calc((100vw - 1032px)/2))}
+body main{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+:is(.grid,.quick,.overview,.tools,.dz-grid,.dz-tabs,.files,.mwGrid)>*{min-width:0}
+.tab-panel :is(p,h3,h4,button,a),.sheet button{overflow-wrap:anywhere}
+.sheet{max-height:calc(96dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+.sheet .sheethead{position:sticky;top:0;background:#181328;z-index:3;box-shadow:0 -18px #181328,0 6px #181328}
+.smChip,#placeSubFiltersBar button,#nzTabs button,.nzActions a{min-height:44px}
+nav.evg-nav[aria-label]{width:calc(100% - 10px - env(safe-area-inset-left) - env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom))!important;padding:4px;max-width:760px;background:#19152afa}
+nav.evg-nav .mobile-tab-btn{min-width:0;gap:4px;border-radius:14px;padding:2px 0}
+nav.evg-nav .mobile-tab-btn span{font-size:clamp(10px,2.7vw,13px)!important;letter-spacing:-.15px;white-space:normal;overflow-wrap:normal}
+nav.evg-nav [data-tab=fast] svg{width:28px;height:28px;margin-top:-7px;padding:5px;border-radius:10px}
+nav.evg-nav .mobile-tab-btn[aria-current=page],body:has(#fast[open]) nav.evg-nav [data-tab=fast]{background:#50203f;color:#ffb4d5;box-shadow:inset 0 -3px #ff4899}
+@media(hover:hover){nav.evg-nav button:hover,.dz-tile:hover{background:#382951;color:white}}
+@media(max-width:767px){
+body main{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+body :is(main,dialog) :is(input,textarea,select){min-width:0;max-width:100%;font-size:16px}
+.brand .evg-logo{object-fit:contain;min-width:0}
+.crewbar .who{min-width:0;flex-shrink:1}
+#crewName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22vw}
+#ntName{max-width:16vw}
+}
+@media(max-width:430px){
+#ntName,.who svg{display:none}
+.crewbar{gap:4px}.crewbar button{padding-inline:7px}
+.smSubs{padding-left:6px}.sheet>div{padding:14px}
+.nzSearch{flex-wrap:wrap}.nzSearch input{flex:1 0 100%}.nzSearch select{max-width:100%;flex:1}
+nav.evg-nav[aria-label]{grid-template-columns:.83fr .95fr 1.06fr 1.22fr .94fr 1fr!important}
+}
+@media(max-width:374px){
+.quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick button{min-height:52px;flex-direction:row;font-size:12px}
+.brand .evg-logo{max-width:22%}
+.dz-tile{padding:9px}.dz-tile b,.dz-tabs button{font-size:13px}
+}
+@media(min-width:700px){.dz-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+@media(min-width:700px),(max-height:500px){
+nav.evg-nav .mobile-tab-btn{flex-direction:row;gap:5px;min-height:46px}
+nav.evg-nav [data-tab=fast] svg{margin:0;width:24px;height:24px}
+}
+@media(max-height:500px) and (max-width:699px){nav.evg-nav .mobile-tab-btn span{font-size:11px!important}nav.evg-nav .mobile-tab-btn svg{display:none}}
+@media(min-width:1280px) and (min-height:560px){
+nav.evg-nav[aria-label]{left:max(12px,calc(50% - 700px));top:50%;transform:translateY(-50%);bottom:auto!important;width:144px;grid-template-columns:1fr!important;gap:4px;padding:7px}
+nav.evg-nav .mobile-tab-btn{justify-content:flex-start;padding-inline:12px;gap:10px;min-height:54px}
+body main{padding-bottom:40px!important}
+html{scroll-padding-bottom:16px}
+}
+@media(min-width:1280px) and (max-width:1419px) and (min-height:560px){body main{margin-left:164px;margin-right:20px}}

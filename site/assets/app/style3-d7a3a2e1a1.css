@@ -1,0 +1,80 @@
+body{background:radial-gradient(ellipse at 75% 0,#27102f,transparent 55vh),#0b0916;padding-bottom:0}
+body main{max-width:1080px;padding-top:0!important;padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #61ffef;outline-offset:2px}
+.brand,.crewbar,.who,.connection,.sheethead,.clock,.days,.quick button,.tools button,.evg-nav button{display:flex;align-items:center}
+.brand,.sheethead{justify-content:space-between}
+.brand{height:78px;gap:8px}
+.brand .evg-logo{max-width:32%;height:56px}
+.crewbar{gap:10px;justify-content:end;min-width:0}
+.crewbar button,.backHQ,.sheethead button{font-size:13px;font-weight:800;border-radius:14px;min-height:44px;background:#ffffff09;border:1px solid #ffffff1a;padding:0 12px}
+.connection{gap:8px}.who{gap:6px}
+.crewbar svg,.quick svg,.evg-nav svg,.tools svg{width:21px;height:21px;flex-shrink:0}
+.who svg{color:#56e8da;width:17px}
+.hero{isolation:isolate;position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(165deg,#361558,#201334 65%);box-shadow:inset 0 0 0 1px #ffffff18}
+.sky{position:absolute;height:100%;width:100%;right:0;top:0;z-index:-2}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#100d21 0%,#100d21e8 14%,transparent 42%),linear-gradient(90deg,#200c37ed,#2808358c 36%,transparent 68%);z-index:-1}
+.poster{padding:30px 32px 16px}
+.eyebrow,.stats small{font-size:11px;font-weight:900;color:#ffdf91;letter-spacing:1.55px;text-transform:uppercase}
+.poster .evg-title{margin:14px 0 9px;width:51%}
+.poster img.pd-title{filter:drop-shadow(0 4px 5px #1a082a80);animation:none}
+.poster p{font-size:13px;font-weight:700;color:#fff4ea}
+.clock{justify-content:space-around;padding:14px 0 19px;font-weight:900}
+.clock span{width:25%;text-align:center;font-size:10px;color:#dacce6;text-transform:uppercase;letter-spacing:1px}
+.clock b{letter-spacing:-1px;color:white;font-size:27px;font-weight:900;line-height:1.1;display:block;font-variant-numeric:tabular-nums}
+.clock span+span{border-left:1px solid #ffffff2a}
+.quick,.files,.tools,#participantsBar,.overview{display:grid;gap:10px}
+.quick{grid-template-columns:repeat(4,1fr);margin:14px 0 20px}
+.quick button,.files button,.tools button{background:#1b172b;border:1px solid #ffffff12;min-height:62px;border-radius:16px;font-weight:800;font-size:14px;justify-content:center;gap:10px;transition:background .16s}
+.quick button:nth-child(1){background:linear-gradient(125deg,#ed277a,#ac2272);border-color:#ff94b55e}
+.quick button:nth-child(2) svg{color:#ffcb60}
+.quick button:nth-child(3) svg{color:#bf99ff}
+.quick button:nth-child(4) svg,.tools svg{color:#58eadb}
+.quick button:hover,.files button:hover,.tools button:hover,.days button:hover{background:#412f52}
+.overview{grid-template-columns:1.2fr 1fr;gap:16px}
+.overview article{min-width:0;border-radius:21px;padding:20px;background:#161224;border:1px solid #ffffff14}
+.plan h3:first-child{max-width:310px}
+.days{gap:6px;margin:14px 0}
+.days button{flex:1;background:#ffffff09;min-height:44px;border-radius:12px;color:#d9d4e5;font-size:13px;font-weight:800}
+.days button[aria-pressed=true]{color:#150c20;background:#ffcf74}
+.agenda h3,.stats h2{font-size:19px;font-weight:900;letter-spacing:-.6px}
+.agenda p{color:#c9c4d6;font-size:14px;line-height:1.55;margin-top:6px}
+.agenda button{font-size:14px;font-weight:800;color:#6be6de;min-height:44px}
+.stats button{display:grid;grid-template-columns:1fr 18px;font-size:14px;text-align:left;width:100%;padding:12px 0;border-bottom:1px solid #ffffff14;overflow-wrap:anywhere}
+.stats button:after{content:'›';font-size:24px;grid-column:2;grid-row:1/4;align-self:center;color:#a791c9}
+.stats button:last-child{border:0;padding-bottom:0}
+.stats em{font-size:12px;color:#beb4cf;font-style:normal}.stats small{font-size:10px;color:#f69bc5}
+.files{grid-template-columns:repeat(3,1fr);margin-top:16px}
+.sheet{position:fixed;inset:0;margin:auto;background:#181328;color:white;border:1px solid #ffffff26;border-radius:24px;width:min(94vw,480px);max-height:88dvh}
+.sheet>div{padding:18px}.sheethead{font-size:21px;font-weight:900;margin-bottom:16px}
+.sheet::backdrop{background:#04020cd9;backdrop-filter:blur(5px)}
+body:has(.sheet[open]){overflow:hidden}
+.tools,#participantsBar{grid-template-columns:1fr 1fr;padding:0}
+#participantsBar button{min-height:46px}
+.tools button{background:#282039!important;color:white!important;font-size:13px}
+.subview>*+*{margin-top:14px}
+#catalog,#money,#album,#quests,#wheelCard{scroll-margin-top:12px}
+.evg-stars{width:max-content;margin:10px 0}
+#wantedStarsBar button{min-width:34px;min-height:38px}
+nav.evg-nav[aria-label]{position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom))!important;max-width:620px;width:calc(100% - 18px);background:#19152aef;border:1px solid #ffffff28;backdrop-filter:blur(20px);padding:5px;border-radius:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));box-shadow:0 6px 35px #03010ed9;z-index:40}
+nav.evg-nav .mobile-tab-btn{min-height:58px;gap:5px;flex-direction:column;justify-content:center;font-weight:700;color:#beb6d1;padding:2px}
+nav.evg-nav .mobile-tab-btn[aria-current=page]{background:#ff338520;color:#ff74ae}
+nav.evg-nav [data-tab=map] svg{width:34px;height:34px;margin-top:-13px;border-radius:12px;background:#ffd16b;color:#180f26;padding:6px;fill:currentColor}
+body.teaser-active nav.evg-nav[aria-label]{display:none!important}
+@media(min-width:650px){.hero .sky{width:68%;mask-image:linear-gradient(90deg,transparent,#000 25%)}.hero:after{background:linear-gradient(0deg,#100d21,transparent 40%)}.poster .evg-title{max-width:32%}.clock{max-width:490px}}
+@media(max-width:649px){
+.brand{height:66px}.brand .evg-logo{height:45px}
+.crewbar{gap:6px}.crewbar button{padding:0 9px}.who{font-size:12px}
+.connection .evg-status{position:absolute;top:59px;right:9px;z-index:8;max-width:90%;background:#100d21;padding:7px 12px;border-radius:9px;display:none}
+.connection:focus .evg-status,.connection:hover .evg-status{display:block}
+.connection{height:42px;width:22px;justify-content:center}
+.poster{padding:20px 16px 12px}.eyebrow{font-size:10px;letter-spacing:1px}
+.poster .evg-title{width:57%;margin-top:23px}
+.poster p{font-size:11px}.hero{border-radius:20px}.clock{padding:16px 0}.clock b{font-size:24px}.clock span{font-size:9px}
+.quick{gap:6px;margin:10px 0 14px}.quick button{min-height:73px;flex-direction:column;font-size:11px;gap:6px;border-radius:14px}
+.quick svg{width:23px;height:23px}
+.overview,.files{grid-template-columns:1fr;gap:12px}.overview article{padding:16px}.files button{min-height:50px}
+.sheet{margin:auto auto calc(10px + env(safe-area-inset-bottom))}
+#thomasDodgeGameCard{padding:12px}
+}
+@media(max-width:360px){.who svg{display:none}.evg-nav .mobile-tab-btn span{font-size:9px}.brand .evg-logo{max-width:27%}}

@@ -1,0 +1,130 @@
+
+/* V19 : Most Wanted refait. Fiche perso, podium WANTED, barème relié aux jeux, exploits automatiques, journal. */
+#wanted .mwHero,#wanted .mwGrid>section,#wanted .mwGrid>div>section:not(#mwDrinks){display:none!important}
+#wanted .mwGrid{display:block!important}
+#wanted .mwJump{display:none!important}
+#vzMW small,#vzMW b,#vzMW span,#vzMW strong,#vzMW p{letter-spacing:normal;text-transform:none}
+#vzMW .mwPost b{color:#2b1a0e!important;font-size:13px!important}
+#vzMW .mwPost small{color:#7a3b10!important;letter-spacing:normal!important}
+#vzMW .mwPost em{color:#2b1a0e!important}
+#vzMW .mwT small,#vzMW .mwTag{letter-spacing:.14em!important;text-transform:uppercase!important}
+#vzMW{display:grid;gap:16px;margin:4px 0 18px;color:#fff}
+#vzMW h3{margin:0 0 10px;font:900 13px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#ffd166}
+#vzMW .mwT{position:relative;overflow:hidden;padding:18px 16px 16px;border-radius:22px;background:linear-gradient(120deg,#c8102e,#5b0f3f 52%,#1d0f33);border-bottom:4px solid #ffd21f}
+#vzMW .mwT small{font:900 10px system-ui;letter-spacing:.22em;color:#ffd21f}
+#vzMW .mwT h2{margin:2px 0 0;font:900 34px/1 system-ui;text-transform:uppercase;letter-spacing:.01em;text-shadow:3px 3px 0 #07040d}
+#vzMW .mwT p{margin:6px 0 0;font-size:13px;color:#ffe9ef}
+#vzMW .mwT:after{content:'★★★★★';position:absolute;right:-6px;top:10px;font-size:42px;color:#ffffff14;letter-spacing:-4px;transform:rotate(-8deg)}
+/* ta fiche */
+#vzMW .mwMe{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center;padding:14px;border-radius:20px;background:#ffffff0b;border:1px solid #ffd16655}
+#vzMW .mwFace{width:74px;height:86px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(0deg,#2a1f45 0 10px,#241a3c 10px 20px);border:2px solid #ffd166;font:900 34px system-ui;color:#ffd166}
+#vzMW .mwMe b{display:block;font:900 18px system-ui}
+#vzMW .mwMe .r{font:800 12px system-ui;color:#cfc8ea}
+#vzMW .mwStars{color:#ffffff30;font-size:16px;letter-spacing:1px}
+#vzMW .mwStars i{font-style:normal}#vzMW .mwStars .on{color:#ffd166;text-shadow:0 0 6px #ffb000}
+#vzMW .mwBar{height:10px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:6px 0 4px}
+#vzMW .mwBar i{display:block;height:100%;background:linear-gradient(90deg,#ff2a85,#ffd166);border-radius:inherit}
+#vzMW .mwNext{font-size:12px;color:#ffdc79}
+/* podium */
+#vzMW .mwPod{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end}
+#vzMW .mwPost{position:relative;padding:10px 8px 10px;border-radius:6px;background:#f0e2c0;color:#2b1a0e;text-align:center;box-shadow:0 8px 18px #0008;transform:rotate(-1.5deg)}
+#vzMW .mwPost:nth-child(2){transform:rotate(1deg) translateY(-8px);background:#ffe9a8}
+#vzMW .mwPost:nth-child(3){transform:rotate(2deg)}
+#vzMW .mwPost em{display:block;font:900 15px/1 Georgia,serif;letter-spacing:.08em;font-style:normal}
+#vzMW .mwPost .f{margin:6px auto;width:54px;height:60px;border-radius:4px;background:#2b1a0e;color:#ffd166;display:flex;align-items:center;justify-content:center;font:900 26px system-ui}
+#vzMW .mwPost:nth-child(2) .f{width:64px;height:72px;font-size:32px}
+#vzMW .mwPost b{display:block;font:900 13px system-ui;word-break:break-word}
+#vzMW .mwPost small{display:block;font:800 11px system-ui;color:#7a3b10}
+#vzMW .mwPost .rk{position:absolute;left:-6px;top:-8px;padding:3px 7px;border-radius:6px;background:#c8102e;color:#fff;font:900 11px system-ui}
+#vzMW .mwPost.empty{opacity:.55}
+/* barème = la toile */
+#vzMW .mwWays{display:grid;gap:8px}
+#vzMW .mwWay{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;min-height:62px;padding:10px 12px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff1a;color:#fff;text-align:left;width:100%}
+#vzMW .mwWay>i{font-style:normal;font-size:24px;text-align:center}
+#vzMW .mwWay b{display:block;font:800 14px system-ui;line-height:1.2}
+#vzMW .mwWay small{display:block;font-size:11.5px;color:#b7b0d4;margin-top:2px}
+#vzMW .mwWay strong{font:900 15px system-ui;color:#ffd166;white-space:nowrap;text-align:right}
+#vzMW .mwWay strong span{display:block;font:800 10.5px system-ui;color:#9ff5c8}
+#vzMW .mwWay.done{border-color:#43ffbe55;background:#43ffbe10}
+#vzMW .mwWay.done strong{color:#43ffbe}
+#vzMW .mwTag{display:inline-block;margin-right:4px;padding:1px 6px;border-radius:5px;font:900 9.5px system-ui;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
+#vzMW .mwTag.auto{background:#43ffbe;color:#0b0816}#vzMW .mwTag.wit{background:#38bdf8;color:#0b0816}
+/* journal et classement */
+#vzMW .mwLog p{display:flex;gap:10px;margin:0;padding:8px 0;border-bottom:1px solid #ffffff12;font-size:13px}
+#vzMW .mwLog p b{color:#43ffbe;min-width:46px}
+#vzMW .mwLog p span{flex:1}#vzMW .mwLog p small{color:#9b93bb}
+#vzMW .mwAll details{border-radius:14px;background:#ffffff08;margin-bottom:6px}
+#vzMW .mwZone{margin-top:16px;padding:14px;border-radius:20px;background:#12051f;border:1px dashed #ff3d6e66}
+#vzMW .mwZone h3{margin:0 0 4px;font:900 13px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#ff8fb0}
+#vzMW .mwZone p{margin:0 0 10px;font:600 13px/1.4 system-ui;color:#cfc4ea}
+#vzMW .mwZone button{min-height:46px;padding:0 16px;border-radius:14px;background:#2a0f22;border:1px solid #ff3d6e88;color:#ffd0dc;font:800 14px system-ui}
+#vzMwReset{max-width:min(92vw,420px);border:2px solid #ff3d6e;border-radius:22px;background:#140a22;color:#fff;padding:0}
+#vzMwReset::backdrop{background:#000b}
+#vzMwReset .mwRz{display:grid;gap:12px;padding:18px}
+#vzMwReset h3{margin:0;font:italic 900 22px system-ui;color:#ff3d6e}
+#vzMwReset p{margin:0;font:600 13.5px/1.45 system-ui;color:#e3dcf6}
+#vzMwReset label{display:grid;gap:6px;font:800 12px system-ui;color:#ffd166;letter-spacing:.04em}
+#vzMwReset input[name=c]{min-height:48px;border-radius:12px;border:1px solid #ffffff33;background:#0b0614;color:#fff;font:800 18px system-ui;padding:0 12px;letter-spacing:.2em}
+#vzMwReset .ck{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:14px}
+#vzMwReset .ck input{width:22px;height:22px}
+#vzMwReset .err{color:#ff8fb0;font-weight:800}
+#vzMwReset .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#vzMwReset .row button{min-height:48px;border-radius:14px;font:900 15px system-ui}
+#vzMwReset .no{background:#ffffff14;color:#fff}#vzMwReset .ok{background:#ff3d6e;color:#fff}
+#vzMW .mwAll summary{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none}
+#vzMW .mwAll summary::-webkit-details-marker{display:none}
+#vzMW .mwAll summary b{font:900 15px system-ui;color:#ffd166;text-align:center}
+#vzMW .mwAll summary span{font:800 14px system-ui}#vzMW .mwAll summary small{display:block;font:700 11px system-ui;color:#b7b0d4}
+#vzMW .mwAll summary strong{font:900 14px system-ui}
+#vzMW .mwAll details.me{outline:2px solid #ffd16688}
+#vzMW .mwAll details p{margin:0;padding:4px 14px 8px 54px;font-size:12.5px;color:#d9d3f0}#vzMW .mwAll details p b{color:#43ffbe}
+/* l'autre sens de la toile : les jeux affichent ce qu'ils rapportent */
+.vzPts{display:inline-block;margin-top:2px;padding:2px 7px;border-radius:6px;background:#ffd16622;border:1px solid #ffd16666;color:#ffd166;font:900 10.5px system-ui;font-style:normal}
+.vzPts.ok{background:#43ffbe22;border-color:#43ffbe66;color:#43ffbe}
+#vzMW .mwEmpty{font-size:13px;color:#9b93bb}
+@media (min-width:900px){#vzMW{grid-template-columns:1fr 1fr;align-items:start}#vzMW .mwT,#vzMW .mwPodS,#vzMW .mwMe{grid-column:1/-1}#vzMW .mwPod{max-width:620px;margin:0 auto}}
+/* ===== V19.1 : habillage Vice City (titres en image Pricedown, néons, coucher de soleil) ===== */
+#vzMW{--vp:#ff2a85;--vc:#58fff2;--vg:#ffd166;--vo:#ff8a3d}
+#vzMW .mwH{display:block;height:36px;width:auto;max-width:100%;margin:0 0 10px;filter:drop-shadow(0 0 8px #ff2a8555)}
+#vzMW h3{display:none}
+#vzMW .mwT{min-height:210px;padding:0;border:0;border-radius:24px;background:linear-gradient(180deg,#1a0838 0%,#5a1470 34%,#ff2a85 62%,#ff8a3d 80%,#ffd166 100%);box-shadow:0 0 0 2px #ff2a8566,0 18px 40px #000a}
+#vzMW .mwT:after{display:none}
+#vzMW .mwSun{position:absolute;left:50%;top:58px;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:linear-gradient(180deg,#ffe27a,#ff7a3d 75%);box-shadow:0 0 40px #ffb04a88;overflow:hidden}
+#vzMW .mwSun:after{content:'';position:absolute;left:0;right:0;top:52%;bottom:0;background:repeating-linear-gradient(180deg,transparent 0 9px,#c2236e 9px 13px)}
+#vzMW .mwFloor{position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(180deg,#2a0b4a,#12051f);overflow:hidden}
+#vzMW .mwFloor:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ff2a8588 0 2px,transparent 2px 40px),repeating-linear-gradient(180deg,#58fff255 0 2px,transparent 2px 14px);transform:perspective(120px) rotateX(55deg);transform-origin:50% 0}
+#vzMW .mwPalm{position:absolute;bottom:52px;width:120px;height:150px;fill:#12051f}
+#vzMW .mwPalm.l{left:-14px}#vzMW .mwPalm.r{right:-14px;transform:scaleX(-1)}
+#vzMW .mwTin{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 16px 74px;text-align:center}
+#vzMW .mwTin small{font:900 10px system-ui;letter-spacing:.24em!important;color:#58fff2;text-shadow:0 0 6px #58fff2}
+#vzMW .mwTin img{width:min(92%,440px);height:auto;filter:drop-shadow(0 6px 0 #12051f)}
+#vzMW .mwTin .mwStars{font-size:26px;letter-spacing:2px}
+#vzMW .mwTin p{margin:0;padding:4px 10px;border-radius:6px;background:#12051fcc;color:#fff;font:800 12.5px system-ui}
+#vzMW .mwMe{position:relative;grid-template-columns:88px 1fr;background:linear-gradient(135deg,#1d0b36,#12051f);border:2px solid var(--vc);box-shadow:0 0 18px #58fff233,inset 0 0 30px #58fff210;border-radius:18px}
+#vzMW .mwMe:before{content:'POLICÍA DE ZARAGOZA · FICHE';position:absolute;right:12px;top:-9px;padding:2px 8px;border-radius:4px;background:var(--vc);color:#12051f;font:900 9px system-ui;letter-spacing:.14em}
+#vzMW .mwFace{width:88px;height:104px;background:repeating-linear-gradient(0deg,#2a1f45 0 12px,#20173a 12px 13px);border:2px solid var(--vg);font-size:42px}
+#vzMW .mwName{height:40px;width:auto;max-width:100%;display:block}
+#vzMW .mwRankT{height:26px;width:auto;max-width:100%;display:block;margin:4px 0}
+#vzMW .mwBar{height:12px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ff2a8555}
+#vzMW .mwBar i{background:linear-gradient(90deg,#ff2a85,#ff8a3d,#ffd166);box-shadow:0 0 10px #ff2a85}
+#vzMW .mwBig{font:italic 900 22px system-ui;color:#fff;-webkit-text-stroke:1px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000}
+#vzMW .mwPodS{padding:16px 12px;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,#5a147088,#12051f 70%);border:1px solid #ff2a8544}
+#vzMW .mwPost{background:#f3e3bd;border-radius:3px;padding:8px 6px 10px;box-shadow:0 10px 20px #000a,inset 0 0 22px #b58a4a66}
+#vzMW .mwPost:nth-child(2){background:#ffe9a8;box-shadow:0 0 26px #ffd16699,0 10px 20px #000a,inset 0 0 22px #b58a4a66}
+#vzMW .mwPost .w{display:block;height:24px;width:auto;margin:0 auto 2px}
+#vzMW .mwPost .pn{display:block;height:26px;width:auto;max-width:100%;margin:4px auto 0}
+#vzMW .mwPost .pts{display:block;margin-top:3px;font:italic 900 16px system-ui;color:#c8102e}
+#vzMW .mwPost .rk{background:#ff2a85;box-shadow:2px 2px 0 #12051f}
+#vzMW .mwWay{border:0;border-left:4px solid var(--vp);background:linear-gradient(90deg,#ff2a8516,#ffffff08 40%);border-radius:12px}
+#vzMW .mwWay:nth-child(even){border-left-color:var(--vc);background:linear-gradient(90deg,#58fff214,#ffffff08 40%)}
+#vzMW .mwWay strong{font:italic 900 19px system-ui;color:#fff;-webkit-text-stroke:1px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #ff2a85}
+#vzMW .mwWay.done{border-left-color:#43ffbe}
+#vzMW .mwWay.done strong{text-shadow:2px 2px 0 #0c7a55}
+#vzMW .mwWay strong span{-webkit-text-stroke:0;text-shadow:none;font-style:normal}
+#vzMW .mwAll summary .nm{height:28px;width:auto;max-width:100%;display:block}
+#vzMW .mwAll summary strong{font:italic 900 16px system-ui;color:var(--vg)}
+#vzMW .mwAll details.me{outline:2px solid var(--vp);box-shadow:0 0 14px #ff2a8555}
+#vzMW .mwLog,#vzMW .mwAll,#vzMW section[aria-label='Comment gagner des points']{padding:14px;border-radius:20px;background:#12051f;border:1px solid #ffffff14}
+#wanted #mwDrinks{border:2px solid #ff2a8566!important;box-shadow:0 0 18px #ff2a8522;border-radius:20px!important}
+#wanted #mwDrinks>small{display:none}
+#wanted #mwDrinks>h3:first-of-type:before{content:'';display:block;height:28px;margin-bottom:6px;background:url(assets/mw-h-bet.png) left center/contain no-repeat}

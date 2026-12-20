@@ -1,0 +1,34 @@
+
+:root{--tfposter:url(assets/thomas11.webp);--street:url(assets/dd89d366cb440155143a.webp)}
+
+#tf,#hunt{font-family:system-ui,sans-serif;color:#fff;--gold:#ffda69}
+#tf{display:grid;grid-template-columns:clamp(94px,26vw,148px) 1fr;gap:12px;align-items:center;margin:15px 0;padding:14px;border:1px solid #ee6aa276;border-radius:22px;background:repeating-linear-gradient(120deg,transparent 0 15px,#ffffff05 16px 17px),radial-gradient(ellipse at left,#723767,#231536 60%)}
+#tf small,#hunt small{font-size:10px;font-weight:900;letter-spacing:1.6px;color:var(--gold)}
+#tf h3,#hunt h2{font:400 clamp(25px,6vw,36px)/1.1 'EVG Pricedown','Pricedown',Impact,sans-serif;text-shadow:2px 3px #110c24;margin:4px 0}
+#tf p,#hunt p{font-size:14px;line-height:1.35;color:#f5eaff;margin:6px 0}
+#tf .tfBtns{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#tf .tfBtns button,#hunt button:not(.suspect){border-radius:13px;font-size:13px;font-weight:850;background:#39284c;color:white;padding:9px 13px;min-height:44px}
+#tf .tfBtns button:first-child{background:var(--gold);color:#271228}
+#tf .tfBtns button:last-child,#hunt #huntNext{background:#d31969;color:white}
+.tfMug{position:relative;display:block;width:100%;aspect-ratio:1;border:3px solid #ffd66b;border-radius:50%;background:#442558;transform:rotate(-6deg);box-shadow:0 6px 0 #120b21}
+.tfFace{display:block;width:100%;height:100%;border-radius:50%;background:var(--tfpic,var(--tfposter)) center/108% auto no-repeat;filter:var(--look,none)}
+.tfFace.real{background-position:center;background-size:cover}
+.tfHat{position:absolute;top:-19%;left:0;width:100%;text-align:center;line-height:1;font-size:clamp(43px,13vw,78px);transform:rotate(12deg);filter:drop-shadow(0 3px 2px #1a0b22)}
+#tfStamp{position:absolute;bottom:-6%;left:50%;transform:translateX(-50%) rotate(9deg);padding:4px 8px;background:#67ffeb;color:#17112a;font-size:11px;font-weight:1000;white-space:nowrap;border:2px solid #160f22}
+#hunt.sheet{width:min(96vw,610px);padding:14px;background:#171027;border:1px solid #80507c}
+#hunt>header,#hunt footer{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#hunt footer{margin-top:7px;flex-wrap:wrap}
+#hunt button[hidden]{display:none}
+#huntBoard{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));padding:5px;border-radius:16px;background:linear-gradient(180deg,#301953bb,#49143288),var(--street) center 52%/cover;overflow:hidden}
+#huntBoard .suspect{position:relative;display:grid;place-items:center;min-width:0;min-height:0;aspect-ratio:1;width:100%;padding:0;font-size:min(42px,calc(77vw / var(--cols)));line-height:1;transform:rotate(var(--tilt));background:transparent}
+#huntBoard .suspect:focus-visible{outline-offset:-3px}
+#huntBoard .suspect>span{width:88%;height:88%;display:grid;place-items:center;filter:drop-shadow(0 2px 2px #150822)}
+#huntBoard .suspect i{position:absolute;font-size:.57em;right:-2%;bottom:3%;font-style:normal}
+#huntBoard .suspect:disabled{opacity:.3}
+#huntBoard .suspect.found,#huntBoard .suspect.clue{opacity:1;border-radius:50%;box-shadow:inset 0 0 0 3px #5effda;background:#52ffd740}
+#huntBoard .suspect.clue{box-shadow:inset 0 0 0 2px #ffe578}
+#huntTime{font-weight:900;color:#6ffff0;font-variant-numeric:tabular-nums}
+#huntMsg{min-height:2.7em}
+@media(max-width:550px){#tf .tfBtns{grid-column:1/-1;margin:0}#tf .tfBtns button{flex:1;padding:7px}#tf{padding:14px 10px;gap:10px}}
+@media(min-width:551px){#tf .tfMug{grid-row:1/3}#tf .tfBtns{margin:0}}
+@media(max-height:550px){#huntBoard{max-width:350px;margin:auto;font-size:24px}#huntBoard .suspect{font-size:28px}}
