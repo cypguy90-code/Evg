@@ -1,3 +1,0 @@
-# La Fuga 3D: direct link and refresh (with or without the trailing slash, or a deeper path).
-/fuga3d          /fuga3d/index.html   200
-/fuga3d/*        /fuga3d/index.html   200
