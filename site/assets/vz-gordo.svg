@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset=".6" stop-color="#ffb347"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#7a2a00" opacity=".18"/></pattern>
+<pattern id="shirt" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#16a3a0"/><circle cx="9" cy="9" r="5" fill="#ff5aa5"/><circle cx="9" cy="9" r="2" fill="#ffd166"/><path d="M22 22 q6 -8 10 0 q-6 6 -10 0z" fill="#0b6f4a"/></pattern>
+</defs>
+<rect width="300" height="340" fill="url(#bg)"/>
+<!-- bunting flags (rojo y gualda) -->
+<path d="M0 26 Q150 60 300 22" fill="none" stroke="#3a1a0a" stroke-width="2"/>
+<g stroke="#3a1a0a" stroke-width="1.5">
+ <path d="M14 30 L30 34 L20 52Z" fill="#c8102e"/><path d="M52 39 L68 42 L58 60Z" fill="#ffc42e"/><path d="M92 46 L108 48 L98 66Z" fill="#c8102e"/>
+ <path d="M134 50 L150 50 L142 68Z" fill="#ffc42e"/><path d="M176 48 L192 46 L186 64Z" fill="#c8102e"/><path d="M218 42 L234 39 L230 58Z" fill="#ffc42e"/><path d="M260 33 L276 29 L272 48Z" fill="#c8102e"/>
+</g>
+<rect width="300" height="340" fill="url(#dots)"/>
+<g stroke="#2a1208" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <!-- arm raised with caña -->
+ <path d="M226 236 C246 206 252 176 244 150 L270 142 C280 176 270 214 246 252Z" fill="#c98058"/>
+ <rect x="240" y="92" width="34" height="56" rx="5" fill="#ffd36b" opacity=".95"/>
+ <path d="M240 98 C244 84 270 84 274 98" fill="#fffbe8"/>
+ <!-- body / belly -->
+ <path d="M30 340 C26 280 50 226 100 210 L200 210 C252 226 276 280 270 340Z" fill="#c98058"/>
+ <ellipse cx="150" cy="300" rx="96" ry="72" fill="#d18a60"/>
+ <!-- open hawaiian shirt -->
+ <path d="M30 340 C26 280 50 226 100 210 L118 210 C112 250 104 300 98 340Z" fill="url(#shirt)"/>
+ <path d="M270 340 C274 280 250 226 200 210 L182 210 C188 250 196 300 202 340Z" fill="url(#shirt)"/>
+ <!-- head -->
+ <path d="M98 128 C96 82 120 60 150 60 C182 60 204 82 202 128 C200 170 180 198 150 200 C120 198 100 170 98 128Z" fill="#d18a60"/>
+ <!-- side hair & beard shadow -->
+ <path d="M98 120 C92 100 100 86 110 82 C104 100 104 112 106 126Z M202 120 C208 100 200 86 190 82 C196 100 196 112 194 126Z" fill="#2a1208"/>
+ <!-- sunglasses -->
+ <path d="M108 118 H146 V132 C146 142 136 146 126 146 C114 146 108 140 108 130Z" fill="#111"/>
+ <path d="M154 118 H192 V130 C192 140 186 146 174 146 C164 146 154 142 154 132Z" fill="#111"/>
+ <path d="M146 122 H154" fill="none"/>
+ <!-- big mustache -->
+ <path d="M112 166 C124 150 142 152 150 160 C158 152 176 150 188 166 C176 166 166 172 150 170 C134 172 124 166 112 166Z" fill="#2a1208"/>
+ <!-- smile -->
+ <path d="M134 180 C142 186 158 186 166 180" fill="none"/>
+ <!-- neck chain + medallion -->
+ <path d="M114 214 C126 248 174 248 186 214" fill="none" stroke="#ffd166" stroke-width="5"/>
+ <circle cx="150" cy="248" r="11" fill="#ffd166"/>
+</g>
+<!-- chest hair (lots of it) -->
+<g stroke="#2a1208" stroke-width="2.2" stroke-linecap="round" fill="none">
+ <path d="M126 226 q3 -6 6 0 M138 232 q3 -6 6 0 M156 232 q3 -6 6 0 M168 226 q3 -6 6 0 M120 242 q3 -6 6 0 M176 242 q3 -6 6 0"/>
+ <path d="M130 262 q3 -6 6 0 M146 268 q3 -6 6 0 M162 262 q3 -6 6 0 M120 276 q3 -6 6 0 M178 276 q3 -6 6 0 M138 288 q3 -6 6 0 M156 290 q3 -6 6 0"/>
+ <path d="M146 304 q3 -6 6 0 M132 316 q3 -6 6 0 M162 316 q3 -6 6 0 M146 328 q3 -6 6 0 M118 298 q3 -6 6 0 M180 298 q3 -6 6 0"/>
+</g>
+<path d="M150 248 m-4 0 h8 m-4 -4 v8" stroke="#c8102e" stroke-width="2"/>
+<path d="M116 124 L126 120 M160 124 L170 120" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<!-- beer foam drips & bubbles -->
+<g fill="#fff" opacity=".8"><circle cx="252" cy="120" r="2"/><circle cx="262" cy="130" r="1.6"/><circle cx="256" cy="110" r="1.4"/></g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3123f"/><stop offset=".55" stop-color="#ff5a3d"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#3a0010" opacity=".2"/></pattern>
+</defs>
+<rect width="300" height="260" fill="url(#sky)"/>
+<circle cx="214" cy="96" r="62" fill="#ffe08a"/>
+<path d="M0 196 C60 186 110 192 160 186 C210 180 250 188 300 182 V260 H0Z" fill="#d9822b"/>
+<path d="M0 214 C70 206 140 214 300 204 V260 H0Z" fill="#b8641c"/>
+<rect width="300" height="260" fill="url(#dots)"/>
+<!-- police lights glow -->
+<circle cx="0" cy="150" r="70" fill="#2a6bff" opacity=".35"/><circle cx="300" cy="150" r="60" fill="#ff1f4b" opacity=".3"/>
+<!-- dust -->
+<g fill="#f2c27a" opacity=".7"><circle cx="62" cy="200" r="16"/><circle cx="40" cy="206" r="12"/><circle cx="84" cy="208" r="10"/><circle cx="24" cy="196" r="8"/></g>
+<!-- EL TORO: charging bull silhouette -->
+<g fill="#160a0e" stroke="#160a0e" stroke-width="2" stroke-linejoin="round">
+ <path d="M70 150 C76 124 104 112 140 112 C164 112 180 104 196 96 C210 90 224 96 228 108 C236 112 244 120 246 132 C238 136 228 136 222 132 C218 144 208 152 196 156 C186 176 176 184 170 196 L164 196 L168 176 C156 180 130 182 112 178 L104 198 L96 198 L98 176 C86 172 80 164 78 158 L70 196 L62 196 L68 160Z"/>
+ <path d="M70 140 C56 136 46 146 40 158 C50 150 58 148 68 150Z"/>
+</g>
+<path d="M204 100 C202 86 210 76 222 74 C214 82 212 90 214 100Z M226 104 C232 92 244 88 254 92 C244 94 236 100 232 108Z" fill="#f6efe0" stroke="#160a0e" stroke-width="2"/>
+<circle cx="228" cy="118" r="3" fill="#ff3d3d"/>
+<path d="M244 130 C252 132 258 128 262 122" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+<!-- EL JABALÍ: boar in front -->
+<g fill="#2b1810" stroke="#160a0e" stroke-width="2" stroke-linejoin="round">
+ <path d="M150 232 C152 214 170 204 196 204 C218 204 236 210 248 220 C262 222 272 228 276 236 C268 240 260 240 254 238 C252 244 246 248 238 248 L236 258 L228 258 L228 248 C212 250 190 250 176 248 L174 258 L166 258 L166 246 C156 244 150 240 150 232Z"/>
+ <path d="M170 206 L176 196 L182 204 L188 194 L194 204 L200 194 L206 204 L212 196 L218 206" fill="#2b1810"/>
+</g>
+<path d="M262 234 C268 228 270 222 268 216" fill="none" stroke="#f6efe0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="252" cy="226" r="2.5" fill="#ffd166"/>
+<!-- red cape -->
+<path d="M262 60 C280 70 292 96 288 128 C276 122 266 124 254 130 C258 104 256 82 262 60Z" fill="#c8102e" stroke="#160a0e" stroke-width="2"/>
+<path d="M262 60 L262 50" stroke="#160a0e" stroke-width="3"/>
+</svg>

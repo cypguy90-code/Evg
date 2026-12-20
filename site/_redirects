@@ -1,0 +1,5 @@
+# La Fuga 3D: direct link and refresh (with or without the trailing slash, or a deeper path).
+/fuga3d          /fuga3d/index.html   200
+/fuga3d/*        /fuga3d/index.html   200
+# QG: any other unknown path goes back to the QG instead of a Netlify 404 (existing files are served first).
+/*               /index.html          200

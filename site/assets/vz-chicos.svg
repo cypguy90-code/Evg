@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14093a"/><stop offset=".45" stop-color="#6a1f7a"/><stop offset=".75" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffb05a"/></linearGradient>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#fff" opacity=".14"/></pattern>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#58fff2"/></linearGradient>
+</defs>
+<rect width="600" height="260" fill="url(#sky)"/>
+<circle cx="300" cy="200" r="90" fill="#ffd36b" opacity=".9"/>
+<g fill="#ff8a5a" opacity=".55"><rect x="200" y="196" width="200" height="3"/><rect x="200" y="206" width="200" height="4"/><rect x="200" y="217" width="200" height="5"/></g>
+<!-- El Pilar skyline: domes and four towers -->
+<g fill="#2a0f3d">
+ <path d="M60 260 V150 L70 140 L80 150 V260Z M70 140 L70 110 L74 104 L78 110 L78 140Z"/>
+ <path d="M520 260 V150 L530 140 L540 150 V260Z M530 140 L530 110 L534 104 L538 110 L538 140Z"/>
+ <path d="M100 260 V190 H500 V260Z"/>
+ <path d="M150 190 C150 160 190 160 190 190Z M230 190 C230 150 290 150 290 190Z M310 190 C310 150 370 150 370 190Z M410 190 C410 160 450 160 450 190Z"/>
+ <path d="M258 160 L262 140 L266 160Z M338 160 L342 140 L346 160Z"/>
+ <circle cx="120" cy="40" r="1.5" fill="#fff"/><circle cx="420" cy="30" r="1.5" fill="#fff"/><circle cx="560" cy="60" r="1.2" fill="#fff"/>
+</g>
+<rect width="600" height="260" fill="url(#dots)"/>
+<!-- Los chicos: five silhouettes, rim-lit -->
+<g fill="#0b0716" stroke="url(#rim)" stroke-width="3" stroke-linejoin="round">
+ <!-- 1: cap backwards -->
+ <path d="M40 260 C42 214 66 198 96 196 C126 198 148 214 150 260Z"/>
+ <path d="M70 160 C70 132 122 132 122 160 C122 186 108 200 96 200 C84 200 70 186 70 160Z"/>
+ <path d="M66 146 C70 126 122 124 126 146 L134 150 L126 152 Z"/>
+ <!-- 2: big guy, mullet -->
+ <path d="M140 260 C140 200 170 180 214 178 C258 180 288 200 288 260Z"/>
+ <path d="M186 134 C186 102 242 102 242 134 C242 166 228 182 214 182 C200 182 186 166 186 134Z"/>
+ <path d="M184 136 C176 150 180 168 192 176 L190 150Z M244 136 C252 150 248 168 236 176 L238 150Z"/>
+ <!-- 3: tall, slick hair -->
+ <path d="M276 260 C280 196 306 176 342 172 C378 176 404 196 408 260Z"/>
+ <path d="M314 120 C314 86 370 86 370 120 C370 154 356 170 342 170 C328 170 314 154 314 120Z"/>
+ <path d="M310 112 C316 84 368 80 374 108 C354 96 330 98 310 112Z"/>
+ <!-- 4: bandana -->
+ <path d="M396 260 C398 210 420 194 452 192 C484 194 506 210 508 260Z"/>
+ <path d="M426 150 C426 122 478 122 478 150 C478 178 464 192 452 192 C440 192 426 178 426 150Z"/>
+ <path d="M422 138 C430 116 476 116 482 138 L494 146 L480 146 Z"/>
+ <!-- 5: short one -->
+ <path d="M496 260 C498 222 516 208 544 206 C572 208 590 222 592 260Z"/>
+ <path d="M520 176 C520 152 568 152 568 176 C568 198 556 210 544 210 C532 210 520 198 520 176Z"/>
+</g>
+<!-- sunglasses glints -->
+<g fill="#58fff2">
+ <rect x="76" y="156" width="40" height="7" rx="3"/><rect x="192" y="130" width="46" height="8" rx="3"/><rect x="320" y="116" width="46" height="8" rx="3"/><rect x="432" y="146" width="40" height="7" rx="3"/><rect x="526" y="172" width="38" height="7" rx="3"/>
+</g>
+<g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M80 158 L86 156 M198 132 L205 130 M326 118 L333 116 M436 148 L442 146 M530 174 L536 172"/></g>
+<!-- gold chains & a cigarette glow -->
+<g fill="none" stroke="#ffd166" stroke-width="3"><path d="M196 196 C204 214 224 214 232 196"/><path d="M326 186 C334 204 350 204 358 186"/><path d="M78 208 C86 222 106 222 114 208"/></g>
+<path d="M478 170 L496 166" stroke="#f6f1e8" stroke-width="4" stroke-linecap="round"/><circle cx="497" cy="166" r="3.5" fill="#ff6a2a"/>
+<path d="M500 160 C496 146 508 140 502 126" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+</svg>

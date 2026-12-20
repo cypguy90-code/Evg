@@ -1,0 +1,10 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/fuga3d/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/fuga3d/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/fuga3d/
+  Cache-Control: public, max-age=0, must-revalidate

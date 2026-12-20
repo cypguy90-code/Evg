@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1060"/><stop offset=".45" stop-color="#e0407e"/><stop offset=".75" stop-color="#ff9a4d"/><stop offset="1" stop-color="#ffd36b"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d9a"/><stop offset="1" stop-color="#8a1a7a"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1d12"/><stop offset="1" stop-color="#170a06"/></linearGradient>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#fff" opacity=".18"/></pattern>
+</defs>
+<rect width="300" height="340" fill="url(#sk)"/>
+<circle cx="214" cy="236" r="70" fill="#ffe08a" opacity=".85"/>
+<g fill="#24113a" opacity=".9">
+ <path d="M0 270 L40 262 L60 270 L90 258 L120 268 L160 252 L190 266 L230 255 L260 266 L300 258 V340 H0Z"/>
+ <path d="M246 268 C244 220 250 190 262 160 L266 160 C256 192 252 222 254 268Z"/>
+ <path d="M263 160 C240 150 222 152 206 166 C226 156 244 158 263 164Z M263 160 C284 146 300 150 300 150 C296 160 280 160 264 166Z M262 162 C258 138 244 126 228 124 C244 132 254 146 260 166Z M264 162 C272 140 288 132 300 132 C290 140 278 150 266 166Z"/>
+</g>
+<rect width="300" height="340" fill="url(#dots)"/>
+<!-- smoke -->
+<path d="M208 168 C198 150 216 138 206 118 C198 102 212 90 206 70" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<path d="M214 160 C222 144 210 132 220 116" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<g stroke="#1a0b14" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <!-- hair back -->
+ <path d="M70 120 C56 170 60 230 46 290 C80 300 110 300 140 296 L150 150 Z" fill="url(#hair)"/>
+ <path d="M176 120 C196 170 196 228 214 286 C196 298 176 298 160 294 Z" fill="url(#hair)"/>
+ <!-- shoulders & top -->
+ <path d="M40 340 C44 292 70 272 104 262 L132 252 L170 252 L198 262 C232 272 256 292 260 340Z" fill="#e7a07a"/>
+ <path d="M40 340 C44 304 64 288 92 280 C110 300 130 312 150 316 C170 312 190 300 208 280 C236 288 256 304 260 340Z" fill="url(#top)"/>
+ <!-- neck -->
+ <path d="M130 214 L130 258 C140 266 160 266 170 258 L170 214Z" fill="#d98e69"/>
+ <!-- face -->
+ <path d="M106 140 C104 100 128 80 150 80 C176 80 196 100 194 140 C192 178 176 214 150 220 C124 214 108 178 106 140Z" fill="#e8a27c"/>
+ <!-- hair front -->
+ <path d="M102 150 C92 96 124 62 156 64 C196 66 210 104 200 150 C192 122 176 104 154 98 C140 118 120 132 102 150Z" fill="url(#hair)"/>
+ <!-- sunglasses (pink, cat-eye) -->
+ <path d="M112 136 C114 124 136 122 144 132 C144 146 128 152 118 148 C112 146 110 142 112 136Z" fill="#ff3d9a"/>
+ <path d="M156 132 C164 122 188 124 190 136 C192 144 184 152 172 150 C160 148 154 142 156 132Z" fill="#ff3d9a"/>
+ <path d="M144 132 L156 132" fill="none"/>
+ <!-- lips -->
+ <path d="M136 186 C144 180 156 180 164 186 C156 194 144 194 136 186Z" fill="#c8123f"/>
+ <!-- earrings -->
+ <circle cx="106" cy="170" r="10" fill="none" stroke="#ffd166" stroke-width="4"/>
+ <circle cx="194" cy="170" r="10" fill="none" stroke="#ffd166" stroke-width="4"/>
+ <!-- cigarette in the lips -->
+ <path d="M160 188 L204 176" fill="none" stroke="#f6f1e8" stroke-width="6"/>
+ <!-- V neckline -->
+ <path d="M112 282 C130 300 142 318 150 330 C158 318 170 300 188 282" fill="none" stroke="#1a0b14" stroke-width="3"/>
+</g>
+<path d="M200 177 L206 175" stroke="#ff6a2a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="207" cy="175" r="6" fill="#ffb347" opacity=".7"/>
+<!-- glints on glasses & sparkles on top -->
+<path d="M120 132 L128 128 M162 130 L170 126" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<g fill="#fff" opacity=".8"><circle cx="84" cy="318" r="2"/><circle cx="120" cy="330" r="1.6"/><circle cx="200" cy="314" r="2"/><circle cx="232" cy="328" r="1.6"/></g>
+</svg>
