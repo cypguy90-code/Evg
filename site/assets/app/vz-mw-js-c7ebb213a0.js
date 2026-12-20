@@ -11,6 +11,8 @@ var EXPLOITS={
   phone1:{pts:100,icon:'📱',label:'Finir une conversation du tél de Thomas',go:function(){var o=g('openPhone');if(o)o()}},
   phoneAll:{pts:300,icon:'🗂️',label:'Finir les 14 conversations du téléphone',go:function(){var o=g('openPhone');if(o)o()}},
   express:{pts:100,icon:'⚡',label:'Réussir un Défi express',go:function(){var s=g('switchTab');if(s)s('qg');setTimeout(function(){var e=document.getElementById('v13-express');if(e)e.scrollIntoView({block:'center'})},200)}},
+  vzCity3:{pts:100,icon:'🌆',label:'Réussir 3 missions dans Vice Zaragoza',go:function(){location.href='/fuga3d/ville.html'}},
+  vzCity:{pts:250,icon:'🚗',label:'Finir l’histoire de Vice Zaragoza (n’importe quelle fin)',go:function(){location.href='/fuga3d/ville.html'}},
   patron:{pts:50,icon:'🎙️',label:'Faire parler El Patrón',go:function(){if(window.vzPatron)vzPatron()}}
 };
 function star(id){var dx=g('dx');if(dx&&dx.hub)dx.hub('',id)}
@@ -48,11 +50,11 @@ window.vzExploit=function(id){
 };
 /* Exploits déjà faits sur ce téléphone (sauvegardes locales des jeux). */
 /* Après une remise à zéro, chaque téléphone prend une base : seuls les nouveaux exploits comptent. */
-function counts(short){var n={end:0,ph:0};try{var e=JSON.parse(localStorage.getItem('vz_fuga3d_endings:'+short)||'[]');n.end=Array.isArray(e)?e.length:0}catch(x){}try{var ph=JSON.parse(localStorage.getItem('vz-phone-v14')||'{}');n.ph=Object.keys(ph.done||{}).length}catch(x){}return n}
+function counts(short){var n={end:0,ph:0,vm:0,ve:0};try{var vz=JSON.parse(localStorage.getItem('vz-open-done')||'{}');n.vm=+vz.n||0;n.ve=vz.end?1:0}catch(x){}try{var e=JSON.parse(localStorage.getItem('vz_fuga3d_endings:'+short)||'[]');n.end=Array.isArray(e)?e.length:0}catch(x){}try{var ph=JSON.parse(localStorage.getItem('vz-phone-v14')||'{}');n.ph=Object.keys(ph.done||{}).length}catch(x){}return n}
 function baseline(short){
   var R=+(league().resetAt||0),b=null;try{b=JSON.parse(localStorage.getItem('vz-mw-base')||'null')}catch(x){}
-  if(!R)return{end:0,ph:0};
-  if(!b||b.reset!==R||b.who!==short){var c=counts(short);b={reset:R,who:short,end:c.end,ph:c.ph};try{localStorage.setItem('vz-mw-base',JSON.stringify(b))}catch(x){}}
+  if(!R)return{end:0,ph:0,vm:0,ve:0};
+  if(!b||b.reset!==R||b.who!==short){var c=counts(short);b={reset:R,who:short,end:c.end,ph:c.ph,vm:c.vm,ve:c.ve};try{localStorage.setItem('vz-mw-base',JSON.stringify(b))}catch(x){}}
   return b;
 }
 function scan(){
@@ -61,6 +63,8 @@ function scan(){
   if(c.end>b.end)vzExploit('fuga3d');
   if(c.ph>b.ph)vzExploit('phone1');
   if(c.ph>=14&&b.ph<14)vzExploit('phoneAll');
+  if(c.vm>=3&&(b.vm||0)<3)vzExploit('vzCity3');
+  if(c.ve>(b.ve||0))vzExploit('vzCity');
 }
 function rows(){
   var base=(g('mwRows')||function(){return[]})(),x=league().exploits||{};
