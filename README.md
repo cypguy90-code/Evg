@@ -1,3 +1,3 @@
 # EVG Thomas — Vice Zaragoza
 
-Cloudflare Pages : pas de commande de build, dossier de sortie `site`. Variable secrète `FISH_API_KEY`.
+Worker Cloudflare avec fichiers statiques (`site/`). La voix d’El Patrón passe par `/api/fish-tts` et lit le secret `FISH_API_KEY`.
