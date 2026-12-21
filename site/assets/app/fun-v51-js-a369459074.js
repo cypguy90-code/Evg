@@ -234,6 +234,7 @@ function showRecap(){
 
 /* 6. Notifications El Patrón, 15 min avant chaque étape (téléphone ouvert sur le site). */
 function notifTick(){
+  if(document.hidden||document.querySelector('dialog[open]')||document.body.matches('.teaser-active,.f-driving')||document.getElementById('whoModal')||(function(s){return s&&s.offsetParent})(document.getElementById('gtaTeaserSplash')))return;
   var t=now().getTime(),seen={};try{seen=JSON.parse(localStorage.getItem('evg_fun_notif')||'{}')}catch(e){}
   PROG.forEach(function(e,i){
     var at=e.a-15*6e4;if(t<at||t>e.a||seen[i])return;seen[i]=1;
