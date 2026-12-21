@@ -1,7 +1,19 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#t55 #t55Blue{flex-direction:row!important;gap:14px;text-align:left!important;justify-content:flex-start!important;padding:14px!important}
+const css=`#ad64{position:fixed;inset:0;z-index:64;background:#0a0512;display:flex;justify-content:center;overflow:auto;font-family:Inter,system-ui;color:#fff}
+#ad64 .c{width:100%;max-width:440px;padding:calc(24px + env(safe-area-inset-top)) 16px 40px}
+#ad64 h3{margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-size:36px;letter-spacing:2px;color:#58fff2}
+#ad64 .m{opacity:.8;font-size:14px}
+#ad64 .f{display:flex;flex-wrap:wrap;gap:8px}#ad64 .f input{flex:1;min-width:0;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font:700 16px Inter}
+#ad64 .f button,#ad64 .x{padding:13px 16px;border:0;border-radius:12px;color:#fff;font:900 14px Inter;background:linear-gradient(90deg,#ff2a85,#8b3dff)}
+#ad64 .e{width:100%;color:#ff6b6b;margin:4px 0 0;font-weight:700}
+#ad64 .ac{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+#ad64 .ac button{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border-radius:16px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff}
+#ad64 .ac button.d{border-color:#ff6b6b66}
+#ad64 .ac i{font-style:normal;font-size:26px}#ad64 .ac b{display:block;font:900 15px Inter}#ad64 .ac small{display:block;font-size:12px;opacity:.75}
+#ad64 .x{width:100%;margin-top:14px;background:#ffffff14}
+#t55 #t55Blue{flex-direction:row!important;gap:14px;text-align:left!important;justify-content:flex-start!important;padding:14px!important}
 #t55 #t55Blue .bb63{position:relative;width:96px;height:114px;flex:0 0 96px}
 #t55 #t55Blue .bb63 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px #0008)}
 #t55 #t55Blue .bb63 img.bl{filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(7) brightness(.9);opacity:0;transition:opacity .4s}
@@ -335,7 +347,7 @@ function profile(){
   m.querySelector('.av').textContent=n[0].toUpperCase();m.querySelector('h3').textContent=n;m.querySelector('.rk').textContent='★ '+title;
   m.querySelector('.pt').textContent=pts&&!/^–/.test(pts)?'Most Wanted : '+pts:'Most Wanted : pas encore classé';
   const g=m.querySelector('.bg');BADGES.forEach(b=>{const e=document.createElement('div');e.className=got[b[0]]?'on':'';e.innerHTML='<i>'+b[1]+'</i><b></b><small></small>';e.querySelector('b').textContent=b[2];e.querySelector('small').textContent=b[3];g.appendChild(e)});
-  document.body.appendChild(m);buzz(20);
+  if(isAdmin()){const ab=document.createElement('button');ab.type='button';ab.className='ad';ab.textContent='🛠️ Espace admin';ab.style.cssText='width:100%;margin-top:16px;padding:13px;border-radius:14px;border:1px solid #58fff288;background:#58fff214;color:#58fff2;font:900 14px Inter';ab.addEventListener('click',()=>{m.remove();admin()});m.querySelector('.c').appendChild(ab)}document.body.appendChild(m);buzz(20);
   const close=()=>m.remove();m.querySelector('.x').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});
 }
 window.evgProfile=profile;
@@ -406,10 +418,40 @@ function hookCast(){
 
 /* ---- Niveau de Bleu Bite : Thomas bleuit ---- */
 const LV=[[0,'FRAIS COMME UN GARDON'],[3,'LÉGÈREMENT BLEUTÉ'],[7,'BLEU MÉTAL'],[12,'SCHTROUMPF'],[20,'AVATAR'],[30,'BLEU BITE ABSOLU']];
-function blueN(){const a=+blueCount()||0;return Math.max(a,ST.bleu||0)}
+function blueN(){return document.getElementById('blueHome')?(+blueCount()||0):(ST.bleu||0)}
 function blueLvl(){const c=blueN();let t=LV[0][1],i=0;LV.forEach((l,j)=>{if(c>=l[0]){t=l[1];i=j}});return {c,t,i,o:Math.min(1,c/25)}}
 let lastLv=-1;
 function bleuUp(){const l=blueLvl();if(lastLv>=0&&l.i>lastLv){toast(['lv','🔵','Thomas est '+l.t.toLowerCase()]);patAuto('bleu',1,300)}lastLv=l.i}
+
+
+/* ===== V64 : espace Admin (profil Cyprien + code des témoins) ===== */
+const H_UNL='2cf17015adaf22bfc66471fba7a173885ddeb55b489953c8d530ea7371c8f492';
+const isAdmin=()=>me()==='Cyprien';
+async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
+let adminOk=false;
+function admin(){
+  if(!isAdmin()||document.getElementById('ad64'))return;
+  const m=document.createElement('div');m.id='ad64';
+  m.innerHTML='<div class="c"><h3>🛠️ ADMIN</h3><p class="m">Réservé à Cyprien. Entre le code des témoins pour déverrouiller.</p><form class="f"><input type="password" autocomplete="off" placeholder="Code des témoins" aria-label="Code des témoins"><button type="submit">Déverrouiller</button><p class="e" hidden></p></form><div class="ac" hidden></div><button type="button" class="x">Fermer</button></div>';
+  document.body.appendChild(m);
+  const f=m.querySelector('.f'),ac=m.querySelector('.ac'),er=m.querySelector('.e');
+  const msg=t=>{er.hidden=false;er.textContent=t};
+  const act=(ic,t,s,fn,danger)=>{const b=document.createElement('button');b.type='button';if(danger)b.className='d';b.innerHTML='<i>'+ic+'</i><span><b></b><small></small></span>';b.querySelector('b').textContent=t;b.querySelector('small').textContent=s;
+    b.addEventListener('click',async()=>{if(danger&&!confirmBox(b))return;b.disabled=true;try{const r=await fn();b.querySelector('small').textContent=r||'Fait ✅'}catch(e){b.querySelector('small').textContent='Échec : connexion requise'}b.disabled=false});ac.appendChild(b)};
+  function confirmBox(b){if(b.dataset.ok){delete b.dataset.ok;return true}b.dataset.ok=1;b.querySelector('small').textContent='Appuie encore une fois pour confirmer';setTimeout(()=>{delete b.dataset.ok},4000);return false}
+  function open(){f.hidden=true;ac.hidden=false;m.querySelector('.m').textContent='Déverrouillé. Les remises à zéro partagées touchent tout le groupe.';
+    act('🔵','Réinitialiser Bleu Bite','Remet le compteur du groupe à 0',async()=>{const w=call('writeShared');if(!w)throw 0;const ok=await w(ref=>ref.update({bleuBiteCount:0,bleuBiteLastBy:null}));if(ok===false)throw 0;ST.bleu=0;try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}lastLv=-1;if(page&&page._upd)page._upd();return 'Compteur remis à 0 ✅'},1);
+    act('⭐','Remettre Most Wanted à zéro','Ouvre la remise à zéro du classement',async()=>{m.remove();window.vzMwReset&&vzMwReset();return ''});
+    act('🏅','Effacer mes badges','Seulement sur ce téléphone',async()=>{ST={};try{localStorage.removeItem(SK)}catch(e){}return 'Badges effacés ✅'},1);
+    act('👋','Rejouer l’accueil guidé','Choix du profil au prochain lancement',async()=>{window.evgOnboardReset&&evgOnboardReset();return 'Au prochain lancement ✅'});
+    act('🎙️','Vider le cache d’El Patrón','Les voix seront regénérées',async()=>{try{await caches.delete('evg-patron-v1')}catch(e){}return 'Cache vidé ✅'},1);
+    act('🔄','Forcer la mise à jour','Recharge la dernière version de l’appli',async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='evg-patron-v1').map(k=>caches.delete(k)))}catch(e){}location.reload();return ''});
+  }
+  if(adminOk)open();
+  f.addEventListener('submit',async e=>{e.preventDefault();const v=(f.querySelector('input').value||'').trim().toUpperCase();if((await sha(v))===H_UNL){adminOk=true;open()}else msg('Code incorrect.')});
+  m.querySelector('.x').addEventListener('click',()=>m.remove());
+}
+window.evgAdmin=admin;
 
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
