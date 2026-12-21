@@ -4025,6 +4025,6 @@ Choisis la prochaine musique et assume-la en dansant`.split('\n');
             initSync();
             askWhoIsIt();
             radio.init();
-            try { day(Math.max(0,Math.min(2,Math.floor((Date.now()-Date.parse('2027-02-26T00:00:00+01:00'))/86400000)))); if (localStorage.getItem('vzIntro')) closeGtaTeaser();else startGtaTeaserAnimation(true); } catch (e) { closeGtaTeaser(); }
+            try { day(Math.max(0,Math.min(2,Math.floor((Date.now()-Date.parse('2027-02-26T00:00:00+01:00'))/86400000)))); startGtaTeaserAnimation(false); } catch (e) { closeGtaTeaser(); }
         });
     
