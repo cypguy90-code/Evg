@@ -85,8 +85,20 @@ function form(d){
 <label class="c"><input type="checkbox" name="r"> C'est réservé</label>
 <button class="nw-btn nw-go" type="submit">Ajouter au programme</button></form>`;
 }
+const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+function allSug(){
+  const st=g('appState')||{},cat=[...(st.customPlaces||[]),...(g('PLACES_CATALOG')||[])].filter(p=>p&&p.name&&p.cat!=='stay');
+  const seen=new Set(),out=[];
+  const add=o=>{const k=norm(o.name);if(!k||seen.has(k))return;seen.add(k);out.push(o)};
+  const ic={activity:'🎯',food:'🍽️',party:'🍻'};
+  cat.forEach(p=>add({i:ic[p.cat]||'📍',name:p.name,g:p.cat==='food'?'Manger':p.cat==='party'?'Sortir':'Activités',sub:[p.sub,p.area].filter(Boolean).join(' · '),price:p.price||'',desc:p.desc||'',maps:p.mapsUrl||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' Zaragoza'))}));
+  SUG.forEach(s=>add({i:s[0],name:s[1],g:'Visites et balades',sub:s[2],price:s[4],desc:s[3],maps:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s[5])}));
+  return out;
+}
+let SG=[];
 function sugg(){
-  return `<details><summary>💡 Idées à Saragosse (bars, visites, gratuit/payant)</summary>${SUG.map((s,i)=>`<div class="sg"><i>${s[0]}</i><div><b>${esc(s[1])}</b> <em>${esc(s[2])} · ${esc(s[4])}</em><br>${esc(s[3])}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[5])}" target="_blank" rel="noopener">Voir sur Maps ↗</a>${canEdit()?` · <a href="#" data-sug="${i}">+ Au programme</a>`:''}</div></div>`).join('')}<p style="font-size:11px;opacity:.5;margin-top:6px">Horaires et prix à vérifier sur place.</p></details>`;
+  SG=allSug();const G=['Visites et balades','Activités','Manger','Sortir'];
+  return `<details><summary>💡 Idées à Saragosse (${SG.length} lieux : bars, visites, gratuit/payant)</summary>${G.map(gr=>{const L=SG.map((s,i)=>[s,i]).filter(x=>x[0].g===gr);return L.length?`<p style="margin:10px 0 2px;font-weight:800;color:#ff3fa4">${gr} (${L.length})</p>`+L.map(([s,i])=>`<div class="sg"><i>${s.i}</i><div><b>${esc(s.name)}</b> <em>${esc(s.sub)}${s.price?' · '+esc(s.price):''}</em><br>${esc(s.desc)}<br><a href="${esc(s.maps)}" target="_blank" rel="noopener">Voir sur Maps ↗</a>${canEdit()?` · <a href="#" data-sug="${i}">+ Au programme</a>`:''}</div></div>`).join(''):''}).join('')}<p style="font-size:11px;opacity:.5;margin-top:6px">Horaires et prix à vérifier sur place.</p></details>`;
 }
 function render(){
   const host=document.getElementById('tab-qg');if(!host)return;
@@ -107,7 +119,7 @@ function onClick(ev){
   if(b.dataset.day){openDay=b.dataset.day;render()}
   else if(b.dataset.edit){editing=b.dataset.edit==='1';render()}
   else if(b.dataset.del&&canEdit()){if(!confirm('Retirer cette étape pour tout le groupe ?'))return;const id=b.dataset.del;save((t,l)=>{if(!l.prog||!l.prog[id])return false;delete l.prog[id]}).then(ok=>ok&&toast('Étape retirée'))}
-  else if(b.dataset.sug&&canEdit()){ev.preventDefault();const s=SUG[+b.dataset.sug];editing=true;render();const f=document.getElementById('nwForm');f.t.value=s[1];f.n.value=s[3];f.t.focus();f.scrollIntoView({block:'center'})}
+  else if(b.dataset.sug&&canEdit()){ev.preventDefault();const s=SG[+b.dataset.sug];if(!s)return;editing=true;render();const f=document.getElementById('nwForm');f.t.value=s.name.slice(0,60);f.n.value=(s.sub||'').slice(0,120);f.t.focus();f.scrollIntoView({block:'center'})}
 }
 function onSubmit(ev){
   if(ev.target.id!=='nwForm')return;ev.preventDefault();if(!canEdit())return;
