@@ -1,7 +1,16 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#ad64 .md65 .mh{margin:14px 0 6px;font:900 13px Inter;letter-spacing:2px;color:#ffd166}
+const css=`#sr66Go{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:16px;border:0;border-radius:20px;color:#fff;text-align:left;background:linear-gradient(110deg,#ff2a85,#ff8a3d 55%,#ffd166);box-shadow:0 0 0 2px #ffd16655,0 8px 26px #ff2a8566;animation:sr66p 2.4s ease-in-out infinite}
+#sr66Go i{font-style:normal;font-size:34px}#sr66Go b{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-size:28px;letter-spacing:2px;line-height:1}#sr66Go small{font:700 12px Inter;opacity:.9}
+@keyframes sr66p{50%{box-shadow:0 0 0 2px #ffd166aa,0 8px 34px #ff2a85aa}}
+#sr66F{position:fixed;right:14px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:38;width:58px;height:58px;border-radius:50%;border:0;font-size:28px;background:linear-gradient(135deg,#ff2a85,#ffd166);box-shadow:0 6px 20px #ff2a8588}
+#sr61 .tp{display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:8px 12px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff1a}
+#sr61 .tp .hd63{position:relative;width:54px;height:62px;flex:0 0 54px}#sr61 .tp .hd63 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#sr61 .tp .hd63 img.bl{filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(7) brightness(.9)}
+#sr61 .tp b{display:block;font:900 15px Inter}#sr61 .tp small{display:block;font-size:12px;opacity:.8}
+#sr61 .pl{font:800 14px/1.3 Inter;color:#ffd166;text-align:center;min-height:36px;margin:0 0 8px}
+#ad64 .md65 .mh{margin:14px 0 6px;font:900 13px Inter;letter-spacing:2px;color:#ffd166}
 #ad64 .md65 .me{opacity:.6;font-size:13px;margin:0}
 #ad64 .md65 .mr{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;margin-bottom:6px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1a;font-size:13px}
 #ad64 .md65 .mr button{flex:0 0 auto;padding:8px 10px;border-radius:10px;border:1px solid #ff6b6b88;background:#ff6b6b22;color:#fff;font:800 12px Inter}
@@ -366,7 +375,7 @@ function soiree(){
   const B=(ic,t,bg,fn,w)=>{const b=document.createElement('button');b.type='button';if(w)b.className='w';b.style.background='linear-gradient(135deg,'+bg+')';b.innerHTML='<i>'+ic+'</i><span></span>';b.querySelector('span').textContent=t;b.addEventListener('click',()=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),180);buzz(25);fn()});g.appendChild(b)};
   const fnc=()=>$('#fnCard');
   B('🍻','Thomas boit ou fait boire','#ffb703,#e63946',drink,1);
-  B('🔵','Bleu Bite !','#1e6bff,#00c2ff',()=>{bb()});
+  B('🔵','Bleu Bite !','#1e6bff,#00c2ff',()=>{bb();setTimeout(upTp,400)});
   B('🎙️','Gage pour Thomas','#ff2a85,#7b2ff7',()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()});
   B('⚡','Réflexes','#16c172,#0b5e45',reflex);
   B('🎲','Son au hasard','#ffd166,#c77d00',()=>{sbPlay(R(SB).file);stat('son')});
@@ -374,6 +383,13 @@ function soiree(){
   B('💰','Paris & comptes','#43ffbe,#0f6e8f',()=>{const b=fnc()&&[...fnc().querySelectorAll('.fn-grid button')].find(x=>/Paris/.test(x.textContent));b&&b.click()});
   B('⭐','Avis de recherche','#ff8a3d,#ff2a85',()=>{const b=fnc()&&[...fnc().querySelectorAll('.fn-grid button')].find(x=>/recherche/i.test(x.textContent));b&&b.click()});
   B('🏆','Récap','#c9a6ff,#5b2a9e',()=>{const b=fnc()&&[...fnc().querySelectorAll('.fn-grid button')].find(x=>/R.cap/.test(x.textContent));b&&b.click()});
+  const L=blueLvl();const tp=document.createElement('div');tp.className='tp';tp.innerHTML='<div class="hd63"><img alt="" src="assets/thomas-tete-v63.webp"><img class="bl" alt="" src="assets/thomas-tete-v63.webp"></div><div><b></b><small></small></div>';
+  const upTp=()=>{const l=blueLvl();tp.querySelector('.bl').style.opacity=l.o;tp.querySelector('b').textContent='Thomas : '+l.t.toLowerCase();tp.querySelector('small').textContent='Bleu Bite : '+l.c+' 🔵 · '+(ST.carte||0)+' cartes tirées'};upTp();
+  const PL=['Règle n°1 : Thomas ne paie jamais.','Règle n°2 : celui qui regarde son téléphone boit.','Règle n°3 : on ne dit pas « mariage », on dit « fin de carrière ».','Règle n°4 : Thomas doit trinquer avec tout le monde.','Règle n°5 : interdit de dire « je rentre ».','Règle n°6 : la policía a toujours raison.'];
+  const pl=document.createElement('p');pl.className='pl';pl.textContent=R(PL);
+  m.insertBefore(pl,g);m.insertBefore(tp,pl);
+  const plT=setInterval(()=>{if(!m.isConnected)return clearInterval(plT);pl.textContent=R(PL);upTp()},9000);
+  B('🎁','Surprise !','#58fff2,#8b3dff',()=>{const f=R([drink,reflex,()=>{bb();upTp()},()=>{sbPlay(R(SB).file)},()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()}]);f()},1);
   document.body.appendChild(m);
   try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}catch(e){}
@@ -381,6 +397,12 @@ function soiree(){
   m.querySelector('.x').addEventListener('click',()=>{m.remove();try{wl&&wl.release()}catch(e){}wl=null;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}});
 }
 window.evgSoiree=soiree;
+function hookSoireeGo(){
+  const tm=$('#hqHome .vzTimer');if(tm&&!$('#sr66Go')){const b=document.createElement('button');b.type='button';b.id='sr66Go';b.innerHTML='<i>🔥</i><span><b>MODE SOIRÉE</b><small>Gros boutons, gages, Bleu Bite : pose le téléphone sur la table</small></span>';b.addEventListener('click',soiree);tm.parentNode.insertBefore(b,tm.nextSibling)}
+  if(!$('#sr66F')){const f=document.createElement('button');f.type='button';f.id='sr66F';f.textContent='🔥';f.setAttribute('aria-label','Mode soirée');f.addEventListener('click',soiree);document.body.appendChild(f)}
+  const f=$('#sr66F');if(f){const h=new Date().getHours();f.hidden=!(h>=18||h<6)||!!document.querySelector('#sr61,#t55:not([hidden])')}
+}
+setInterval(()=>{try{hookSoireeGo()}catch(e){}},2000);
 function hookSoiree(){const t=$('#q52Soir');if(t&&!t.__61){t.__61=1;t.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();soiree()},true)}}
 /* -- Retours tactiles et compteurs -- */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a,[role=button]');if(!b)return;
@@ -523,6 +545,6 @@ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest
 
 function poster(){const l=$('#tab-qg .vzLoad');if(l&&!l.querySelector('.gzt')){const i=document.createElement('img');i.className='gzt';i.src='assets/gzt-home-v56.webp';i.alt='Grand Zeste Toto : Zaragoza';i.width=780;i.height=1040;i.decoding='async';l.appendChild(i)}}
 function jouerMix(){const d=document.getElementById('g53Rand');if(!d||document.getElementById('mx59Btn'))return;const b=d.cloneNode(false);b.id='mx59Btn';b.textContent='🎛️ Sons';b.addEventListener('click',mixer);d.parentNode.insertBefore(b,d.nextSibling)}
-function run(){nav();plan();poster();hookRadio();hookMore();jouerMix();hookProfile();hookSoiree();hookPassed();hookCast()}
+function run(){nav();plan();poster();hookRadio();hookMore();jouerMix();hookProfile();hookSoiree();hookPassed();hookCast();hookSoireeGo()}
 [0,500,1500,3500,7000].forEach(t=>setTimeout(run,t));
 })();
