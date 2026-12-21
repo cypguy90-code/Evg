@@ -127,4 +127,4 @@
 #vzMW .mwLog,#vzMW .mwAll,#vzMW section[aria-label='Comment gagner des points']{padding:14px;border-radius:20px;background:#12051f;border:1px solid #ffffff14}
 #wanted #mwDrinks{border:2px solid #ff2a8566!important;box-shadow:0 0 18px #ff2a8522;border-radius:20px!important}
 #wanted #mwDrinks>small{display:none}
-#wanted #mwDrinks>h3:first-of-type:before{content:'';display:block;height:28px;margin-bottom:6px;background:url(assets/mw-h-bet.png) left center/contain no-repeat}
+#wanted #mwDrinks>h3:first-of-type:before{content:'';display:block;height:28px;margin-bottom:6px;background:url(/assets/mw-h-bet.png) left center/contain no-repeat}
