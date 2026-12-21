@@ -1,0 +1,13 @@
+/* V33 · Mini-jeux : une seule charte (titres, boutons, encadrés) */
+.dx-new{display:none!important}
+.sp-card.dz-open .dx-h{font-size:30px;text-transform:uppercase;letter-spacing:1px}
+/* Boutons : même police, même arrondi, jamais coupés en deux */
+.sp-card.dz-open button:not(.sp-chip):not(.sp-glass):not(.dx-dot):not(.sp-bigbtn):not(.scat-btn):not(.w-7){border-radius:14px!important;font-family:Inter,system-ui,sans-serif!important;font-weight:800!important;font-size:14px!important;letter-spacing:.02em!important;text-transform:none!important;white-space:nowrap}
+#sp-bounties button.px-2\.5,#sp-quests button.px-3{font-size:12px!important;padding:8px 12px!important;flex-shrink:0}
+/* Boutons d'action principaux : même hauteur, même couleur */
+.sp-card.dz-open :is(.sp-btn,button.bg-vice-pink,button.bg-vice-gold,button.bg-vice-cyan,#wheelSpinBtn){min-height:44px;padding:11px 18px!important}
+.sp-card.dz-open :is(.sp-btn.red,button.bg-vice-pink,button.bg-vice-gold:not(.px-2\.5),#wheelSpinBtn){background:linear-gradient(135deg,#ff2a85,#9d4edd)!important;color:#fff!important;border:0!important}
+.sp-card.dz-open button.bg-vice-cyan{background:#241c47!important;border:1px solid rgba(0,240,255,.5)!important;color:#00f0ff!important}
+.sp-card.dz-open :is(.sp-btn,button)[disabled]{opacity:.45;filter:saturate(.6)}
+/* Duel : les deux zones restent lisibles */
+#sp-duel .sp-row select{min-width:0;flex:1}

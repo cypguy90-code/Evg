@@ -697,13 +697,13 @@ function openFuga3D(e){
  <div class="sp-card" id="sp-wheel"><img class="pd-title" loading="lazy" decoding="async" src="assets/e6775a0d61d374e0e3ae.png" alt="ROUE FOLLE" style="width:137px"><p class="sp-sub">Choisis une catégorie, tourne, subis.</p>
   <div class="sp-row" id="spWheelChips"></div>
   <div class="sp-wheelbox"><div class="sp-pin"></div><canvas id="spWheelCv" width="600" height="600"></canvas></div>
-  <div class="sp-row" style="justify-content:center"><button class="sp-btn" id="spWheelGo">🎡 TOURNER</button></div>
-  <div class="sp-out" id="spWheelOut">Prêt ? Appuie sur TOURNER.</div></div>
+  <div class="sp-row" style="justify-content:center"><button class="sp-btn" id="spWheelGo">🎡 Tourner</button></div>
+  <div class="sp-out" id="spWheelOut">Prêt ? Appuie sur Tourner.</div></div>
 
  <div class="sp-card" id="sp-duel"><img class="pd-title" loading="lazy" decoding="async" src="assets/9ae61ae8f46a53b8eade.png" alt="DUEL AU SHOT" style="width:170px"><p class="sp-sub">Téléphone posé entre vous. Attendez le « ¡FUEGO! », le plus lent boit. Taper trop tôt = perdu.</p>
   <div class="sp-row"><select class="sp-sel" id="spDA"></select><span>VS</span><select class="sp-sel" id="spDB"></select></div>
   <div class="sp-duel"><div class="sp-pad b" id="spPadB">Joueur 2<br>(touche ici)</div><div class="sp-pad a" id="spPadA">Joueur 1<br>(touche ici)</div></div>
-  <div class="sp-row" style="margin-top:8px"><button class="sp-btn" id="spDGo">⚔️ LANCER LE DUEL</button><button class="sp-btn alt" id="spDReset">Scores à 0</button></div>
+  <div class="sp-row" style="margin-top:8px"><button class="sp-btn" id="spDGo">⚔️ Lancer le duel</button><button class="sp-btn alt" id="spDReset">Scores à 0</button></div>
   <div class="sp-out" id="spDOut">Choisis les duellistes.</div></div>
 
  <div class="sp-card" id="sp-roulette"><img class="pd-title" loading="lazy" decoding="async" src="assets/7a19e0774747a738f962.webp" alt="ROULETTE DES VERRES" style="width:253px"><p class="sp-sub">Un verre est piégé (le bleu). On tourne dans le groupe, chacun choisit un verre.</p>
@@ -714,8 +714,8 @@ function openFuga3D(e){
 
  <div class="sp-card" id="sp-forbid"><img class="pd-title" loading="lazy" decoding="async" src="assets/fd635be4b11aa84fd363.png" alt="MOT INTERDIT" style="width:176px"><p class="sp-sub">Un mot banni pour tout le monde. Celui qui le dit boit. Le chrono tourne même écran éteint.</p>
   <div class="sp-row" id="spFChips"></div>
-  <div class="sp-out"><div id="spFWord" class="sp-big" style="font-size:26px">Appuie sur « NOUVEAU MOT »</div><div id="spFTimer"></div><div class="fb-bar"><i id="spFBar" style="width:0"></i></div></div>
-  <div class="sp-row" style="margin-top:8px"><button class="sp-btn" id="spFGo">🤐 NOUVEAU MOT</button><button class="sp-btn alt" id="spFStop">Arrêter</button></div>
+  <div class="sp-out"><div id="spFWord" class="sp-big" style="font-size:26px">Appuie sur « Nouveau mot »</div><div id="spFTimer"></div><div class="fb-bar"><i id="spFBar" style="width:0"></i></div></div>
+  <div class="sp-row" style="margin-top:8px"><button class="sp-btn" id="spFGo">🤐 Nouveau mot</button><button class="sp-btn alt" id="spFStop">Arrêter</button></div>
   <div class="sp-row" style="margin-top:8px"><input class="sp-sel" id="spFCustom" placeholder="Ou tape ton propre mot interdit" maxlength="24"></div>
   <p class="sp-sub" style="margin:12px 0 0">Quelqu’un l’a dit ? Touche son prénom : il prend un point (et il boit).</p>
   <div class="fb-players" id="spFPlayers"></div>
@@ -723,7 +723,7 @@ function openFuga3D(e){
 
  <div class="sp-card" id="sp-finger"><img class="pd-title" loading="lazy" decoding="async" src="assets/719c0304d7ef501abb54.png" alt="LE DOIGT DE LA HONTE" style="width:243px"><p class="sp-sub">Question « qui est le plus susceptible de… ». À 3 tout le monde pointe en même temps.</p>
   <div class="sp-out" id="spGOut">Prêts ?</div>
-  <div class="sp-row" style="margin-top:8px"><button class="sp-btn" id="spGGo">👉 UNE QUESTION</button></div></div>
+  <div class="sp-row" style="margin-top:8px"><button class="sp-btn" id="spGGo">👉 Une question</button></div></div>
 
  <div class="sp-card" id="sp-secret"><img class="pd-title" loading="lazy" decoding="async" src="assets/45c47097622c54d13fb6.png" alt="MISSION SECRÈTE" style="width:210px"><p class="sp-sub">Une mission perso par jour et par personne. Garde-la pour toi. Maintiens pour révéler.</p>
   <div class="sp-out" id="spMOut" style="user-select:none">Maintiens ce cadre appuyé pour révéler ta mission.</div>
@@ -737,32 +737,32 @@ function openFuga3D(e){
   <div id="spSList"></div></div>
 
  <div class="sp-card" id="sp-fortune"><img class="pd-title" loading="lazy" decoding="async" src="assets/5955180adfa3cd33814a.png" alt="MADAME IRMA" style="width:181px"><p class="sp-sub">Choisis une victime, Madame Irma voit tout.</p>
-  <div class="sp-row"><select class="sp-sel" id="spIWho"></select><button class="sp-btn" id="spIGo">🔮 VOIR L’AVENIR</button></div>
+  <div class="sp-row"><select class="sp-sel" id="spIWho"></select><button class="sp-btn" id="spIGo">🔮 Voir l’avenir</button></div>
   <div class="sp-out" id="spIOut">Madame Irma consulte les astres…</div></div>
 
  <div class="sp-card" id="sp-alibi"><img class="pd-title" loading="lazy" decoding="async" src="assets/ad9fa4a435c20b1c59b2.png" alt="ALIBI EXPRESS" style="width:173px"><p class="sp-sub">Un texto crédible (ou presque) à envoyer à la maison. À toi de juger si tu l’envoies.</p>
   <div class="sp-out" id="spAOut">Tire un alibi.</div>
-  <div class="sp-row" style="margin-top:8px"><button class="sp-btn" id="spAGo">📱 GÉNÉRER</button><button class="sp-btn alt" id="spACopy">Copier</button></div></div>
+  <div class="sp-row" style="margin-top:8px"><button class="sp-btn" id="spAGo">📱 Générer</button><button class="sp-btn alt" id="spACopy">Copier</button></div></div>
 
  <div class="sp-card" id="sp-surprise" style="text-align:center"><img class="pd-title" loading="lazy" decoding="async" src="assets/601c4af4e383351784be.png" alt="NE PAS APPUYER" style="width:196px"><p class="sp-sub">On t’a prévenu. Chaque pression = un son au hasard, sans répétition.</p>
   <button class="sp-bigbtn" id="spBig">NE PAS<br>APPUYER</button><div class="sp-out" id="spBOut">0 pression. Courageux ?</div></div>
 
- <div class="sp-card dx-card" id="sp-sober"><h4 class="dx-h">🚔 Test de sobriété <span class="dx-new">Nouveau</span></h4><p class="sp-sub">10 secondes pour toucher le point autant de fois que possible. Chaque tap à côté coûte des points. La Policía regarde.</p>
+ <div class="sp-card dx-card" id="sp-sober"><h4 class="dx-h">Test de sobriété</h4><p class="sp-sub">10 secondes pour toucher le point autant de fois que possible. Chaque tap à côté coûte des points. La Policía regarde.</p>
   <div class="dx-arena" id="dxArena" aria-label="Zone de test"><button type="button" class="dx-dot" id="dxDot" aria-label="Point à toucher"></button><span class="dx-timer" id="dxSTime">10,0 s</span></div>
   <div class="sp-row" style="margin-top:10px"><button class="sp-btn" id="dxSGo">Souffler dans le ballon</button></div>
   <div class="sp-out" id="dxSOut" aria-live="polite">Prêt ? Le dernier du classement paie sa tournée.</div><div class="sp-tally" id="dxSTally"></div></div>
 
- <div class="sp-card dx-card" id="sp-slot"><h4 class="dx-h">🎰 Machine à gages <span class="dx-new">Nouveau</span></h4><p class="sp-sub">Trois rouleaux : qui, fait quoi, à qui. Le résultat est sans appel.</p>
+ <div class="sp-card dx-card" id="sp-slot"><h4 class="dx-h">Machine à gages</h4><p class="sp-sub">Trois rouleaux : qui, fait quoi, à qui. Le résultat est sans appel.</p>
   <div class="dx-reels" aria-hidden="true"><div class="dx-reel" id="dxR0">?</div><div class="dx-reel" id="dxR1">?</div><div class="dx-reel" id="dxR2">?</div></div>
   <div class="sp-row" style="margin-top:10px"><button class="sp-btn" id="dxSlotGo">Tirer le levier</button></div>
   <div class="sp-out" id="dxSlotOut" aria-live="polite">Le casino de Saragosse est ouvert.</div></div>
 
- <div class="sp-card dx-card" id="sp-court"><h4 class="dx-h">⚖️ Tribunal de Saragosse <span class="dx-new">Nouveau</span></h4><p class="sp-sub">Un accusé, un chef d’accusation, et le groupe vote à main levée. La sentence tombe aussitôt.</p>
+ <div class="sp-card dx-card" id="sp-court"><h4 class="dx-h">Tribunal de Saragosse</h4><p class="sp-sub">Un accusé, un chef d’accusation, et le groupe vote à main levée. La sentence tombe aussitôt.</p>
   <div class="sp-row"><select class="sp-sel" id="dxCWho" aria-label="Accusé"></select><button class="sp-btn red" id="dxCGo">Accuser</button></div>
   <div class="sp-out" id="dxCOut" aria-live="polite">La cour attend son premier accusé.</div>
   <div class="sp-row" style="margin-top:10px"><button class="sp-btn alt" id="dxCYes" disabled>Coupable · 0</button><button class="sp-btn alt" id="dxCNo" disabled>Innocent · 0</button><button class="sp-btn" id="dxCEnd" disabled>Verdict</button></div></div>
 
- <div class="sp-card dx-card" id="sp-chaos"><h4 class="dx-h">🥴 Mode chaos <span class="dx-new">Nouveau</span></h4><p class="sp-sub">Deux réglages pour les fins de soirée. Astuce : tape 5 fois sur le logo en haut pour le code triche.</p>
+ <div class="sp-card dx-card" id="sp-chaos"><h4 class="dx-h">Mode chaos</h4><p class="sp-sub">Deux réglages pour les fins de soirée. Astuce : tape 5 fois sur le logo en haut pour le code triche.</p>
   <div class="sp-row"><button class="sp-btn" id="dxDrunk">Vision bourrée (12 s)</button><button class="sp-btn alt" id="dxShake" aria-pressed="false">📳 Secoue pour un son : OFF</button></div>
   <div class="sp-out" id="dxChaosOut" aria-live="polite">Active « Secoue pour un son », puis secoue le téléphone comme un shaker.</div></div>
 
@@ -1078,7 +1078,7 @@ function openFuga3D(e){
     <script src="assets/app/script1-e51678ce24.js"></script>
     <script src="assets/app/script2-9b93ecdc12.js"></script>
 <div class="mw"><dialog id="mwDialog" aria-labelledby="mwQuestion"><form onsubmit="event.preventDefault();mwSubmit()"><small id="mwContext"></small><h3 id="mwQuestion"></h3><select required aria-labelledby="mwQuestion" id="mwSelect"></select><p id="mwHint"></p><button>Confirmer</button><button type="button" class="mwAlt" id="mwRemove" onclick="mwSubmit(true)">Retirer</button><button type="button" class="mwAlt" onclick="mwEl('mwDialog').close()">Retour</button></form></dialog></div><link rel="stylesheet" id="sp-style" href="assets/app/sp-style-7aed8698d8.css">
-<script id="sp-script" src="assets/app/sp-script-71bc8ce8a3.js"></script>
+<script id="sp-script" src="assets/app/sp-script-8b443bed61.js"></script>
 <button type="button" id="dxTop" aria-label="Remonter en haut de la page">↑</button>
 <canvas id="dxConfetti" aria-hidden="true"></canvas>
 <link rel="stylesheet" id="dx-style" href="assets/app/dx-style-56e3adc271.css">
@@ -1208,7 +1208,7 @@ window.vzGag=function(id){
 <script id="vz-notif-js" src="assets/app/vz-notif-js-f6f3d6d6b0.js"></script>
 
 <!-- ===== V14 : Excuse-o-matic ===== -->
-<link rel="stylesheet" id="evgfun-style" href="assets/app/evgfun-style-0332ded8de.css">
+<link rel="stylesheet" id="evgfun-style" href="assets/app/evgfun-style-0332ded8de.css"><link rel="stylesheet" id="games-v33" href="assets/app/games-v33-css-e0842d3319.css">
 <dialog id="texcuse" class="sheet funSheet" aria-label="Excuse-o-matic">
  <div class="fsHead"><img loading="lazy" decoding="async" src="assets/gta-excuse.png" alt="Excuse-o-matic"><button type="button" data-close aria-label="Fermer">✕</button></div>
  <div class="fsBody" id="exBody"></div>

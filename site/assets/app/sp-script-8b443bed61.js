@@ -100,7 +100,7 @@ let fMin=10,fTimer=null;
 chips($('spFChips'),[[5,'5 min'],[10,'10 min'],[20,'20 min']],10,k=>fMin=+k);
 const fT=()=>store.get('forbid',{});
 function fTally(){const t=store.get('forbidTally',{}),box=$('spFPlayers');box.replaceChildren();people().forEach(p=>{const b=document.createElement('button');b.type='button';const n=document.createElement('span');n.textContent=p;const c=document.createElement('b');c.textContent=t[p]||0;b.append(n,c);b.onclick=()=>{if(!fT().end){toast('Lance d’abord un mot.');return}const tt=store.get('forbidTally',{});tt[p]=(tt[p]||0)+1;store.set('forbidTally',tt);fTally();toast(p+' a dit le mot interdit : il boit !');cue('forbidden')};box.appendChild(b)})}
-function fTick(){const s=fT();if(!s.end){$('spFWord').textContent='Appuie sur « NOUVEAU MOT »';$('spFWord').style.fontSize='26px';$('spFTimer').textContent='';$('spFBar').style.width='0';return}$('spFWord').style.fontSize='';const left=s.end-Date.now();
+function fTick(){const s=fT();if(!s.end){$('spFWord').textContent='Appuie sur « Nouveau mot »';$('spFWord').style.fontSize='26px';$('spFTimer').textContent='';$('spFBar').style.width='0';return}$('spFWord').style.fontSize='';const left=s.end-Date.now();
   $('spFWord').textContent=s.word.toUpperCase();
   if(left<=0){clearInterval(fTimer);$('spFTimer').textContent='Terminé ! Les survivants sont des légendes.';store.set('forbid',{});cue('police',true);return}
   const m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);$('spFTimer').textContent='Reste '+m+':'+String(sec).padStart(2,'0');$('spFBar').style.width=Math.max(0,left/((s.end-(s.start||s.end-fMin*60000)))*100)+'%'}
