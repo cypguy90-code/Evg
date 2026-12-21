@@ -1,7 +1,14 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`.bd61t{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:95;display:flex;gap:12px;align-items:center;padding:12px 18px;border-radius:18px;background:linear-gradient(90deg,#1a0b2e,#3a0b12);border:1px solid #ffd166;box-shadow:0 0 26px #ffd16688;color:#fff;font-family:Inter,system-ui;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+const css=`#cs62{position:fixed;inset:0;z-index:63;background:rgba(6,4,14,.94);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Inter,system-ui;color:#fff}
+#cs62 .c{max-width:400px;width:100%;border-radius:22px;padding:20px 18px;background:linear-gradient(160deg,#1a0b2e,#3a0b12);border:1px solid #58fff266;box-shadow:0 0 26px #58fff233}
+#cs62 h3{margin:0 0 6px;font-family:'Bebas Neue',Impact,sans-serif;font-size:32px;letter-spacing:2px;color:#58fff2}
+#cs62 .m{opacity:.85;font-size:14px;margin:0 0 10px}#cs62 ol{padding-left:18px;margin:0;font-size:14px;line-height:1.5}#cs62 li{margin-bottom:8px}
+#cs62 .t{font-size:12.5px;opacity:.75;margin:8px 0 12px}
+#cs62 .ok{width:100%;padding:13px;border:0;border-radius:14px;color:#fff;font:900 15px Inter;background:linear-gradient(90deg,#ff2a85,#8b3dff)}
+#cs62Btn{display:inline-flex;align-items:center;justify-content:center}
+.bd61t{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:95;display:flex;gap:12px;align-items:center;padding:12px 18px;border-radius:18px;background:linear-gradient(90deg,#1a0b2e,#3a0b12);border:1px solid #ffd166;box-shadow:0 0 26px #ffd16688;color:#fff;font-family:Inter,system-ui;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
 .bd61t.on{transform:translate(-50%,0)}
 .bd61t i{font-style:normal;font-size:30px}.bd61t small{display:block;font:900 10px Inter;letter-spacing:2px;color:#ffd166}.bd61t b{font:900 15px Inter}
 #pf61{position:fixed;inset:0;z-index:62;background:#0a0512;display:flex;justify-content:center;overflow:auto;font-family:Inter,system-ui;color:#fff}
@@ -354,6 +361,34 @@ const _pat=patron;patron=function(k){stat('pat');return _pat.apply(this,argument
 let _rr=null;
 function hookPassed(){let r=null;try{r=new Function('return typeof radio!=="undefined"?radio:null')()}catch(e){}if(!r||r.__61)return;r.__61=1;const oc=r.cue;r.cue=function(ev){if(ev==='passed'||ev==='scoreboard'){buzz([40,40,120]);const f=document.createElement('div');f.className='fx61';document.body.appendChild(f);setTimeout(()=>f.remove(),700)}return oc.apply(this,arguments)}}
 
+
+/* ===== V62 : bouton Cast (Presentation API si dispo, sinon recopie d'écran guidée) ===== */
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+function castHelp(msg){
+  if(document.getElementById('cs62'))return;const m=document.createElement('div');m.id='cs62';
+  const android='<li><b>Android :</b> fais glisser le haut de l’écran deux fois, puis appuie sur <b>Diffuser</b>, <b>Smart View</b> ou <b>Caster l’écran</b>, et choisis la télé.</li><li><b>Chromecast / Google TV :</b> appli <b>Google Home</b>, touche la télé, puis <b>Caster mon écran</b>.</li>';
+  const ios='<li><b>iPhone :</b> ouvre le <b>Centre de contrôle</b> (glisse depuis le coin en haut à droite), appuie sur <b>Recopie de l’écran</b> et choisis l’Apple TV ou la télé AirPlay.</li><li>Télé sans AirPlay : un iPhone ne peut pas recopier son écran sur un Chromecast. Lance la recopie depuis le téléphone Android d’un pote.</li>';
+  m.innerHTML='<div class="c"><h3>📺 SUR LA TÉLÉ</h3><p class="m"></p><ol>'+(isIOS?ios+android:android+ios)+'</ol><p class="t">Astuce : passe en <b>Mode soirée</b> avant de caster, les boutons seront énormes sur la télé.</p><button type="button" class="ok">Compris</button></div>';
+  m.querySelector('.m').textContent=msg||'Ton téléphone va afficher l’appli sur la télé, comme sur YouTube.';
+  document.body.appendChild(m);const c=()=>m.remove();m.querySelector('.ok').addEventListener('click',c);m.addEventListener('click',e=>{if(e.target===m)c()});
+}
+function cast(){
+  buzz(20);
+  if(!isIOS&&window.PresentationRequest){
+    try{const req=new PresentationRequest([location.origin+'/']);req.start().catch(err=>{if(err&&err.name==='NotAllowedError')return;castHelp('Ton téléphone n’a pas trouvé de télé compatible. Pas de souci, utilise la recopie d’écran :')});return}catch(e){}
+  }
+  castHelp(isIOS?'Sur iPhone, on passe par la recopie d’écran AirPlay :':'Ton navigateur ne sait pas caster directement. Utilise la recopie d’écran :');
+}
+window.evgCast=cast;
+function hookCast(){
+  if(document.getElementById('cs62Btn'))return;
+  const s=[...document.querySelectorAll('header button, .top-bar button, button')].find(b=>/Rechercher|recherche/i.test(b.getAttribute('aria-label')||'')&&b.getBoundingClientRect().top<90);
+  if(!s)return;
+  const b=document.createElement('button');b.type='button';b.id='cs62Btn';b.className=s.className;b.setAttribute('aria-label','Caster sur la télé');b.title='Caster sur la télé';
+  b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>';
+  b.addEventListener('click',cast);s.parentNode.insertBefore(b,s);
+}
+
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
   if(!panel||panel.querySelector('#p55sw'))return;
@@ -403,6 +438,6 @@ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest
 
 function poster(){const l=$('#tab-qg .vzLoad');if(l&&!l.querySelector('.gzt')){const i=document.createElement('img');i.className='gzt';i.src='assets/gzt-home-v56.webp';i.alt='Grand Zeste Toto : Zaragoza';i.width=780;i.height=1040;i.decoding='async';l.appendChild(i)}}
 function jouerMix(){const d=document.getElementById('g53Rand');if(!d||document.getElementById('mx59Btn'))return;const b=d.cloneNode(false);b.id='mx59Btn';b.textContent='🎛️ Sons';b.addEventListener('click',mixer);d.parentNode.insertBefore(b,d.nextSibling)}
-function run(){nav();plan();poster();hookRadio();hookMore();jouerMix();hookProfile();hookSoiree();hookPassed()}
+function run(){nav();plan();poster();hookRadio();hookMore();jouerMix();hookProfile();hookSoiree();hookPassed();hookCast()}
 [0,500,1500,3500,7000].forEach(t=>setTimeout(run,t));
 })();
