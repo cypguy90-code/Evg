@@ -25,6 +25,7 @@ const css=`#b57{position:fixed;inset:0;z-index:60;background:rgba(6,4,14,.94);di
 #t55 .t55g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #t55 .t55g button{position:relative;min-height:112px;border-radius:20px;border:1px solid #ffffff22;color:#fff;text-align:left;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;box-shadow:0 8px 22px #0007}
 #t55 .t55g button i{position:absolute;top:10px;left:12px;font-style:normal;font-size:30px}
+#t55 .t55g button:not(#t55Blue){padding-top:50px;justify-content:flex-start}
 #t55 .t55g button b{font:900 16px/1.1 Inter,system-ui}
 #t55 .t55g button span{font:600 12px/1.25 Inter,system-ui;opacity:.85}
 #t55 .t55g button em{position:absolute;top:10px;right:10px;font-style:normal;background:#ff2a85;border-radius:999px;padding:2px 8px;font-weight:900;font-size:12px}
@@ -43,27 +44,86 @@ const call=n=>{try{const f=new Function('return typeof '+n+'!=="undefined"?'+n+'
 const BLUES=['linear-gradient(135deg,#1e6bff,#00c2ff)','linear-gradient(135deg,#0033cc,#3d7bff)','linear-gradient(135deg,#00b4d8,#0077ff)','linear-gradient(135deg,#4b2bff,#00d4ff)','linear-gradient(135deg,#0a1f8f,#00e0ff)'];
 let page=null,bi=0;
 function blueCount(){const e=$('#blueHome');const m=e&&e.textContent.match(/\d+/);return m?m[0]:'0'}
+/* ---- Voix d'El Patrón pour les réactions (via /api/fish-tts, phrases mises en cache) ---- */
+const PAT={
+ bleu:['Bleu bite ! Encore une, Thomas ?','Ay ay ay, Thomas… bleu bite.','Le compteur explose, señor.'],
+ boit:['Bebe, Thomas, bebe !','Un vrai marié boit pour l’équipe.','Salud, cabrón !'],
+ equipe:['Tout le monde boit. Sauf le marié, il regarde.','Por la familia… et pour Thomas !'],
+ lent:['Lent comme une tortue après la sangria.','Thomas, tu dors ou tu réfléchis ?'],
+ rapide:['Rapide ! Ambre va être fière.','Des réflexes de torero, señor.'],
+ triche:['Tricheur ! On ne touche pas avant le vert.']
+};
+let patOn=true,patBusy=false;try{patOn=localStorage.getItem('t58_pat')!=='0'}catch(e){}
+async function patron(kind){
+  if(!patOn||patBusy)return;const list=PAT[kind];if(!list)return;const text=R(list);patBusy=true;
+  try{
+    const key=new Request('/__patron-cache/'+encodeURIComponent(text));let res=null,cache=null;
+    try{cache=await caches.open('evg-patron-v1');res=await cache.match(key)}catch(e){}
+    if(!res){const r=await fetch('/api/fish-tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw 0;res=r;if(cache)try{await cache.put(key,r.clone())}catch(e){}}
+    const url=URL.createObjectURL(await res.blob());const a=new Audio(url);a.onended=()=>{URL.revokeObjectURL(url);patBusy=false};await a.play();
+  }catch(e){patBusy=false}
+  setTimeout(()=>{patBusy=false},9000);
+}
+window.evgPatronReact=patron;
+
+/* ---- Test de réflexes de Thomas ---- */
+function reflex(){
+  if(document.getElementById('b57'))return;
+  const m=document.createElement('div');m.id='b57';
+  m.innerHTML='<div class="c"><h3>RÉFLEXES DE THOMAS</h3><div class="k">APPUIE DÈS QUE C’EST VERT</div><div class="rz" style="height:190px;border-radius:18px;margin:14px 0;display:flex;align-items:center;justify-content:center;font:900 22px Inter;background:#333">Touche pour commencer</div><div class="t" style="min-height:40px;font-size:18px"></div><button type="button" class="x">Fermer</button><div class="j">Plus de 400 ms : 1 gorgée (ou joker sans alcool).</div></div>';
+  document.body.appendChild(m);
+  const z=m.querySelector('.rz'),t=m.querySelector('.t');let st='idle',t0=0,to=0;
+  z.addEventListener('click',()=>{
+    if(st==='idle'||st==='done'){st='wait';z.style.background='#a3162b';z.textContent='Attends le vert…';t.textContent='';to=setTimeout(()=>{st='go';t0=performance.now();z.style.background='#16c172';z.textContent='MAINTENANT !'},1200+Math.random()*2600)}
+    else if(st==='wait'){clearTimeout(to);st='done';z.style.background='#333';z.textContent='Rejouer';t.textContent='Trop tôt ! 1 gorgée pour le tricheur.';patron('triche')}
+    else if(st==='go'){const ms=Math.round(performance.now()-t0);st='done';z.style.background='#333';z.textContent='Rejouer';
+      const v=ms<250?'Réflexes de pilote de karting 🏁':ms<400?'Encore frais 😎':ms<600?'Ça commence à tanguer 🥴':'Thomas, il est temps de boire de l’eau 💧';
+      t.textContent=ms+' ms : '+v;patron(ms<400?'rapide':'lent')}
+  });
+  m.querySelector('.x').addEventListener('click',()=>{clearTimeout(to);m.remove()});
+}
+function toJeuxABoire(){hide();const h=window.dx&&dx.hub;if(h)try{dx.hub()}catch(e){}else{const b=$('.mobile-tab-btn[data-tab=challenges]');b&&b.click()}
+  setTimeout(()=>{const s=[...document.querySelectorAll('#tab-challenges .fx-sh')].find(x=>/boire/i.test(x.textContent));if(s){if(s.getAttribute('aria-expanded')!=='true')s.click();s.scrollIntoView({behavior:'smooth',block:'start'})}},400)}
+
 function build(){
   page=document.createElement('section');page.id='t55';page.hidden=true;
   const img=($('#tab-qg .couple11 img')||{}).src||'';
-  page.innerHTML='<div class="t55h">'+(img?'<img alt="" src="'+img+'">':'')+'<div><h2>THOMAS</h2><div class="t55st">★★★★★ RECHERCHÉ</div></div></div><p class="t55s">Tout ce qui concerne le futur marié, au même endroit.</p><div class="t55g"></div>';
-  const g=page.querySelector('.t55g');
-  const card=(ic,t,s,bg,fn,cls,id)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;if(id)b.id=id;b.style.background=bg;b.innerHTML='<i>'+ic+'</i><b></b><span></span>';b.querySelector('b').textContent=t;b.querySelector('span').textContent=s;b.addEventListener('click',fn);g.appendChild(b);return b};
-  const blue=card('🔵','BLEU BITE !','Appuie dès qu’il dit une bêtise','',()=>{try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}bi=(bi+1)%BLUES.length;blue.style.background=BLUES[bi];blue.classList.add('pop');setTimeout(()=>{blue.classList.remove('pop');upd()},180);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}},'t55wide','t55Blue');
+  page.innerHTML='<div class="t55h">'+(img?'<img alt="" src="'+img+'">':'')+'<div><h2>THOMAS</h2><div class="t55st">★★★★★ RECHERCHÉ</div></div><button type="button" class="t58pat" style="margin-left:auto;border:1px solid #ffffff33;background:#ffffff12;color:#fff;border-radius:12px;padding:8px 10px;font:800 12px Inter"></button></div><p class="t55s">Le futur marié, ses bêtises et tout ce qu’on peut lui faire subir.</p>';
+  const pb=page.querySelector('.t58pat');const pl=()=>{pb.textContent=patOn?'🎙️ El Patrón ON':'🎙️ El Patrón OFF'};pl();pb.addEventListener('click',()=>{patOn=!patOn;try{localStorage.setItem('t58_pat',patOn?'1':'0')}catch(e){}pl();if(patOn)patron('boit')});
+  const sec=t=>{const h=document.createElement('p');h.className='t55s';h.style.cssText='margin:18px 2px 8px;opacity:1;font:900 13px Inter;letter-spacing:3px;color:#58fff2';h.textContent=t;page.appendChild(h);const g=document.createElement('div');g.className='t55g';page.appendChild(g);return g};
+  const card=(g,ic,t,s,bg,fn,cls,id)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;if(id)b.id=id;b.style.background=bg;b.innerHTML='<i>'+ic+'</i><b></b><span></span>';b.querySelector('b').textContent=t;b.querySelector('span').textContent=s;b.addEventListener('click',fn);g.appendChild(b);return b};
+  const chip=t=>()=>{hide();const c=[...document.querySelectorAll('#more .smChip')].find(x=>x.textContent.trim()===t);if(c)c.click()};
+  const G=n=>'linear-gradient(135deg,'+n+')';
+  // 1. Bleu Bite
+  const g0=document.createElement('div');g0.className='t55g';page.appendChild(g0);
+  const blue=card(g0,'🔵','BLEU BITE !','Appuie dès qu’il dit une bêtise','',()=>{try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}bi=(bi+1)%BLUES.length;blue.style.background=BLUES[bi];blue.classList.add('pop');setTimeout(()=>{blue.classList.remove('pop');upd()},180);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}patron('bleu')},'t55wide','t55Blue');
   blue.style.background=BLUES[0];
-  const big=document.createElement('button');big.type='button';big.className='t55wide';big.style.cssText='background:linear-gradient(135deg,#ffb703,#e63946);min-height:120px';big.innerHTML='<i>🍻</i><b>Thomas boit ou fait boire</b><span>Tire une carte : Thomas, un pote ou toute l’équipe</span>';big.addEventListener('click',drink);g.appendChild(big);
-  const ph=card('📱','Son téléphone','Réponds à Ambre à sa place','linear-gradient(135deg,#43ffbe,#0f8f6e)',()=>{window.openPhone&&openPhone()});
-  card('🎙️','El Patrón','Écris, il le dit avec sa voix','linear-gradient(135deg,#c9a6ff,#5b2a9e)',()=>{window.vzPatron&&vzPatron()});
-  card('★','Dossier Thomas','Ses casseroles, ses aveux','linear-gradient(135deg,#ff8a3d,#ff2a85)',()=>{const f=call('showHQ');f&&f('target')});
-  card('⚑','Paris sur Thomas','Qui craque en premier ?','linear-gradient(135deg,#ffd166,#f2a400)',()=>{const f=call('showHQ');f&&f('bets')});
-  card('🎙️','Messages d’Ambre','Ses vocaux pour Thomas','linear-gradient(135deg,#ff6fb5,#a3166b)',()=>{hide();const a=$('#ambreVm');const q=call('switchTab');q&&q('qg');setTimeout(()=>a&&a.scrollIntoView({behavior:'smooth',block:'center'}),150)},'t55wide');
-  const h=document.createElement('p');h.className='t55s';h.style.cssText='margin:18px 2px 8px;opacity:1;font:900 13px Inter;letter-spacing:3px;color:#58fff2';h.textContent='🎮 JEUX AVEC THOMAS';page.appendChild(h);
-  const g2=document.createElement('div');g2.className='t55g t55j';page.appendChild(g2);
-  const chip=t=>()=>{const c=[...document.querySelectorAll('#more .smChip')].find(x=>x.textContent.trim()===t);if(c)c.click()};
-  [['🔎','Où est Thomas ?','Retrouve-le sur la photo','#2a6bff,#58fff2'],['🎮','La Fuga 3D','Aide-le à fuir jusqu’au mariage','#ff8a3d,#ff2a85'],['🌆','Vice Zaragoza','Il est recherché en ville','#ff2a85,#7b2ff7'],['😈','Gages de Thomas','Ce qu’il doit faire ce soir','#e63946,#7a0b2e'],['💰','Primes sur Thomas','Mise sur ses bêtises','#ffd166,#c77d00'],['🙊','Excuse-o-matic','Ses excuses pour Ambre','#43ffbe,#0f6e8f'],['🕵️','Alibi express','Couvre-le en 30 s','#8b3dff,#2a0b5e'],['🔮','Madame Irma','Son avenir de marié','#c9a6ff,#5b2a9e']].forEach(([i,t,s,c])=>{const b=document.createElement('button');b.type='button';b.style.background='linear-gradient(135deg,'+c+')';b.innerHTML='<i>'+i+'</i><b></b><span></span>';b.querySelector('b').textContent=t;b.querySelector('span').textContent=s;b.addEventListener('click',()=>{hide();chip(t)()});g2.appendChild(b)});
+  // 2. À boire
+  const g1=sec('🍻 À BOIRE');
+  card(g1,'🍻','Thomas boit ou fait boire','Tire une carte : Thomas, un pote ou toute l’équipe',G('#ffb703,#e63946'),drink,'t55wide');
+  card(g1,'🍺','Tous les jeux à boire','Roue folle, duel au shot, roulette…',G('#ff8a3d,#a3162b'),toJeuxABoire);
+  card(g1,'😈','Gages de Thomas','Ce qu’il doit faire ce soir',G('#e63946,#7a0b2e'),chip('Gages de Thomas'));
+  // 3. Mini-jeux
+  const g2=sec('🕹️ TESTE THOMAS');
+  card(g2,'⚡','Réflexes de Thomas','Appuie dès que c’est vert',G('#16c172,#0b5e45'),reflex);
+  card(g2,'🧪','Test de sobriété','Peut-il encore marcher droit ?',G('#58fff2,#2a6bff'),chip('Test de sobriété'));
+  card(g2,'🔎','Où est Thomas ?','Retrouve-le sur la photo',G('#2a6bff,#8b3dff'),chip('Où est Thomas ?'));
+  card(g2,'🔮','Madame Irma','Son avenir de marié',G('#c9a6ff,#5b2a9e'),chip('Madame Irma'));
+  card(g2,'🙊','Excuse-o-matic','Ses excuses pour Ambre',G('#43ffbe,#0f6e8f'),chip('Excuse-o-matic'));
+  card(g2,'🕵️','Alibi express','Couvre-le en 30 s',G('#8b3dff,#2a0b5e'),chip('Alibi express'));
+  card(g2,'🎮','La Fuga 3D','Aide-le à fuir jusqu’au mariage',G('#ff8a3d,#ff2a85'),chip('La Fuga 3D'));
+  card(g2,'🌆','Vice Zaragoza','Il est recherché en ville',G('#ff2a85,#7b2ff7'),chip('Vice Zaragoza'));
+  // 4. Son univers
+  const g3=sec('📂 SON UNIVERS');
+  const ph=card(g3,'📱','Son téléphone','Réponds à Ambre à sa place',G('#43ffbe,#0f8f6e'),()=>{window.openPhone&&openPhone()});
+  card(g3,'🎙️','El Patrón','Écris, il le dit avec sa voix',G('#c9a6ff,#5b2a9e'),()=>{window.vzPatron&&vzPatron()});
+  card(g3,'★','Dossier Thomas','Ses casseroles, ses aveux',G('#ff8a3d,#ff2a85'),()=>{const f=call('showHQ');f&&f('target')});
+  card(g3,'💰','Paris & primes','Qui craque en premier ?',G('#ffd166,#c77d00'),()=>{const f=call('showHQ');f&&f('bets')});
+  card(g3,'🎙️','Messages d’Ambre','Ses vocaux pour Thomas',G('#ff6fb5,#a3166b'),()=>{hide();const a=$('#ambreVm');const q=call('switchTab');q&&q('qg');setTimeout(()=>a&&a.scrollIntoView({behavior:'smooth',block:'center'}),150)},'t55wide');
   function upd(){blue.querySelector('span').textContent='Compteur du week-end : '+blueCount()+' 🔵';const n=($('#tphoneBadge')||{}).textContent;let em=ph.querySelector('em');if(n&&+n>0){if(!em){em=document.createElement('em');ph.appendChild(em)}em.textContent=n}else if(em)em.remove()}
   page._upd=upd;document.body.appendChild(page);
 }
+
 function show(){if(!page)build();page._upd();page.hidden=false;page.scrollTop=0;const nb=$('[data-tab=places]');document.querySelectorAll('.mobile-tab-btn').forEach(b=>b.setAttribute('aria-current',b===nb?'page':'false'));}
 function hide(){if(page)page.hidden=true}
 function nav(){
@@ -105,7 +165,7 @@ function drink(){
   m.innerHTML='<div class="c"><h3>THOMAS BOIT OU FAIT BOIRE</h3><div class="k">TIRE UNE CARTE</div><div class="e">🍻</div><div class="t">Prêts ? Appuie sur « Tirer ».</div><button type="button" class="go">🎲 Tirer une carte</button><button type="button" class="x">Fermer</button><div class="j">🥤 Chaque gorgée peut se remplacer par un joker sans alcool : eau, soda ou gorgée de jus. Ça reste drôle pour tout le monde.</div></div>';
   document.body.appendChild(m);
   const t=m.querySelector('.t'),k=m.querySelector('.k'),e=m.querySelector('.e');
-  m.querySelector('.go').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*CARTES.length)}while(i===lastC);lastC=i;const c=CARTES[i];e.textContent=c[0];k.textContent=c[1];t.textContent=c[2]();if(navigator.vibrate)try{navigator.vibrate(40)}catch(_){} });
+  m.querySelector('.go').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*CARTES.length)}while(i===lastC);lastC=i;const c=CARTES[i];if(Math.random()<.5)patron(/ÉQUIPE/.test(c[1])?'equipe':'boit');e.textContent=c[0];k.textContent=c[1];t.textContent=c[2]();if(navigator.vibrate)try{navigator.vibrate(40)}catch(_){} });
   m.querySelector('.x').addEventListener('click',()=>m.remove());
   m.addEventListener('click',ev=>{if(ev.target===m)m.remove()});
 }
