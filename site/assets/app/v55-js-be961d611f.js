@@ -1,7 +1,22 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#sr66Go{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:16px;border:0;border-radius:20px;color:#fff;text-align:left;background:linear-gradient(110deg,#ff2a85,#ff8a3d 55%,#ffd166);box-shadow:0 0 0 2px #ffd16655,0 8px 26px #ff2a8566;animation:sr66p 2.4s ease-in-out infinite}
+const css=`#tv67{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:2.5vw;padding:3vw;background:radial-gradient(circle at 70% 0,#3a0b12,#07030c 70%);color:#fff;font-family:Inter,system-ui;overflow:hidden}
+#tv67 .ps{width:100%;height:100%;object-fit:contain;border-radius:2vw;box-shadow:0 0 4vw #ff2a8555}
+#tv67 .r{display:flex;flex-direction:column;gap:1.2vw;min-width:0}
+#tv67 .cd small{font:900 1.4vw Inter;letter-spacing:.4vw;color:#58fff2}#tv67 .cd b{display:block;font:900 5.2vw/1 Inter;color:#ffd166;text-shadow:0 0 2vw #ff2a85}
+#tv67 .th{display:flex;gap:1.6vw;align-items:center;padding:1vw 1.4vw;border-radius:1.6vw;background:#1e6bff33;border:2px solid #58fff255}
+#tv67 .hd63{position:relative;width:8vw;height:9.5vw}#tv67 .hd63 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#tv67 .hd63 img.bl{filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(7) brightness(.9)}
+#tv67 .lv{display:block;font:900 2.2vw Inter}#tv67 .bc{font:700 1.6vw Inter;opacity:.85}
+#tv67 h4{margin:.6vw 0 0;font:900 1.4vw Inter;letter-spacing:.3vw;color:#ff6fb5}
+#tv67 ol,#tv67 ul{margin:0;padding-left:2.4vw;font:700 1.6vw/1.5 Inter}#tv67 ol li{display:flex;justify-content:space-between;gap:1vw}#tv67 ol li b{color:#ffd166}
+#tv67 .rg{margin-top:auto;font:900 1.8vw Inter;color:#ffd166}
+#tv67 .fs{position:absolute;right:1.4vw;bottom:1.4vw;padding:.8vw 1.2vw;border-radius:1vw;border:1px solid #ffffff44;background:#ffffff14;color:#fff;font:800 1.1vw Inter;opacity:.6}
+@media (orientation:portrait){#tv67{grid-template-columns:1fr;grid-template-rows:42vh 1fr;padding:4vw}#tv67 .cd b{font-size:10vw}#tv67 .cd small,#tv67 h4{font-size:3vw}#tv67 ol,#tv67 ul,#tv67 .bc{font-size:3.4vw}#tv67 .lv,#tv67 .rg{font-size:4vw}#tv67 .hd63{width:16vw;height:19vw}#tv67 .fs{font-size:3vw}}
+#cs62 .u{font:900 18px Inter;color:#ffd166;text-align:center;padding:12px;border-radius:12px;background:#ffffff10;border:1px dashed #ffd16688;margin:4px 0 8px;word-break:break-all}
+#cs62 .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}#cs62 .bt button,#cs62 .tv{padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font:800 14px Inter}
+#cs62 .tv{width:100%;margin:6px 0 8px}
+#sr66Go{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:16px;border:0;border-radius:20px;color:#fff;text-align:left;background:linear-gradient(110deg,#ff2a85,#ff8a3d 55%,#ffd166);box-shadow:0 0 0 2px #ffd16655,0 8px 26px #ff2a8566;animation:sr66p 2.4s ease-in-out infinite}
 #sr66Go i{font-style:normal;font-size:34px}#sr66Go b{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-size:28px;letter-spacing:2px;line-height:1}#sr66Go small{font:700 12px Inter;opacity:.9}
 @keyframes sr66p{50%{box-shadow:0 0 0 2px #ffd166aa,0 8px 34px #ff2a85aa}}
 #sr66F{position:fixed;right:14px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:38;width:58px;height:58px;border-radius:50%;border:0;font-size:28px;background:linear-gradient(135deg,#ff2a85,#ffd166);box-shadow:0 6px 20px #ff2a8588}
@@ -426,10 +441,10 @@ function castHelp(msg){
 }
 function cast(){
   buzz(20);
-  if(!isIOS&&window.PresentationRequest){
-    try{const req=new PresentationRequest([location.origin+'/']);req.start().catch(err=>{if(err&&err.name==='NotAllowedError')return;castHelp('Ton téléphone n’a pas trouvé de télé compatible. Pas de souci, utilise la recopie d’écran :')});return}catch(e){}
+  if(!isIOS&&window.PresentationRequest&&!/Android/.test(navigator.userAgent)){
+    try{new PresentationRequest([location.origin+'/?tv=1']).start().catch(err=>{if(err&&err.name==='NotAllowedError')return;castShare()});return}catch(e){}
   }
-  castHelp(isIOS?'Sur iPhone, on passe par la recopie d’écran AirPlay :':'Ton navigateur ne sait pas caster directement. Utilise la recopie d’écran :');
+  castShare();
 }
 window.evgCast=cast;
 function hookCast(){
@@ -495,6 +510,44 @@ function admin(){
   m.querySelector('.x').addEventListener('click',()=>m.remove());
 }
 window.evgAdmin=admin;
+
+
+/* ===== V67 : écran télé (?tv=1 ou /tv) + Cast gratuit ===== */
+const TV_URL=location.origin+'/tv';
+const TVMODE=/[?&]tv=1/.test(location.search);
+function tvScreen(){
+  if(document.getElementById('tv67'))return;
+  const m=document.createElement('div');m.id='tv67';
+  m.innerHTML='<div class="l"><img class="ps" alt="" src="assets/gzt-home-v56.webp"></div><div class="r"><div class="cd"><small>DÉPART DANS</small><b></b></div><div class="th"><div class="hd63"><img alt="" src="assets/thomas-tete-v63.webp"><img class="bl" alt="" src="assets/thomas-tete-v63.webp"></div><div><b class="lv"></b><span class="bc"></span></div></div><h4>★ MOST WANTED</h4><ol class="mw"></ol><h4>📍 DERNIERS SIGNALEMENTS</h4><ul class="sg"></ul><p class="rg"></p></div><button type="button" class="fs">Plein écran</button>';
+  document.body.appendChild(m);document.body.style.overflow='hidden';
+  m.querySelector('.fs').addEventListener('click',()=>{try{document.documentElement.requestFullscreen()}catch(e){}});
+  const PL=['Règle n°1 : Thomas ne paie jamais.','Celui qui regarde son téléphone boit.','On ne dit pas « mariage », on dit « fin de carrière ».','Interdit de dire « je rentre ».','La policía a toujours raison.','Bleu Bite : on appuie, Thomas bleuit.'];
+  let k=0;
+  function tick(){
+    const T=Date.parse('2027-02-26T15:00:00+01:00')-Date.now();const cd=m.querySelector('.cd b');
+    if(T>0){const d=Math.floor(T/864e5),h=Math.floor(T/36e5)%24,mi=Math.floor(T/6e4)%60,s=Math.floor(T/1e3)%60;cd.textContent=d+' j '+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':'+String(s).padStart(2,'0')}else{cd.textContent='C’EST PARTI 🔥';m.querySelector('.cd small').textContent='EVG EN COURS'}
+    if(k++%3)return;
+    const L=blueLvl();m.querySelector('.th .bl').style.opacity=L.o;m.querySelector('.lv').textContent='Thomas : '+L.t.toLowerCase();m.querySelector('.bc').textContent='Bleu Bite : '+L.c+' 🔵';
+    let rows=[];try{rows=(window.mwRows?mwRows():[]).slice().sort((a,b)=>(b.total||0)-(a.total||0)).slice(0,6)}catch(e){}
+    const ol=m.querySelector('.mw');ol.innerHTML='';rows.forEach(r=>{const li=document.createElement('li');li.innerHTML='<span></span><b></b>';li.querySelector('span').textContent=r.name;li.querySelector('b').textContent=(r.total||0)+' pts';ol.appendChild(li)});
+    if(!rows.length)ol.innerHTML='<li><span>Classement en attente…</span></li>';
+    const f=funData();const sg=Object.values(f.seen||{}).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,4);const ul=m.querySelector('.sg');ul.innerHTML='';
+    sg.forEach(x=>{const li=document.createElement('li');li.textContent=(x.txt||'')+' — '+(x.by||'');ul.appendChild(li)});if(!sg.length)ul.innerHTML='<li>Personne n’a encore vu Thomas…</li>';
+    if(k%15===1)m.querySelector('.rg').textContent=R(PL);
+  }
+  tick();setInterval(tick,1000);
+}
+if(TVMODE){try{localStorage.setItem('evg_onboard_v1','1')}catch(e){}const go=()=>{try{const s=document.getElementById('gtaTeaserSplash');if(s){s.style.display='none';document.body.classList.remove('teaser-active')}}catch(e){}tvScreen()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(go,300));else setTimeout(go,300)}
+function castShare(){
+  if(document.getElementById('cs62'))return;const m=document.createElement('div');m.id='cs62';
+  m.innerHTML='<div class="c"><h3>📺 SUR LA TÉLÉ</h3><p class="m">Gratuit et sans appli : la télé affiche un écran spécial (compte à rebours, Thomas qui bleuit, classement, signalements), qui se met à jour tout seul.</p><div class="u"></div><div class="bt"><button type="button" class="cp">📋 Copier le lien</button><button type="button" class="sh">📤 Envoyer</button></div><ol><li><b>Télé connectée</b> : ouvre son navigateur internet et tape le lien ci-dessus.</li><li><b>Ordinateur branché à la télé</b> (HDMI) : ouvre le lien dans Chrome, puis appuie sur « Plein écran ».</li><li><b>Chromecast</b> : sur un ordinateur, ouvre le lien dans Chrome, menu ⋮ puis « Caster… », puis choisis le Chromecast.</li><li><b>Depuis le téléphone</b> : recopie d’écran (Android : Diffuser ou Smart View. iPhone : Recopie de l’écran AirPlay).</li></ol><button type="button" class="tv">👀 Voir l’écran télé ici</button><button type="button" class="ok">Fermer</button></div>';
+  m.querySelector('.u').textContent=TV_URL.replace(/^https?:\/\//,'');
+  document.body.appendChild(m);const c=()=>m.remove();
+  m.querySelector('.cp').addEventListener('click',e=>{try{navigator.clipboard.writeText(TV_URL);e.target.textContent='✅ Copié'}catch(_){}});
+  m.querySelector('.sh').addEventListener('click',()=>{if(navigator.share)navigator.share({title:'EVG Thomas · Télé',url:TV_URL}).catch(()=>{});else{try{navigator.clipboard.writeText(TV_URL)}catch(_){}}});
+  m.querySelector('.tv').addEventListener('click',()=>{location.href=TV_URL});
+  m.querySelector('.ok').addEventListener('click',c);m.addEventListener('click',e=>{if(e.target===m)c()});
+}
 
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
