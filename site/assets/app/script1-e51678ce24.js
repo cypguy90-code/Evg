@@ -2875,6 +2875,7 @@
         }
 
         function askWhoIsIt() {
+            try { if (window.evgOnboard && window.evgOnboard(selectParticipant, PARTICIPANTS, () => radio.welcome())) return; } catch (e) {}
             try { if (PARTICIPANTS.includes(localStorage.getItem('evg_user'))) return; } catch (e) {}
             const box = document.createElement('div');
             box.id = 'whoModal';
