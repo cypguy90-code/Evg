@@ -564,12 +564,43 @@ const FX={
 };
 let fxLast=0;
 function fx(kind,patP){
-  if(!patOn)return;const now=Date.now();if(now-fxLast<1500)return;fxLast=now;
+  if(!patOn)return;const now=Date.now();if(now-fxLast<1200)return;fxLast=now;
   const c=FX[kind];if(!c)return;const [id,pk]=R(c);const it=SB.find(x=>x.id===id);if(!it)return;
   sbPlay(it.file);const a=sbA;stat('son');
   if(pk&&a&&Math.random()<(patP==null?.5:patP)){a.addEventListener('ended',()=>{lastPat=0;patAuto(pk,1,150)},{once:true})}
 }
 window.evgFx=fx;
+
+/* ---- V69 : déclencheurs sonores dans toute l'appli ---- */
+Object.assign(FX,{
+ accueil:[['gtasan','hola'],['ahshit','hola']],plan:[['toctoc','plan'],['malentendu','plan']],jeux:[['un-deux-trois','jeux'],['melange','jeux']],
+ tel:[['toctoc','tel'],['presente','tel']],money:[['zembenvoyons','money'],['benvoyons','money'],['ohbizarre','money']],
+ vote:[['macron','oui'],['prejent','oui']],photo:[['monsieur','rire'],['riredamiens','rire']],roue:[['melange','jeux']],
+ recap:[['mission','bravo'],['perpignan','bravo']],sortir:[['tchoin','nuit'],['bismillah','nuit']],wanted:[['policia','thomas'],['jacquouille','thomas']],
+ ferme:[['terminebonsoir',null]],rire:[['risitas','rire'],['riredamiens','rire']]
+});
+function fxFor(b){
+  if(b.closest('#b57,#mx59,#sr61,#ad64,#pf61,#cs62,#evgTeaserVid')||b.id==='t55Blue')return null;
+  const t=(b.textContent||'').toLowerCase(),tab=b.dataset&&b.dataset.tab;
+  if(tab==='qg')return 'accueil';if(tab==='plan')return 'plan';if(tab==='challenges')return 'jeux';
+  if(b.id==='tphoneSpot'||/téléphone|tél de thomas/.test(t))return 'tel';
+  if(/bleu bite/.test(t))return 'bleu';
+  if(b.id==='spWheelGo'||/tourner|roue/.test(t))return 'roue';
+  if(b.id==='spDGo'||/duel/.test(t))return 'duel';
+  if(/pari|mise|prime|dépense|compte|budget/.test(t))return 'money';
+  if(/vote|voter|♥/.test(t))return 'vote';
+  if(/photo/.test(t))return 'photo';
+  if(/récap|classement|most wanted/.test(t))return 'recap';
+  if(/gage|défi/.test(t))return 'gage';
+  if(/recherche|signal|où est thomas|dossier/.test(t))return 'wanted';
+  if(/bar|boîte|club|soirée|sortir|lieux/.test(t))return 'sortir';
+  if(/^\s*(✕|fermer|quitter)\s*$/.test(t))return 'ferme';
+  if(b.matches('.dz-tile,.vzStar,.smChip'))return 'jeux';
+  return Math.random()<.12?'rire':null;
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a,[role=button]');if(!b)return;
+  let busy=false;try{const r=new Function('return typeof radio!=="undefined"?radio:null')();busy=r&&r.busy}catch(_){}
+  if(busy)return;const k=fxFor(b);if(k)setTimeout(()=>fx(k,.6),60)});
 
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
