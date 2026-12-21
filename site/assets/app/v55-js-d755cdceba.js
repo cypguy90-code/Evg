@@ -1,7 +1,21 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#b57{position:fixed;inset:0;z-index:60;background:rgba(6,4,14,.94);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Inter,system-ui,sans-serif;color:#fff}
+const css=`#mx59{position:fixed;inset:0;z-index:60;background:rgba(6,4,14,.96);display:flex;justify-content:center;font-family:Inter,system-ui,sans-serif;color:#fff;overflow:auto}
+#mx59 .mxc{width:100%;max-width:460px;padding:calc(16px + env(safe-area-inset-top)) 14px 40px}
+#mx59 .mxh{display:flex;align-items:center;justify-content:space-between}
+#mx59 h3{font-family:'Bebas Neue',Impact,sans-serif;font-size:28px;white-space:nowrap;letter-spacing:2px;margin:0;color:#ffd166}
+#mx59 .mxx{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font-size:18px}
+#mx59 .mxr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#mx59 .mxr button{padding:14px 8px;border:0;border-radius:14px;color:#fff;font:900 14px Inter;background:linear-gradient(90deg,#ff2a85,#8b3dff);box-shadow:0 0 16px #ff2a8555}
+#mx59 .mxtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+#mx59 .mxtabs button{flex:0 0 auto;padding:9px 12px;border-radius:999px;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;font:800 13px Inter}
+#mx59 .mxtabs button.on{background:#ffd166;color:#1a0b2e;border-color:#ffd166}
+#mx59 .mxg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mx59 .mxg button{position:relative;min-height:78px;border-radius:16px;border:1px solid #ffffff22;color:#fff;text-align:left;padding:30px 10px 10px;font:800 13px/1.2 Inter;box-shadow:0 6px 16px #0006;transition:transform .12s}
+#mx59 .mxg button i{position:absolute;top:8px;left:10px;font-style:normal;font-size:18px}
+#mx59 .mxg button.hit{transform:scale(.94);filter:brightness(1.3)}
+#b57{position:fixed;inset:0;z-index:60;background:rgba(6,4,14,.94);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Inter,system-ui,sans-serif;color:#fff}
 #b57 .c{width:100%;max-width:380px;text-align:center;border-radius:22px;padding:22px 18px;background:linear-gradient(160deg,#3a0b12,#1a0b2e);border:1px solid #ffd16677;box-shadow:0 0 30px #ff2a8555}
 #b57 h3{font-family:'Bebas Neue',Impact,sans-serif;font-size:36px;letter-spacing:2px;margin:0;color:#ffd166}
 #b57 .k{font-size:12px;letter-spacing:3px;color:#58fff2;margin:6px 0 2px}
@@ -113,6 +127,8 @@ function build(){
   card(g2,'🕵️','Alibi express','Couvre-le en 30 s',G('#8b3dff,#2a0b5e'),chip('Alibi express'));
   card(g2,'🎮','La Fuga 3D','Aide-le à fuir jusqu’au mariage',G('#ff8a3d,#ff2a85'),chip('La Fuga 3D'));
   card(g2,'🌆','Vice Zaragoza','Il est recherché en ville',G('#ff2a85,#7b2ff7'),chip('Vice Zaragoza'));
+  const g4=sec('🔊 AMBIANCE');
+  card(g4,'🎛️','Table de mixage','Les '+SB.length+' sons de l’appli + les répliques d’El Patrón',G('#ffd166,#ff2a85'),mixer,'t55wide');
   // 4. Son univers
   const g3=sec('📂 SON UNIVERS');
   const ph=card(g3,'📱','Son téléphone','Réponds à Ambre à sa place',G('#43ffbe,#0f8f6e'),()=>{window.openPhone&&openPhone()});
@@ -170,6 +186,45 @@ function drink(){
   m.addEventListener('click',ev=>{if(ev.target===m)m.remove()});
 }
 
+
+/* ---- Table de mixage : tous les sons de l'appli + El Patrón ---- */
+const SB=[{"id":"aqua","label":"Aquapute","file":"aquapute.mp3","cat":"culte"},{"id":"monsieur","label":"C’est moi, je suis un monsieur","file":"cest-moi-je-suis-un-monsieur.mp3","cat":"culte"},{"id":"melange","label":"Et je mélange · Kaaris","file":"et-je-melange-kaaris.mp3","cat":"culte"},{"id":"pasbien","label":"Pas bien, Monsieur · Damiens","file":"francois-damiens-pas-bien-mr.mp3","cat":"culte"},{"id":"hydro","label":"Hydropute","file":"hydropute.mp3","cat":"culte"},{"id":"casse","label":"Il nous casse les couilles","file":"il-nous-casse-les-couilles.mp3","cat":"culte"},{"id":"octoalk","label":"Octopute · Alkpote","file":"octopute-alkpote.mp3","cat":"culte"},{"id":"octo","label":"Octopute","file":"octopute.mp3","cat":"culte"},{"id":"presente","label":"Présentez-vous !","file":"presentez-vous.mp3","cat":"culte"},{"id":"vald","label":"Pute pute · Vald & Alkpote","file":"pute-pute-vald-alkapote.mp3","cat":"culte"},{"id":"refgitan","label":"Réf gitan","file":"ref-gitan.mp3","cat":"culte"},{"id":"malentendu","label":"Sur un malentendu, ça peut marcher","file":"sur-un-malentendu-ca-peut-marcher.mp3","cat":"culte"},{"id":"dalle","label":"T’as la dalle et t’as envie de ken","file":"ta-la-dalle-et-ta-envie-de-ken.mp3","cat":"culte"},{"id":"tchoin","label":"Tchoin tchoin tchoin","file":"tchoin-tchoin-tchoin.mp3","cat":"culte"},{"id":"bleubite","label":"Bleu Métal, Bleu Bite","cat":"alcool","file":"bleu-bite.mp3","freq":520},{"id":"alcoolcool","label":"Mot Cool dans Alcool","cat":"alcool","file":"lalcool-cest-pas-cool.mp3","freq":440},{"id":"sardines","label":"Les Sardines","cat":"alcool","file":"les-sardines.mp3","freq":587},{"id":"vendredibleu","label":"Vendredi Bleu Chicandier","cat":"alcool","file":"vendredi-apres-midi-bleu-chicandier.mp3","freq":494},{"id":"couscous","label":"Couscous Merguez","cat":"alcool","file":"couscous-merguez.mp3","freq":392},{"id":"branlette","label":"Branlette Collective","cat":"alcool","file":"je-propose-une-branlette-collective.mp3","freq":349},{"id":"fumer","label":"Mais Vous Fumez Monsieur","cat":"alcool","file":"mais-vous-fumez-monsieur.mp3","freq":415},{"id":"gtasan","label":"GTA San Andreas Intro","cat":"gta","file":"gta-san-andreas-abertura-oficial.mp3","freq":330},{"id":"gta6wasted","label":"GTA VI Wasted","cat":"gta","file":"gta-6-wasted-sound.mp3","freq":196},{"id":"gtavdeath","label":"GTA V Death","cat":"gta","file":"gta-v-death-sound-effect-102.mp3","freq":165},{"id":"policia","label":"Sirène Policía","cat":"gta","file":"sirene-da-policia-militar.mp3","freq":680},{"id":"ahshit","label":"Ah Shit Here We Go Again","cat":"gta","file":"y2mate_OQnyD9i.mp3","freq":293},{"id":"mission","label":"Mission Passed Respect+","cat":"gta","file":"mission-passed.mp3","freq":659},{"id":"perpignan","label":"Perpignan Saint-Germain","cat":"sport","file":"perpignan-saint-germain.mp3","freq":523},{"id":"messi","label":"Encara Messi Gol","cat":"sport","file":"gol-messi-vs-getafe-narrat-per-puyal-full-hd-1080p-audiotrimmer.mp3","freq":698},{"id":"mbappe","label":"Mbappé Football Changé","cat":"sport","file":"mbappe-le-football-il-a-change.mp3","freq":466},{"id":"nulgermin","label":"Nul Nul Germain","cat":"sport","file":"nul-nul-germain.mp3","freq":247},{"id":"paszinedine","label":"Pas Ça Zinédine","cat":"sport","file":"pas_ca_zinedine_ok.mp3","freq":311},{"id":"siuuuu","label":"Siuuuuu !","cat":"sport","file":"suuuuuuuuuuuuu.mp3","freq":784},{"id":"outusors","label":"Où Tu Sors ou Je Te Sors","cat":"culte","file":"francois-damiens-ou-tu-sors-ou-je-te-sors.mp3","freq":370},{"id":"riredamiens","label":"Rire François Damiens","cat":"culte","file":"francois-damiens-rire-real.mp3","freq":622},{"id":"terminebonsoir","label":"Terminé Bonsoir Damiens","cat":"culte","file":"termine-bonsoir-francois-damiens.mp3","freq":277},{"id":"jacquouille","label":"Jacquouille La Fripouille","cat":"culte","file":"jacquouille-la-fripouille.mp3","freq":440},{"id":"poulardes","label":"Où Sont Les Poulardes","cat":"culte","file":"les-visiteurs-ou-sont-les-poulardes.mp3","freq":493},{"id":"merdasse","label":"C’est De La Merdasse","cat":"culte","file":"les-visiteurs-la-merdasse.mp3","freq":220},{"id":"toctoc","label":"Toc Toc Qui Frappe","cat":"culte","file":"toc-toc-on-frappe-a-ma-porte.mp3","freq":554},{"id":"zizi","label":"Tu Veux Mon Zizi","cat":"culte","file":"tu-veux-mon-zizi_jwdSTZd.mp3","freq":659},{"id":"patrick","label":"Patrick Sébastien Échangistes","cat":"culte","file":"sans-titre_rXyNcXc.mp3","freq":392},{"id":"leboeuf","label":"Franck Leboeuf Voiture","cat":"culte","file":"salut-cest-frank-leboeuf-complet.mp3","freq":330},{"id":"bismillah","label":"Bismillah Le Soir","cat":"culte","file":"bismillah-le-soir.mp3","freq":261},{"id":"prejent","label":"Préjent !","cat":"culte","file":"mathieu-mateya-prejent.mp3","freq":587},{"id":"maladetoi","label":"T’es Malade Toi","cat":"culte","file":"tes_malade_toi.mp3","freq":349},{"id":"courir","label":"Je Vais Te Faire Courir","cat":"culte","file":"je-vais-te-faire-courrir-pd.mp3","freq":415},{"id":"benvoyons","label":"Ben Voyons Zemmour","cat":"clash","file":"_ben-voyons_-eric-zemmour.mp3","freq":311},{"id":"ohbizarre","label":"Oh Comme C’est Bizarre","cat":"clash","file":"zemmour-oh-comme-cest-bizarre.mp3","freq":466},{"id":"cestbizarre","label":"C’est Bizarre","cat":"clash","file":"zemmour-cest-bizzare.mp3","freq":440},{"id":"macron","label":"For Sure Macron","cat":"clash","file":"for-sure-macron.mp3","freq":370},{"id":"fermephys","label":"Ferme-La Physiquement","cat":"clash","file":"ferme-la-physiquement.mp3","freq":233},{"id":"fermegitan","label":"Ferme Ta Gueule Gitan","cat":"clash","file":"ferme-ta-geule-gitan.mp3","freq":207},{"id":"tagueule","label":"Ta Gueule !","cat":"clash","file":"ta-gueule_6iavH8Q.mp3","freq":196},{"id":"henninul","label":"Henni T’es Nul","cat":"clash","file":"henni-tes-nul_jb1Jn8Z.mp3","freq":261},{"id":"romanos","label":"Dehors Les Romanos","cat":"clash","file":"dehors-les-romanos.mp3","freq":293},{"id":"moigitan","label":"Moi Gitan","cat":"clash","file":"moi-gitantech_c0eRdQf.mp3","freq":493},{"id":"germany","label":"Germany March","cat":"clash","file":"germany-march.mp3","freq":220},{"id":"kaaris","label":"Kaaris","cat":"clash","file":"kaaris-je-vais-tenculer.mp3","freq":180},{"id":"risitas","label":"El Risitas (le rire)","cat":"culte","file":"el-risitas-funniest-laugh.mp3","freq":330},{"id":"eddy","label":"Eddy Malou","cat":"culte","file":"eddy-malou-final.mp3","freq":260},{"id":"republique","label":"La République, c’est moi","cat":"clash","file":"la-republique-cest-moi-jlmelenchon.mp3","freq":240},{"id":"zemmour","label":"Avec mes abonnés","cat":"clash","file":"la-chui-avec-mes-abonnes-zemmour.mp3","freq":200},{"id":"finkielkraut","label":"Taisez-vous","cat":"clash","file":"finkielkraut-taisez-vous.mp3","freq":210},{"id":"un-deux-trois","label":"Le 123","cat":"culte","file":"123.mp3","freq":300},{"id":"papacito","label":"Papacito : Daronne","cat":"clash","file":"papacito-daronne.mp3","freq":190}];
+Object.assign(PAT,{
+ bravo:['Mission réussie. Respect, amigos.','Ça, c’est du travail de professionnel.'],
+ rate:['Wasted… comme Thomas samedi soir.','Raté. On recommence, et on boit.'],
+ verdict:['Le tribunal de Saragosse a parlé.','Coupable ! Évidemment.'],
+ chaos:['¡Qué locura! Ce groupe est incontrôlable.','Même la policía a peur de vous.'],
+ hola:['Hola amigos, ici El Patrón. Bienvenue à Zaragoza.','Thomas est recherché. Récompense : une tournée.','Ce soir, personne ne rentre tôt. Personne.','À la santé du futur marié !','Silence ! El Patrón parle.']
+});
+const CATS=[['patron','🎙️','El Patrón','#c9a6ff,#5b2a9e'],['alcool','🍻','Apéro','#ffb703,#e63946'],['gta','🚨','GTA','#ff2a85,#2a6bff'],['sport','⚽','Foot','#16c172,#0b5e45'],['culte','🎬','Culte','#ff8a3d,#ff2a85'],['clash','🥊','Clash','#8b3dff,#2a0b5e']];
+let sbA=null;
+function sbPlay(file){try{if(sbA){sbA.pause()}sbA=new Audio('assets/'+file);sbA.play().catch(()=>{})}catch(e){}}
+function patSay(text){const k=Object.keys(PAT).find(k=>PAT[k].includes(text));const old=PAT._one;PAT._one=[text];patron('_one');}
+function mixer(){
+  if(document.getElementById('mx59'))return;
+  const m=document.createElement('div');m.id='mx59';
+  m.innerHTML='<div class="mxc"><div class="mxh"><h3>🎛️ TABLE DE MIXAGE</h3><button type="button" class="mxx" aria-label="Fermer">✕</button></div><div class="mxr"><button type="button" class="mxrand">🎲 Son au hasard</button><button type="button" class="mxmix">🎙️ Patrón + son</button></div><div class="mxtabs"></div><div class="mxg"></div></div>';
+  document.body.appendChild(m);
+  const tabs=m.querySelector('.mxtabs'),g=m.querySelector('.mxg');
+  function showCat(c){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c[0]));g.innerHTML='';
+    const list=c[0]==='patron'?PAT.hola.concat(PAT.bleu,PAT.boit,PAT.bravo,PAT.verdict,PAT.chaos).map(t=>({label:t,patron:1})):SB.filter(x=>x.cat===c[0]);
+    list.forEach(x=>{const b=document.createElement('button');b.type='button';b.style.background='linear-gradient(135deg,'+c[3]+')';b.innerHTML='<i>'+c[1]+'</i><span></span>';b.querySelector('span').textContent=x.label;
+      b.addEventListener('click',()=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),200);if(x.patron){if(sbA)sbA.pause();patSay(x.label)}else sbPlay(x.file)});g.appendChild(b)})}
+  CATS.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.c=c[0];b.textContent=c[1]+' '+c[2];b.addEventListener('click',()=>showCat(c));tabs.appendChild(b)});
+  showCat(CATS[1]);
+  m.querySelector('.mxrand').addEventListener('click',()=>sbPlay(R(SB).file));
+  m.querySelector('.mxmix').addEventListener('click',()=>{const x=R(SB);sbPlay(x.file);const a=sbA;const go=()=>patron(R(['hola','boit','chaos','verdict']));if(a){a.addEventListener('ended',go,{once:true})}});
+  m.querySelector('.mxx').addEventListener('click',()=>{if(sbA)sbA.pause();m.remove()});
+}
+window.evgMixer=mixer;
+/* El Patrón commente aussi certains moments de l'appli (1 fois sur 3, après le son) */
+function hookRadio(){
+  let r=null;try{r=new Function('return typeof radio!=="undefined"?radio:null')()}catch(e){}
+  if(!r||r.__p59)return;r.__p59=1;const oc=r.cue;
+  const MAP={passed:'bravo',fail:'rate',drinks:'boit',party:'boit',night:'boit',blue:'bleu',verdict:'verdict',guilty:'verdict',court:'verdict',chaos:'chaos',bets:'verdict',lost:'rate'};
+  r.cue=function(ev){const res=oc.apply(this,arguments);const k=MAP[ev];if(k&&Math.random()<.34)setTimeout(()=>patron(k),3800);return res};
+}
+
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
   if(!panel||panel.querySelector('#p55sw'))return;
@@ -218,6 +273,7 @@ new MutationObserver(ms=>{ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.id==='evg
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.vzIntroSnd');if(!s)return;if(jg)stopJ();else{const v=s.closest('.vzIntro')&&s.closest('.vzIntro').querySelector('video');if(v){try{v.currentTime=0;v.play()}catch(_){}}jingle()}});
 
 function poster(){const l=$('#tab-qg .vzLoad');if(l&&!l.querySelector('.gzt')){const i=document.createElement('img');i.className='gzt';i.src='assets/gzt-home-v56.webp';i.alt='Grand Zeste Toto : Zaragoza';i.width=780;i.height=1040;i.decoding='async';l.appendChild(i)}}
-function run(){nav();plan();poster()}
+function jouerMix(){const d=document.getElementById('g53Rand');if(!d||document.getElementById('mx59Btn'))return;const b=d.cloneNode(false);b.id='mx59Btn';b.textContent='🎛️ Sons';b.addEventListener('click',mixer);d.parentNode.insertBefore(b,d.nextSibling)}
+function run(){nav();plan();poster();hookRadio();jouerMix()}
 [0,500,1500,3500,7000].forEach(t=>setTimeout(run,t));
 })();
