@@ -37,7 +37,7 @@ var END=new Date('2027-02-28T15:00:00+01:00').getTime();
 function placeAt(t){var p=null;PROG.forEach(function(e){if(e.a<=t)p=e});return p?p.p:'Saragosse'}
 var PATRON_NOTIF={
  0:'Amigos, la planque vous attend. Posez les sacs, Thomas est sous surveillance.',
- 1:'Tapas à El Tubo dans quinze minutes. Thomas paie la première tournée. C\'est la loi.',
+ 1:'Tapas à El Tubo dans quinze minutes. La première tournée est offerte à Thomas. C\'est la loi.',
  2:'Brunch dans quinze minutes. Les survivants, debout. Les autres, Doliprane.',
  3:'Karting dans quinze minutes, amigos. Le perdant porte le casque rose toute la soirée.',
  4:'Chuletón dans quinze minutes. Thomas, la viande est plus tendre que ton avenir.',
@@ -48,7 +48,7 @@ var PATRON_NOTIF={
 
 /* 1. Gages. */
 var GAGES=[
- 'Thomas commande une tournée en espagnol, sans un mot de français.',
+ 'Thomas commande sa boisson (offerte par les témoins) en espagnol, sans un mot de français.',
  'Thomas fait une déclaration d\'amour à Ambre en vidéo, avec l\'accent andalou.',
  'Thomas danse trente secondes sur la table. Ou à côté, si le patron dit non.',
  'Thomas demande au barman la recette de la sangria et la note sur sa main.',
@@ -170,9 +170,10 @@ function betRes(id,o){var n=me();if(!crew(n)||n===TH())return toast('Seul un té
   up(function(f){var b=f.bets&&f.bets[id];if(!b||b.res!=null)return false;b.res=o;b.rb=n;b.ra=Date.now()}).then(function(ok){if(ok){toast('🏁 Pari clôturé : '+o+'.');render()}})}
 
 /* 5. Comptes partagés. */
+function payer(n){return crew(n)&&n!==TH()}
 function balances(){
-  var bal={};crewList().forEach(function(n){bal[n]=0});var total=0;
-  vals(fun().exp).forEach(function(e){var who=(e.for||[]).filter(crew);if(!who.length||!crew(e.by))return;var a=+e.amt||0;total+=a;bal[e.by]+=a;who.forEach(function(n){bal[n]-=a/who.length})});
+  var bal={};crewList().filter(payer).forEach(function(n){bal[n]=0});var total=0;
+  vals(fun().exp).forEach(function(e){var who=(e.for||[]).filter(payer);if(!who.length||!payer(e.by))return;var a=+e.amt||0;total+=a;bal[e.by]+=a;who.forEach(function(n){bal[n]-=a/who.length})});
   return{bal:bal,total:total};
 }
 function settle(bal){
@@ -188,16 +189,16 @@ function moneyHTML(){
   var h='<p class="fn-s">Total du week-end : <b>'+eur(B.total)+'</b></p>';
   h+='<div class="fn-sub">Qui doit quoi</div>'+(S.length?'<ul class="fn-log">'+S.map(function(s){return '<li>'+esc(s.from)+' → '+esc(s.to)+' : <b>'+eur(s.amt)+'</b></li>'}).join('')+'</ul>':'<p class="fn-s">Tout le monde est quitte.</p>');
   h+='<div class="fn-sub">Ajouter une dépense</div><div class="fn-row"><input id="fnExpW" maxlength="40" placeholder="Quoi ? (tapas, essence…)"><input id="fnExpA" type="number" inputmode="decimal" min="0" step="0.01" placeholder="€" style="max-width:90px"></div>'+
-   '<div class="fn-row"><label class="fn-s">Payé par <select id="fnExpBy">'+crewList().map(function(p){return '<option'+(p===n?' selected':'')+'>'+esc(p)+'</option>'}).join('')+'</select></label></div>'+
-   '<div class="fn-chips">'+crewList().map(function(p){return '<button type="button" data-f="for" data-n="'+esc(p)+'" class="'+(expFor.indexOf(p)>=0?'on':'')+'">'+esc(p)+'</button>'}).join('')+'</div>'+
-   '<div class="fn-row"><button type="button" class="fn-b sm ghost" data-f="forall">Tout le monde</button><button type="button" class="fn-b sm ghost" data-f="fornoth">Sans Thomas</button><button type="button" class="fn-b ok" data-f="addexp">➕ Ajouter</button></div>';
-  h+='<div class="fn-sub">Dépenses</div>'+(E.length?'<ul class="fn-log">'+E.map(function(e){return '<li><span>'+dayhm(e.at)+'</span>'+esc(e.what)+' · <b>'+eur(e.amt)+'</b> <small>payé par '+esc(e.by)+' pour '+((e.for||[]).length===crewList().length?'tous':(e.for||[]).length+' pers.')+'</small>'+(e.add===n||e.by===n?' <button type="button" class="fn-x" data-f="delexp" data-id="'+e.id+'">✕</button>':'')+'</li>'}).join('')+'</ul>':'<p class="fn-s">Aucune dépense.</p>');
+   '<div class="fn-row"><label class="fn-s">Payé par <select id="fnExpBy">'+crewList().filter(payer).map(function(p){return '<option'+(p===n?' selected':'')+'>'+esc(p)+'</option>'}).join('')+'</select></label></div>'+
+   '<div class="fn-chips">'+crewList().filter(payer).map(function(p){return '<button type="button" data-f="for" data-n="'+esc(p)+'" class="'+(expFor.indexOf(p)>=0?'on':'')+'">'+esc(p)+'</button>'}).join('')+'</div>'+
+   '<div class="fn-row"><button type="button" class="fn-b sm ghost" data-f="fornoth">Tous les témoins</button><span class="fn-s">Thomas ne paie rien.</span><button type="button" class="fn-b ok" data-f="addexp">➕ Ajouter</button></div>';
+  h+='<div class="fn-sub">Dépenses</div>'+(E.length?'<ul class="fn-log">'+E.map(function(e){return '<li><span>'+dayhm(e.at)+'</span>'+esc(e.what)+' · <b>'+eur(e.amt)+'</b> <small>payé par '+esc(e.by)+' pour '+((e.for||[]).length===crewList().filter(payer).length?'tous':(e.for||[]).length+' pers.')+'</small>'+(e.add===n||e.by===n?' <button type="button" class="fn-x" data-f="delexp" data-id="'+e.id+'">✕</button>':'')+'</li>'}).join('')+'</ul>':'<p class="fn-s">Aucune dépense.</p>');
   return h;
 }
 function addExp(){
   var n=me(),w=($('fnExpW').value||'').trim(),a=Math.round(parseFloat(String($('fnExpA').value).replace(',','.'))*100)/100,by=$('fnExpBy').value;
   if(!crew(n))return toast('Choisis ton profil d\'abord.');if(!w||!(a>0)||a>10000)return toast('Indique quoi et un montant.');
-  var who=expFor.filter(crew);if(!who.length)return toast('Choisis au moins une personne.');
+  var who=expFor.filter(payer);if(!payer(by))return toast('Thomas ne paie rien, c\'est son EVG.');if(!who.length)return toast('Choisis au moins une personne.');
   up(function(f){f.exp=f.exp||{};f.exp[uid()]={what:w.slice(0,40),amt:a,by:by,for:who,add:n,at:Date.now()}}).then(function(ok){if(ok){toast('💶 Dépense ajoutée.');render()}});
 }
 function delExp(id){if(!confirm('Supprimer cette dépense ?'))return;var n=me();
