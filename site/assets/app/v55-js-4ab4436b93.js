@@ -207,7 +207,7 @@ function mixer(){
   document.body.appendChild(m);
   const tabs=m.querySelector('.mxtabs'),g=m.querySelector('.mxg');
   function showCat(c){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c[0]));g.innerHTML='';
-    const list=c[0]==='patron'?PAT.hola.concat(PAT.bleu,PAT.boit,PAT.bravo,PAT.verdict,PAT.chaos).map(t=>({label:t,patron:1})):SB.filter(x=>x.cat===c[0]);
+    const list=c[0]==='patron'?[].concat(...['hola','bleu','boit','bravo','rate','verdict','chaos','money','food','crew','rire','plan','nuit','thomas'].map(k=>PAT[k]||[])).map(t=>({label:t,patron:1})):SB.filter(x=>x.cat===c[0]);
     list.forEach(x=>{const b=document.createElement('button');b.type='button';b.style.background='linear-gradient(135deg,'+c[3]+')';b.innerHTML='<i>'+c[1]+'</i><span></span>';b.querySelector('span').textContent=x.label;
       b.addEventListener('click',()=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),200);if(x.patron){if(sbA)sbA.pause();patSay(x.label)}else sbPlay(x.file)});g.appendChild(b)})}
   CATS.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.c=c[0];b.textContent=c[1]+' '+c[2];b.addEventListener('click',()=>showCat(c));tabs.appendChild(b)});
@@ -222,8 +222,35 @@ function hookRadio(){
   let r=null;try{r=new Function('return typeof radio!=="undefined"?radio:null')()}catch(e){}
   if(!r||r.__p59)return;r.__p59=1;const oc=r.cue;
   const MAP={passed:'bravo',fail:'rate',drinks:'boit',party:'boit',night:'boit',blue:'bleu',verdict:'verdict',guilty:'verdict',court:'verdict',chaos:'chaos',bets:'verdict',lost:'rate'};
-  r.cue=function(ev){const res=oc.apply(this,arguments);const k=MAP[ev];if(k&&Math.random()<.34)setTimeout(()=>patron(k),3800);return res};
+  
 }
+
+/* V60 : El Patrón plus bavard (scripts écrits à l'avance, cooldown 20 s) */
+Object.assign(PAT,{
+ food:['On mange, et après on reboit. C’est la règle.','Tapas, jamón, et un Thomas qui digère mal.'],
+ money:['Thomas ne paie jamais. C’est la loi de Zaragoza.','L’argent, c’est pour les témoins. Le marié, il boit.'],
+ crew:['La famille est réunie. Que Dios nos ayude.','Douze hommes, une mission : sauver le foie de Thomas.'],
+ oui:['Sí, señor. Excellente décision.','El Patrón approuve.'],
+ non:['No, no y no.','Mauvaise idée. Mais je respecte.'],
+ rire:['Ja ja ja ! Celle-là, je la garde.','Même El Patrón a ri. C’est rare.'],
+ plan:['Le plan est simple : on boit, on rit, on ramène Thomas vivant.','Ne cherche pas l’horaire. Ici, l’horaire, c’est moi.'],
+ jeux:['Que les jeux commencent. Le perdant boit.','Choisis bien ton jeu, amigo. Thomas te regarde.'],
+ thomas:['Ah, Thomas. Le seul homme recherché qui sourit.','Tout le dossier Thomas est là. Et il est lourd.'],
+ tel:['Le téléphone de Thomas ? Fais attention à ce que tu réponds à Ambre.','Ambre écrit. Thomas tremble.'],
+ nuit:['Il est tard. Parfait, la fête commence.','La nuit de Zaragoza appartient aux témoins.'],
+ matin:['Buenos días. Qui a vu Thomas hier soir ?','Le réveil pique ? Un café, et on repart.']
+});
+const MAP2={passed:'bravo',done:'bravo',fail:'rate',lost:'rate',drinks:'boit',party:'boit',night:'nuit',blue:'bleu',friday:'bleu',verdict:'verdict',guilty:'verdict',innocent:'oui',court:'verdict',chaos:'chaos',bets:'money',budget:'money',cost:'money',receipt:'money',bounty:'money',food:'food',crew:'crew',rollcall:'crew',squad:'crew',yes:'oui',no:'non',laughs:'rire',roast:'rire',plans:'plan',games:'jeux',wheel:'jeux',dossier:'thomas',scoreboard:'bravo',prediction:'verdict',oracle:'verdict',alibi:'thomas',road:'plan',silence:'non'};
+let lastPat=0;
+function patAuto(k,p,delay){if(!k||Math.random()>p)return;const now=Date.now();if(now-lastPat<20000)return;lastPat=now;setTimeout(()=>patron(k),delay||3500)}
+window.evgPatronAuto=patAuto;
+function hookMore(){
+  let r=null;try{r=new Function('return typeof radio!=="undefined"?radio:null')()}catch(e){}
+  if(r&&!r.__p60){r.__p60=1;const oc=r.cue;r.cue=function(ev){const res=oc.apply(this,arguments);patAuto(MAP2[ev],.75);return res}}
+  document.querySelectorAll('.mobile-tab-btn').forEach(b=>{if(b.__p60)return;b.__p60=1;const k={plan:'plan',challenges:'jeux',places:'thomas',qg:new Date().getHours()<12?'matin':(new Date().getHours()>=21?'nuit':null)}[b.dataset.tab];b.addEventListener('click',()=>patAuto(k,.45,600))});
+  if(window.openPhone&&!window.openPhone.__p60){const op=window.openPhone;window.openPhone=function(){const r=op.apply(this,arguments);patAuto('tel',.6,1500);return r};window.openPhone.__p60=1}
+}
+if(!window.__p60w){window.__p60w=1;const w=()=>{if(window.__introDone){lastPat=0;patAuto('hola',1,1200)}else setTimeout(w,1000)};setTimeout(w,1500)}
 
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
@@ -274,6 +301,6 @@ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest
 
 function poster(){const l=$('#tab-qg .vzLoad');if(l&&!l.querySelector('.gzt')){const i=document.createElement('img');i.className='gzt';i.src='assets/gzt-home-v56.webp';i.alt='Grand Zeste Toto : Zaragoza';i.width=780;i.height=1040;i.decoding='async';l.appendChild(i)}}
 function jouerMix(){const d=document.getElementById('g53Rand');if(!d||document.getElementById('mx59Btn'))return;const b=d.cloneNode(false);b.id='mx59Btn';b.textContent='🎛️ Sons';b.addEventListener('click',mixer);d.parentNode.insertBefore(b,d.nextSibling)}
-function run(){nav();plan();poster();hookRadio();jouerMix()}
+function run(){nav();plan();poster();hookRadio();hookMore();jouerMix()}
 [0,500,1500,3500,7000].forEach(t=>setTimeout(run,t));
 })();
