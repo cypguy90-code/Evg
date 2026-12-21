@@ -1,7 +1,11 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#ad64{position:fixed;inset:0;z-index:64;background:#0a0512;display:flex;justify-content:center;overflow:auto;font-family:Inter,system-ui;color:#fff}
+const css=`#ad64 .md65 .mh{margin:14px 0 6px;font:900 13px Inter;letter-spacing:2px;color:#ffd166}
+#ad64 .md65 .me{opacity:.6;font-size:13px;margin:0}
+#ad64 .md65 .mr{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;margin-bottom:6px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1a;font-size:13px}
+#ad64 .md65 .mr button{flex:0 0 auto;padding:8px 10px;border-radius:10px;border:1px solid #ff6b6b88;background:#ff6b6b22;color:#fff;font:800 12px Inter}
+#ad64{position:fixed;inset:0;z-index:64;background:#0a0512;display:flex;justify-content:center;overflow:auto;font-family:Inter,system-ui;color:#fff}
 #ad64 .c{width:100%;max-width:440px;padding:calc(24px + env(safe-area-inset-top)) 16px 40px}
 #ad64 h3{margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-size:36px;letter-spacing:2px;color:#58fff2}
 #ad64 .m{opacity:.8;font-size:14px}
@@ -424,6 +428,22 @@ let lastLv=-1;
 function bleuUp(){const l=blueLvl();if(lastLv>=0&&l.i>lastLv){toast(['lv','🔵','Thomas est '+l.t.toLowerCase()]);patAuto('bleu',1,300)}lastLv=l.i}
 
 
+/* ---- V65 : modération (paris, dépenses, signalements, gages) dans league.fun ---- */
+function funData(){try{const t=call('tree');return ((t&&t.league)||{}).fun||{}}catch(e){return {}}}
+function modDel(kind,id){const u=call('mwUpdate');if(!u)return Promise.reject(0);return u(function(t,l){l.fun=l.fun||{};const o=l.fun[kind];if(!o||!o[id])return false;delete o[id]})}
+function moderation(host){
+  const K=[['bets','🎲','Paris',x=>x.q+' · par '+(x.by||'?')],['exp','💶','Dépenses',x=>(x.what||'?')+' · '+(x.amt||0)+' € · payé par '+(x.by||'?')],['seen','📍','Signalements',x=>(x.txt||'?')+' · par '+(x.by||'?')],['gages','😈','Gages faits',x=>'Gage n°'+(x.g!=null?x.g:'?')+' · par '+(x.by||'?')]];
+  const box=document.createElement('div');box.className='md65';host.innerHTML='';host.appendChild(box);
+  const f=funData();let total=0;
+  K.forEach(([k,ic,lab,fmt])=>{const o=f[k]||{};const ids=Object.keys(o).sort((a,b)=>(+o[b].at||0)-(+o[a].at||0));total+=ids.length;
+    const h=document.createElement('p');h.className='mh';h.textContent=ic+' '+lab+' ('+ids.length+')';box.appendChild(h);
+    if(!ids.length){const e=document.createElement('p');e.className='me';e.textContent='Rien pour l’instant.';box.appendChild(e)}
+    ids.forEach(id=>{const r=document.createElement('div');r.className='mr';const sp=document.createElement('span');sp.textContent=fmt(o[id]);const b=document.createElement('button');b.type='button';b.textContent='Supprimer';
+      b.addEventListener('click',async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Sûr ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Supprimer'}},4000);return}
+        b.disabled=true;try{const ok=await modDel(k,id);if(ok===false)throw 0;r.remove();buzz(20)}catch(e){b.disabled=false;b.textContent='Échec (réseau ?)'}});
+      r.appendChild(sp);r.appendChild(b);box.appendChild(r)})});
+}
+
 /* ===== V64 : espace Admin (profil Cyprien + code des témoins) ===== */
 const H_UNL='2cf17015adaf22bfc66471fba7a173885ddeb55b489953c8d530ea7371c8f492';
 const isAdmin=()=>me()==='Cyprien';
@@ -442,6 +462,7 @@ function admin(){
   function open(){f.hidden=true;ac.hidden=false;m.querySelector('.m').textContent='Déverrouillé. Les remises à zéro partagées touchent tout le groupe.';
     act('🔵','Réinitialiser Bleu Bite','Remet le compteur du groupe à 0',async()=>{const w=call('writeShared');if(!w)throw 0;const ok=await w(ref=>ref.update({bleuBiteCount:0,bleuBiteLastBy:null}));if(ok===false)throw 0;ST.bleu=0;try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}lastLv=-1;if(page&&page._upd)page._upd();return 'Compteur remis à 0 ✅'},1);
     act('⭐','Remettre Most Wanted à zéro','Ouvre la remise à zéro du classement',async()=>{m.remove();window.vzMwReset&&vzMwReset();return ''});
+    act('🧹','Modération','Supprimer un pari, une dépense, un signalement ou un gage',async()=>{let h=m.querySelector('.mdh');if(!h){h=document.createElement('div');h.className='mdh';ac.parentNode.insertBefore(h,ac.nextSibling)}moderation(h);h.scrollIntoView({behavior:'smooth'});return 'Liste ouverte plus bas ⬇️'});
     act('🏅','Effacer mes badges','Seulement sur ce téléphone',async()=>{ST={};try{localStorage.removeItem(SK)}catch(e){}return 'Badges effacés ✅'},1);
     act('👋','Rejouer l’accueil guidé','Choix du profil au prochain lancement',async()=>{window.evgOnboardReset&&evgOnboardReset();return 'Au prochain lancement ✅'});
     act('🎙️','Vider le cache d’El Patrón','Les voix seront regénérées',async()=>{try{await caches.delete('evg-patron-v1')}catch(e){}return 'Cache vidé ✅'},1);
