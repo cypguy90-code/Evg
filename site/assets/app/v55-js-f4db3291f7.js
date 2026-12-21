@@ -1,7 +1,16 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#cs62{position:fixed;inset:0;z-index:63;background:rgba(6,4,14,.94);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Inter,system-ui;color:#fff}
+const css=`#t55 #t55Blue{flex-direction:row!important;gap:14px;text-align:left!important;justify-content:flex-start!important;padding:14px!important}
+#t55 #t55Blue .bb63{position:relative;width:96px;height:114px;flex:0 0 96px}
+#t55 #t55Blue .bb63 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px #0008)}
+#t55 #t55Blue .bb63 img.bl{filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(7) brightness(.9);opacity:0;transition:opacity .4s}
+#t55 #t55Blue .tx{display:flex;flex-direction:column;gap:3px}
+#t55 #t55Blue .tx b{font-size:28px!important;white-space:nowrap}
+#t55 #t55Blue .lv{font:900 12px Inter;letter-spacing:2px;color:#fff;background:#0006;border-radius:999px;padding:3px 9px;align-self:flex-start}
+#t55 #t55Blue.pop .bb63{animation:bb63 .35s}
+@keyframes bb63{30%{transform:rotate(-12deg) scale(1.12)}60%{transform:rotate(9deg)}}
+#cs62{position:fixed;inset:0;z-index:63;background:rgba(6,4,14,.94);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Inter,system-ui;color:#fff}
 #cs62 .c{max-width:400px;width:100%;border-radius:22px;padding:20px 18px;background:linear-gradient(160deg,#1a0b2e,#3a0b12);border:1px solid #58fff266;box-shadow:0 0 26px #58fff233}
 #cs62 h3{margin:0 0 6px;font-family:'Bebas Neue',Impact,sans-serif;font-size:32px;letter-spacing:2px;color:#58fff2}
 #cs62 .m{opacity:.85;font-size:14px;margin:0 0 10px}#cs62 ol{padding-left:18px;margin:0;font-size:14px;line-height:1.5}#cs62 li{margin-bottom:8px}
@@ -128,7 +137,7 @@ function reflex(){
     else if(st==='wait'){clearTimeout(to);st='done';z.style.background='#333';z.textContent='Rejouer';t.textContent='Trop tôt ! 1 gorgée pour le tricheur.';patron('triche')}
     else if(st==='go'){const ms=Math.round(performance.now()-t0);st='done';z.style.background='#333';z.textContent='Rejouer';
       const v=ms<250?'Réflexes de pilote de karting 🏁':ms<400?'Encore frais 😎':ms<600?'Ça commence à tanguer 🥴':'Thomas, il est temps de boire de l’eau 💧';
-      t.textContent=ms+' ms : '+v;patron(ms<400?'rapide':'lent')}
+      t.textContent=ms+' ms : '+v;if(ms>=600){bb();t.textContent+=' Bleu bite +1 🔵'}patron(ms<400?'rapide':'lent')}
   });
   m.querySelector('.x').addEventListener('click',()=>{clearTimeout(to);m.remove()});
 }
@@ -146,8 +155,9 @@ function build(){
   const G=n=>'linear-gradient(135deg,'+n+')';
   // 1. Bleu Bite
   const g0=document.createElement('div');g0.className='t55g';page.appendChild(g0);
-  const blue=card(g0,'🔵','BLEU BITE !','Appuie dès qu’il dit une bêtise','',()=>{try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}bi=(bi+1)%BLUES.length;blue.style.background=BLUES[bi];blue.classList.add('pop');setTimeout(()=>{blue.classList.remove('pop');upd()},180);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}patron('bleu')},'t55wide','t55Blue');
+  const blue=card(g0,'🔵','BLEU BITE !','Appuie dès qu’il dit une bêtise','',()=>{try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}bi=(bi+1)%BLUES.length;blue.style.background=BLUES[bi];blue.classList.add('pop');setTimeout(()=>{blue.classList.remove('pop');upd();bleuUp()},350);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}patron('bleu')},'t55wide','t55Blue');
   blue.style.background=BLUES[0];
+  blue.innerHTML='<div class="bb63"><img alt="" src="assets/thomas-tete-v63.webp"><img class="bl" alt="" src="assets/thomas-tete-v63.webp"></div><div class="tx"><b>BLEU BITE !</b><span></span><small class="lv"></small></div>';
   // 2. À boire
   const g1=sec('🍻 À BOIRE');
   card(g1,'🍻','Thomas boit ou fait boire','Tire une carte : Thomas, un pote ou toute l’équipe',G('#ffb703,#e63946'),drink,'t55wide');
@@ -171,8 +181,8 @@ function build(){
   card(g3,'🎙️','El Patrón','Écris, il le dit avec sa voix',G('#c9a6ff,#5b2a9e'),()=>{window.vzPatron&&vzPatron()});
   card(g3,'★','Dossier Thomas','Ses casseroles, ses aveux',G('#ff8a3d,#ff2a85'),()=>{const f=call('showHQ');f&&f('target')});
   card(g3,'💰','Paris & primes','Qui craque en premier ?',G('#ffd166,#c77d00'),()=>{const f=call('showHQ');f&&f('bets')});
-  card(g3,'🎙️','Messages d’Ambre','Ses vocaux pour Thomas',G('#ff6fb5,#a3166b'),()=>{hide();const a=$('#ambreVm');const q=call('switchTab');q&&q('qg');setTimeout(()=>a&&a.scrollIntoView({behavior:'smooth',block:'center'}),150)},'t55wide');
-  function upd(){blue.querySelector('span').textContent='Compteur du week-end : '+blueCount()+' 🔵';const n=($('#tphoneBadge')||{}).textContent;let em=ph.querySelector('em');if(n&&+n>0){if(!em){em=document.createElement('em');ph.appendChild(em)}em.textContent=n}else if(em)em.remove()}
+  card(g3,'❓','Message mystère','Un vocal à écouter… si tu oses',G('#ff6fb5,#a3166b'),()=>{hide();const a=$('#ambreVm');const q=call('switchTab');q&&q('qg');setTimeout(()=>a&&a.scrollIntoView({behavior:'smooth',block:'center'}),150)},'t55wide');
+  function upd(){const L=blueLvl();blue.querySelector('span').textContent='Compteur : '+L.c+' 🔵';blue.querySelector('.bl').style.opacity=L.o;blue.querySelector('.lv').textContent=L.t;const n=($('#tphoneBadge')||{}).textContent;let em=ph.querySelector('em');if(n&&+n>0){if(!em){em=document.createElement('em');ph.appendChild(em)}em.textContent=n}else if(em)em.remove()}
   page._upd=upd;document.body.appendChild(page);
 }
 
@@ -208,9 +218,13 @@ const CARTES=[
  ['🧠','QUIZ AMBRE',()=>'Thomas, date de votre premier rendez-vous ? Faux : 3 gorgées.'],
  ['😇','JOKER',()=>'Carte joker : Thomas annule la prochaine carte qui le fait boire.'],
  ['🎤','GAGE',()=>'Thomas chante le refrain de son choix. Refus = 3 gorgées.'],
+ ['🔵','BLEU BITE',()=>{bb();return 'Thomas est bleu bite ! Il boit 1 gorgée. Le compteur monte.'}],
+ ['🔵','BLEU BITE',()=>{bb();return 'Bleu bite collectif : tout le monde crie « BLEU BITE » et Thomas boit.'}],
+ ['🔵','BLEU BITE',()=>'Le dernier qui a dit une bêtise devient bleu bite : 2 gorgées, ou il fait boire Thomas.'],
  ['🫵','DÉSIGNÉ',()=>R(POTES)+' boit 1 gorgée et raconte une anecdote sur Thomas.'],
 ];
 let lastC=-1;
+function bb(){try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}stat('bleu');setTimeout(bleuUp,300)}
 function drink(){
   if(document.getElementById('b57'))return;
   const m=document.createElement('div');m.id='b57';
@@ -336,7 +350,7 @@ function soiree(){
   const B=(ic,t,bg,fn,w)=>{const b=document.createElement('button');b.type='button';if(w)b.className='w';b.style.background='linear-gradient(135deg,'+bg+')';b.innerHTML='<i>'+ic+'</i><span></span>';b.querySelector('span').textContent=t;b.addEventListener('click',()=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),180);buzz(25);fn()});g.appendChild(b)};
   const fnc=()=>$('#fnCard');
   B('🍻','Thomas boit ou fait boire','#ffb703,#e63946',drink,1);
-  B('🔵','Bleu Bite !','#1e6bff,#00c2ff',()=>{try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}stat('bleu');patAuto('bleu',.8,300)});
+  B('🔵','Bleu Bite !','#1e6bff,#00c2ff',()=>{bb()});
   B('🎙️','Gage pour Thomas','#ff2a85,#7b2ff7',()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()});
   B('⚡','Réflexes','#16c172,#0b5e45',reflex);
   B('🎲','Son au hasard','#ffd166,#c77d00',()=>{sbPlay(R(SB).file);stat('son')});
@@ -388,6 +402,14 @@ function hookCast(){
   b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>';
   b.addEventListener('click',cast);s.parentNode.insertBefore(b,s);
 }
+
+
+/* ---- Niveau de Bleu Bite : Thomas bleuit ---- */
+const LV=[[0,'FRAIS COMME UN GARDON'],[3,'LÉGÈREMENT BLEUTÉ'],[7,'BLEU MÉTAL'],[12,'SCHTROUMPF'],[20,'AVATAR'],[30,'BLEU BITE ABSOLU']];
+function blueN(){const a=+blueCount()||0;return Math.max(a,ST.bleu||0)}
+function blueLvl(){const c=blueN();let t=LV[0][1],i=0;LV.forEach((l,j)=>{if(c>=l[0]){t=l[1];i=j}});return {c,t,i,o:Math.min(1,c/25)}}
+let lastLv=-1;
+function bleuUp(){const l=blueLvl();if(lastLv>=0&&l.i>lastLv){toast(['lv','🔵','Thomas est '+l.t.toLowerCase()]);patAuto('bleu',1,300)}lastLv=l.i}
 
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
