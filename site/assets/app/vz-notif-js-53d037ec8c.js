@@ -33,7 +33,7 @@ const el=document.createElement('button');el.type='button';el.id='vzNotif';el.se
 el.innerHTML='<span class="nI" aria-hidden="true"></span><span class="nT"><small><span>💬 MESSAGES</span><span>maintenant</span></small><b></b><span></span></span><span class="nX" role="button" aria-label="Fermer la notification">✕</span>';
 document.body.appendChild(el);
 let cur=null,hideT=0;
-function busy(){return document.hidden||document.querySelector('dialog[open]')||document.body.matches('.teaser-active,.f-driving')||document.getElementById('whoModal')}
+function busy(){return document.hidden||document.querySelector('dialog[open]')||document.body.matches('.teaser-active,.f-driving')||document.getElementById('whoModal')||document.getElementById('obModal')||document.getElementById('evgTeaserVid')||(window.__introDone!==true)}
 function show(n){
  cur=n;const ic=el.querySelector('.nI');ic.innerHTML='';
  if(/^assets\//.test(n[2])){const im=document.createElement('img');im.src=n[2];im.alt='';ic.appendChild(im)}else ic.textContent=n[2];

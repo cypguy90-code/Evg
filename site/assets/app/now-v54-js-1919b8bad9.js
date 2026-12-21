@@ -1,4 +1,4 @@
-/* Écran « Maintenant » (V53) : programme vivant, rempli par le groupe (sauf Thomas).
+/* Écran « Maintenant » (V54) : programme vivant, rempli par le groupe (sauf Thomas).
    Données : tree.league.prog (evg/v2, via mwUpdate). Aucune autre écriture. */
 (()=>{
 const TZ='Europe/Paris';
