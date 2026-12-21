@@ -1,7 +1,8 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#bb71{--b:0;position:fixed;inset:0;z-index:61;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));color:#fff;font-family:Inter,system-ui;background:radial-gradient(circle at 50% 38%,rgb(calc(40 - 30*var(--b)) calc(60 + 40*var(--b)) calc(160 + 95*var(--b))),#07030c 72%);overflow:hidden}
+const css=`body>.pj71,#sr61>.pj71{position:fixed;z-index:97}
+#bb71{--b:0;position:fixed;inset:0;z-index:61;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));color:#fff;font-family:Inter,system-ui;background:radial-gradient(circle at 50% 38%,rgb(calc(40 - 30*var(--b)) calc(60 + 40*var(--b)) calc(160 + 95*var(--b))),#07030c 72%);overflow:hidden}
 #bb71 .hd{display:flex;justify-content:space-between;align-items:center}#bb71 .hd b{font-family:'Bebas Neue',Impact,sans-serif;font-size:34px;letter-spacing:3px;color:#58fff2;text-shadow:0 0 18px #1e6bff}
 #bb71 .x{border:1px solid #ffffff33;background:#ffffff12;color:#fff;border-radius:12px;padding:10px 14px;font:800 14px Inter}
 #bb71 .lv{text-align:center;margin-top:6px}#bb71 .lv b{display:block;font:900 22px Inter;letter-spacing:2px;color:#fff;text-shadow:0 0 14px #00c2ff}
@@ -642,6 +643,7 @@ function fx(kind,patP){
   if(!patOn)return;const now=Date.now();if(now-fxLast<1200)return;fxLast=now;
   const c=FX[kind];if(!c)return;const [id,pk]=R(c);const it=SB.find(x=>x.id===id);if(!it)return;
   sbPlay(it.file);const a=sbA;stat('son');
+  if(Math.random()<.45)setTimeout(()=>cameo(kind),250);
   if(pk&&a&&Math.random()<(patP==null?.5:patP)){a.addEventListener('ended',()=>{lastPat=0;patAuto(pk,1,150)},{once:true})}
 }
 window.evgFx=fx;
@@ -721,6 +723,39 @@ function bleuScreen(){
   m.querySelector('.x').addEventListener('click',()=>{m.remove();if(page&&page._upd)page._upd()});
 }
 window.evgBleu=bleuScreen;
+
+/* ---- V72 : la bande débarque partout ---- */
+const CAM={
+ accueil:[['policia','Bienvenue au QG. Personne ne sort sans Thomas.'],['patron','Hola amigos. Thomas est toujours recherché.']],
+ plan:[['roger','Un bon plan, c’est comme un revers : il faut de la préparation.'],['policia','Le programme ? On le respecte… à peu près.']],
+ jeux:[['toro','On joue ? Le perdant boit, olé !'],['roger','Nouvelle partie, nouveau set.']],
+ thomas:[['fumadora','Ah, l’onglet de mon futur marié préféré.'],['policia','Dossier Thomas : très chargé.']],
+ boit:[['toro','Bebe, bebe, bebe !'],['fumadora','Une gorgée pour moi aussi, chéri.'],['patron',null]],
+ equipe:[['roger','Tout le monde lève son verre. Fair-play.'],['toro','La manada boit ensemble !']],
+ duel:[['toro','Duel ! Que gagne le plus fort.'],['roger','Balle de match.']],
+ money:[['patron',null],['fumadora','L’argent ? Thomas ne paie jamais, chéri.']],
+ vote:[['roger','Vote serré. Comme une finale.'],['policia','Le vote est enregistré. Pas de triche.']],
+ wanted:[['policia','On l’a repéré ! Toutes les unités !'],['fumadora','Je l’ai vu passer… il était très bleu.']],
+ sortir:[['fumadora','Ce bar ? Je connais le patron.'],['toro','On sort ! L’arène nous attend.']],
+ recap:[['roger','Classement final : très beau tournoi.'],['patron',null]],
+ rapide:[['roger','Réflexes de champion.']],lent:[['toro','Même un taureau endormi est plus rapide.'],['policia','Réflexes : suspects. Souffle là-dedans.']],
+ triche:[['policia','Tricheur ! Au poste !']],badge:[['roger','Bravo, trophée mérité.'],['patron',null]],
+ soiree:[['fumadora','La nuit commence, mes chéris.'],['toro','Fiesta ! Olé !']],gage:[['fumadora','Un gage ? J’adore regarder.'],['toro','Gage ! Pas de pitié.']],
+ photo:[['fumadora','Prends-moi en photo aussi.']],quiz:[['policia','Interrogatoire. Réponds vite.']],joker:[['roger','Joker joué. Élégant.']]
+};
+let camLast=0;
+function cameo(kind,force){
+  const now=Date.now();if(!force&&now-camLast<15000)return;const c=CAM[kind];if(!c)return;
+  if(document.querySelector('#bb71,#tv67,#ad64,#cs62'))return;
+  camLast=now;const [id,line]=R(c);const p=PJ.find(x=>x.id===id);if(!p)return;
+  const q=Object.assign({},p,line?{l:[line]}:{});const host=document.getElementById('sr61')||document.body;
+  host.querySelectorAll('.pj71').forEach(x=>x.remove());
+  const d=document.createElement('div');d.className='pj71';d.innerHTML='<img alt=""><div class="bu"><small></small><b></b></div>';d.querySelector('img').src=q.img;d.querySelector('small').textContent=q.n;d.querySelector('b').textContent=q.l?q.l[0]:R(PAT.bleu);
+  host.appendChild(d);setTimeout(()=>d.classList.add('on'),20);setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},2800);
+  if(id==='patron'){lastPat=0;patAuto(kind==='money'?'money':kind==='recap'||kind==='badge'?'bravo':'boit',1,200)}
+}
+window.evgCameo=cameo;
+setInterval(()=>{if(document.hidden)return;if(Math.random()<.5)cameo(R(['accueil','thomas','boit','wanted','sortir']))},200000);
 
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
