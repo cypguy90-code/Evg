@@ -1,7 +1,10 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`.vzMHero button:not(:first-child) b,.vzMHero button:not(:first-child) span{padding-right:40px}
+const css=`#tab-qg .vzLoad>*:not(.gzt){display:none!important}
+#tab-qg .vzLoad{margin-bottom:0!important}
+#tab-qg .vzLoad>img.gzt{display:block;width:100%;height:auto}
+.vzMHero button:not(:first-child) b,.vzMHero button:not(:first-child) span{padding-right:40px}
 .vzMHero button:not(:first-child) i{font-size:28px}
 #t55{position:fixed;inset:0;z-index:39;overflow:auto;padding:calc(18px + env(safe-area-inset-top)) 14px 120px;background:radial-gradient(circle at 50% 0,#3a1450,#0c0614 70%);color:#fff;font-family:Inter,system-ui,sans-serif}
 #t55[hidden]{display:none}
@@ -110,6 +113,7 @@ window.evgJingle=jingle;
 new MutationObserver(ms=>{ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.id==='evgTeaserVid')jingle()});m.removedNodes.forEach(n=>{if(n.id==='evgTeaserVid')stopJ()})})}).observe(document.body,{childList:true});
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.vzIntroSnd');if(!s)return;if(jg)stopJ();else{const v=s.closest('.vzIntro')&&s.closest('.vzIntro').querySelector('video');if(v){try{v.currentTime=0;v.play()}catch(_){}}jingle()}});
 
-function run(){nav();plan()}
+function poster(){const l=$('#tab-qg .vzLoad');if(l&&!l.querySelector('.gzt')){const i=document.createElement('img');i.className='gzt';i.src='assets/gzt-home-v56.webp';i.alt='Grand Zeste Toto : Zaragoza';i.width=780;i.height=1040;i.decoding='async';l.appendChild(i)}}
+function run(){nav();plan();poster()}
 [0,500,1500,3500,7000].forEach(t=>setTimeout(run,t));
 })();
