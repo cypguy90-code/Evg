@@ -1,4 +1,4 @@
-/* Écran « Maintenant » (V33) : programme en direct du week-end. Lecture seule, aucune écriture Firebase. */
+/* Écran « Maintenant » (V34) : programme en direct du week-end. Lecture seule, aucune écriture Firebase. */
 (()=>{
 const P=[
  ['2027-02-26T12:00','2027-02-26T17:00','🚗','Route vers Saragosse','Départs de Bordeaux, Perpignan et Béziers.','Plein, playlist, snacks'],
