@@ -1,5 +1,5 @@
 // Worker Cloudflare : sert le site (dossier site/) et la voix d'El Patrón sur /api/fish-tts
-const VOICE = "940f8c7a512044ffb42346720f3c527e";
+const VOICE = "83154314d3d64d56b8a434583a659a91";
 const MAX = 300;
 async function tts(request, env) {
   if (request.method !== "POST") return new Response("Méthode refusée", { status: 405 });
