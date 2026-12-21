@@ -1,7 +1,13 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#tv67{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:2.5vw;padding:3vw;background:radial-gradient(circle at 70% 0,#3a0b12,#07030c 70%);color:#fff;font-family:Inter,system-ui;overflow:hidden}
+const css=`.an70{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:99;padding:16px;border-radius:18px;background:linear-gradient(90deg,#ff2a85,#8b3dff);color:#fff;font-family:Inter,system-ui;box-shadow:0 10px 30px #000a;animation:an70 .4s cubic-bezier(.2,1.4,.4,1)}
+.an70 small{display:block;font:900 11px Inter;letter-spacing:2px;opacity:.9}.an70 b{display:block;font:900 20px/1.25 Inter;margin:4px 0 10px}
+.an70 button{padding:9px 18px;border-radius:10px;border:0;background:#fff;color:#1a0b2e;font:900 14px Inter}
+@keyframes an70{from{transform:translateY(-140%)}}
+#ad64 .an{display:flex;gap:8px;margin:6px 0}#ad64 .an input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font:700 15px Inter}
+#ad64 .an button{padding:12px 14px;border:0;border-radius:12px;color:#fff;font:900 14px Inter;background:linear-gradient(90deg,#ff2a85,#8b3dff)}
+#tv67{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:2.5vw;padding:3vw;background:radial-gradient(circle at 70% 0,#3a0b12,#07030c 70%);color:#fff;font-family:Inter,system-ui;overflow:hidden}
 #tv67 .ps{width:100%;height:100%;object-fit:contain;border-radius:2vw;box-shadow:0 0 4vw #ff2a8555}
 #tv67 .r{display:flex;flex-direction:column;gap:1.2vw;min-width:0}
 #tv67 .cd small{font:900 1.4vw Inter;letter-spacing:.4vw;color:#58fff2}#tv67 .cd b{display:block;font:900 5.2vw/1 Inter;color:#ffd166;text-shadow:0 0 2vw #ff2a85}
@@ -481,6 +487,42 @@ function moderation(host){
       r.appendChild(sp);r.appendChild(b);box.appendChild(r)})});
 }
 
+/* ---- V70 : Admin plus fin (annonce, qui est où, couper l'ambiance chez tous, récap en image) ---- */
+function funUp(fn){const u=call('mwUpdate');if(!u)return Promise.reject(0);return u(function(t,l){l.fun=l.fun||{};return fn(l.fun)})}
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'à l’instant':m<60?'il y a '+m+' min':'il y a '+Math.round(m/60)+' h'};
+/* présence : dernier écran ouvert (au plus 1 écriture par minute) */
+let presLast=0,presTab='';
+function presence(tab){const n=me();if(!n||n==='Témoin'||TVMODE)return;presTab=tab||presTab;const now=Date.now();if(now-presLast<60000)return;presLast=now;funUp(f=>{f.pres=f.pres||{};f.pres[n.replace(/[.#$\[\]\/]/g,'')]={tab:presTab,at:now}}).catch(()=>{})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mobile-tab-btn');if(b)presence({qg:'QG',plan:'Le plan',challenges:'Jouer',places:'Thomas',menu:'Menu'}[b.dataset.tab]||'?')},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){presLast=0;presence(presTab||'QG')}});
+setTimeout(()=>presence('QG'),8000);
+/* annonce et silence global, lus toutes les 5 s */
+let annSeen=0;try{annSeen=+localStorage.getItem('evg_ann_seen')||0}catch(e){}
+let muteAll=false;
+function annonce(a){const d=document.createElement('div');d.className='an70';d.innerHTML='<small>📢 ANNONCE DE L’ORGA</small><b></b><button type="button">OK</button>';d.querySelector('b').textContent=a.txt;document.body.appendChild(d);buzz([60,60,60,60,200]);lastPat=0;fxLast=0;fx('wanted',0);d.querySelector('button').addEventListener('click',()=>d.remove())}
+setInterval(()=>{const f=funData();const a=f.annonce;if(a&&a.at>annSeen&&Date.now()-a.at<6*3600e3){annSeen=a.at;try{localStorage.setItem('evg_ann_seen',a.at)}catch(e){}annonce(a)}
+  const m=!!(f.cfg&&f.cfg.mute);if(m!==muteAll){muteAll=m;if(m){patOn=false;try{sbA&&sbA.pause()}catch(e){}try{const r=new Function('return typeof radio!=="undefined"?radio:null')();r&&r.stop&&r.stop()}catch(e){}}else{try{patOn=localStorage.getItem('t58_pat')!=='0'}catch(e){patOn=true}}}},5000);
+/* récap en image */
+async function recapImage(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  const gr=x.createLinearGradient(0,0,0,1350);gr.addColorStop(0,'#3a0b12');gr.addColorStop(1,'#07030c');x.fillStyle=gr;x.fillRect(0,0,1080,1350);
+  const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='assets/thomas-tete-v63.webp'});
+  if(img)x.drawImage(img,60,60,200,240);
+  x.fillStyle='#ffd166';x.font='900 72px Inter,Arial';x.fillText('RÉCAP EVG',300,140);x.fillStyle='#fff';x.font='700 36px Inter,Arial';x.fillText('Zaragoza · 26–28 février 2027',300,200);
+  const L=blueLvl();x.fillStyle='#58fff2';x.font='800 34px Inter,Arial';x.fillText('Bleu Bite : '+L.c+' · Thomas '+L.t.toLowerCase(),300,260);
+  let rows=[];try{rows=(window.mwRows?mwRows():[]).slice().sort((a,b)=>(b.total||0)-(a.total||0))}catch(e){}
+  x.fillStyle='#ff6fb5';x.font='900 40px Inter,Arial';x.fillText('★ MOST WANTED',60,390);
+  rows.slice(0,12).forEach((r,i)=>{const y=460+i*66;x.fillStyle=i<3?'#ffd166':'#fff';x.font='800 40px Inter,Arial';x.fillText((i+1)+'. '+r.name,80,y);x.textAlign='right';x.fillText((r.total||0)+' pts',1000,y);x.textAlign='left'});
+  x.fillStyle='#ffffffaa';x.font='600 28px Inter,Arial';x.fillText('evg.cypguy90.workers.dev · Thomas ne paie jamais',60,1300);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'recap-evg-thomas.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Récap EVG Thomas'});return 'Partagé ✅'}catch(e){}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();return 'Image téléchargée ✅';
+}
+function whoIsWhere(host){const f=funData(),p=f.pres||{};const L=Object.keys(p).map(k=>[k,p[k]]).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+  host.innerHTML='<div class="md65"><p class="mh">👀 QUI EST OÙ</p></div>';const box=host.firstChild;
+  if(!L.length){box.insertAdjacentHTML('beforeend','<p class="me">Personne pour l’instant (mis à jour quand chacun ouvre l’appli).</p>');return}
+  L.forEach(([n,v])=>{const r=document.createElement('div');r.className='mr';const a=document.createElement('span');a.textContent=n+' · '+(v.tab||'?');const b=document.createElement('span');b.textContent=ago(v.at||0);b.style.opacity=(Date.now()-(v.at||0)<15*60000)?1:.5;r.appendChild(a);r.appendChild(b);box.appendChild(r)})}
+
 /* ===== V64 : espace Admin (profil Cyprien + code des témoins) ===== */
 const H_UNL='2cf17015adaf22bfc66471fba7a173885ddeb55b489953c8d530ea7371c8f492';
 const isAdmin=()=>me()==='Cyprien';
@@ -497,6 +539,11 @@ function admin(){
     b.addEventListener('click',async()=>{if(danger&&!confirmBox(b))return;b.disabled=true;try{const r=await fn();b.querySelector('small').textContent=r||'Fait ✅'}catch(e){b.querySelector('small').textContent='Échec : connexion requise'}b.disabled=false});ac.appendChild(b)};
   function confirmBox(b){if(b.dataset.ok){delete b.dataset.ok;return true}b.dataset.ok=1;b.querySelector('small').textContent='Appuie encore une fois pour confirmer';setTimeout(()=>{delete b.dataset.ok},4000);return false}
   function open(){f.hidden=true;ac.hidden=false;m.querySelector('.m').textContent='Déverrouillé. Les remises à zéro partagées touchent tout le groupe.';
+    const an=document.createElement('form');an.className='an';an.innerHTML='<input maxlength="120" placeholder="📢 Annonce à tout le groupe (ex : RDV hall dans 10 min)" aria-label="Annonce"><button type="submit">Envoyer</button>';ac.appendChild(an);
+    an.addEventListener('submit',async e=>{e.preventDefault();const i=an.querySelector('input'),v=(i.value||'').trim();if(!v)return;const bt=an.querySelector('button');bt.disabled=true;try{const ok=await funUp(f=>{f.annonce={txt:v.slice(0,120),by:me(),at:Date.now()}});if(ok===false)throw 0;i.value='';bt.textContent='Envoyée ✅'}catch(_){bt.textContent='Échec'}setTimeout(()=>{bt.textContent='Envoyer';bt.disabled=false},2500)});
+    act('👀','Qui est où','Dernier écran ouvert par chacun',async()=>{let h=m.querySelector('.wh');if(!h){h=document.createElement('div');h.className='wh';ac.parentNode.insertBefore(h,ac.nextSibling)}whoIsWhere(h);h.scrollIntoView({behavior:'smooth'});return 'Liste ouverte plus bas ⬇️'});
+    act('🔇','Couper / remettre l’ambiance chez tous','El Patrón, sons et radio sur tous les téléphones',async()=>{const cur=!!((funData().cfg||{}).mute);const ok=await funUp(f=>{f.cfg=f.cfg||{};f.cfg.mute=!cur});if(ok===false)throw 0;return !cur?'Ambiance coupée chez tous 🔇':'Ambiance remise chez tous 🔊'});
+    act('🖼️','Récap en image','Classement + Bleu Bite, à envoyer sur WhatsApp',recapImage);
     act('🔵','Réinitialiser Bleu Bite','Remet le compteur du groupe à 0',async()=>{const w=call('writeShared');if(!w)throw 0;const ok=await w(ref=>ref.update({bleuBiteCount:0,bleuBiteLastBy:null}));if(ok===false)throw 0;ST.bleu=0;try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}lastLv=-1;if(page&&page._upd)page._upd();fx('reset');return 'Compteur remis à 0 ✅'},1);
     act('⭐','Remettre Most Wanted à zéro','Ouvre la remise à zéro du classement',async()=>{m.remove();window.vzMwReset&&vzMwReset();return ''});
     act('🧹','Modération','Supprimer un pari, une dépense, un signalement ou un gage',async()=>{let h=m.querySelector('.mdh');if(!h){h=document.createElement('div');h.className='mdh';ac.parentNode.insertBefore(h,ac.nextSibling)}moderation(h);h.scrollIntoView({behavior:'smooth'});return 'Liste ouverte plus bas ⬇️'});
