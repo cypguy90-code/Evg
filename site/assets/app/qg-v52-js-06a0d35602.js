@@ -14,11 +14,10 @@ const css=`#tab-qg .vzGrid{grid-template-rows:400px 112px!important}
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function tile(ic,txt,fn,id){const b=document.createElement('button');b.type='button';if(id)b.id=id;b.innerHTML='<i>'+ic+'</i>';b.appendChild(document.createTextNode(txt));b.addEventListener('click',fn);return b;}
 function run(){
-  const qg=$('#tab-qg'),hero=$('#hqHome .hero'),timer=$('#hqHome .vzTimer'),load=$('#hqHome .vzLoad'),now=$('#nowCard');
+  const qg=$('#tab-qg'),hero=$('#hqHome .hero'),timer=$('#hqHome .vzTimer'),load=$('#hqHome .vzLoad');
   if(!qg||!hero)return;
   // 1. compte à rebours, puis affiche, puis programme
   if(timer&&load&&hero.firstElementChild!==timer){hero.insertBefore(timer,hero.firstChild);hero.insertBefore(load,timer.nextSibling);}
-  if(now&&load&&now.previousElementSibling!==load)hero.insertBefore(now,load.nextSibling);
   // 2. tuiles : Défis photo harmonisé, Mode soirée, Teaser
   const files=$('#tab-qg .vzFiles');
   if(files){
