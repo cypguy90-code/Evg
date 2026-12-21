@@ -1,19 +1,18 @@
 /* Écran « Maintenant » (V34) : programme en direct du week-end. Lecture seule, aucune écriture Firebase. */
 (()=>{
 const P=[
- ['2027-02-26T12:00','2027-02-26T17:00','🚗','Route vers Saragosse','Départs de Bordeaux, Perpignan et Béziers.','Plein, playlist, snacks'],
- ['2027-02-26T17:00','2027-02-26T19:30','🏠','Installation à la planque','On pose les sacs, douche, tenue du soir.','Clés et courses'],
+ ['2027-02-26T15:00','2027-02-26T19:30','🏠','Arrivée et installation','On pose les sacs à la planque, douche, tenue du soir.','Clés et courses'],
  ['2027-02-26T19:30','2027-02-27T02:00','🍤','Tapas à El Tubo','Tapas et premiers défis pour Thomas.','Liste des défis'],
  ['2027-02-27T10:30','2027-02-27T13:00','☕','Réveil et brunch','Récupération en douceur.','Doliprane et eau'],
  ['2027-02-27T14:00','2027-02-27T18:00','🏎️','Grand Prix de Saragosse','Qualifs et podium au karting.','Réservation karting'],
  ['2027-02-27T20:30','2027-02-27T23:00','🥩','Dîner chuletón','Gros dîner avant la nuit.','Réservation resto'],
  ['2027-02-27T23:00','2027-02-28T05:00','🪩','Nuit Calle del Temple','Bars puis club.','Garder Thomas en vie'],
  ['2027-02-28T11:00','2027-02-28T13:00','📸','Photo de famille au Pilar','Café, lunettes noires et photo devant la basilique.','Lunettes noires'],
- ['2027-02-28T13:00','2027-02-28T19:00','🏁','Retour à la maison','Chacun reprend la route.','Ménage et comptes']
-].map(([a,b,i,t,d,w])=>({a:new Date(a),b:new Date(b),i,t,d,w}));
-const now=()=>{const q=new URLSearchParams(location.search).get('now');return q?new Date(q):new Date()};
-const hm=d=>d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-const day=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ ['2027-02-28T13:00','2027-02-28T15:00','🏁','Dernier repas et départ','Chacun reprend la route.','Ménage et comptes']
+].map(([a,b,i,t,d,w])=>({a:new Date(a+':00+01:00'),b:new Date(b+':00+01:00'),i,t,d,w}));
+const now=()=>{const q=new URLSearchParams(location.search).get('now');return q?new Date(q.length<17?q+':00+01:00':q):new Date()};
+const hm=d=>d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});
+const day=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Paris'});
 const left=ms=>{const m=Math.max(0,Math.round(ms/6e4)),j=Math.floor(m/1440),h=Math.floor(m%1440/60),mn=m%60;return j?`${j} j ${h} h`:h?`${h} h ${String(mn).padStart(2,'0')}`:`${mn} min`};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const st=document.createElement('style');st.textContent=`#nowCard{background:linear-gradient(135deg,#1a0b2e,#2b0d3a);border:1px solid rgba(255,63,164,.45);border-radius:18px;padding:16px;color:#fff;font-family:Inter,sans-serif;box-shadow:0 8px 30px rgba(255,63,164,.15)}
@@ -42,7 +41,7 @@ function render(){
   const t=now(),cur=P.find(e=>t>=e.a&&t<e.b),nx=P.find(e=>e.a>t);
   let h='';
   if(t<P[0].a){
-    h=`<div class="nw-k">Compte à rebours</div><h3>EVG dans ${left(P[0].a-t)}</h3><p>Départ ${day(P[0].a)} vers Saragosse.</p>`;
+    h=`<div class="nw-k">Compte à rebours</div><h3>EVG dans ${left(P[0].a-t)}</h3><p>Début ${day(P[0].a)} à 15 h.</p>`;
   }else if(!cur&&!nx){
     h=`<div class="nw-k">Terminé</div><h3>Mission accomplie</h3><p>Merci à tous. Thomas a survécu.</p>`;
   }else{
@@ -51,7 +50,7 @@ function render(){
     }else h+=`<div class="nw-k">Pause</div><h3>Temps libre</h3><p>Rien de prévu, profitez.</p>`;
     if(nx)h+=`<div class="nw-next">Ensuite : <b>${nx.i} ${esc(nx.t)}</b> à ${hm(nx.a)} (dans ${left(nx.a-t)})</div>`;
   }
-  const ref=cur||nx||P[0],d0=ref.a.toDateString(),list=P.filter(e=>e.a.toDateString()===d0||(cur&&e===cur));
+  const ref=cur||nx||P[0],d0=day(ref.a),list=P.filter(e=>day(e.a)===d0||(cur&&e===cur));
   h+=`<details><summary>Programme du ${day(ref.a)}</summary><ul>${list.map(e=>`<li class="${e===cur?'on':e.b<=t?'past':''}"><span>${hm(e.a)}</span>${e.i} ${esc(e.t)}</li>`).join('')}</ul></details>`;
   const op=c.querySelector('details')?.open;c.innerHTML=h;if(op)c.querySelector('details').open=true;
 }
