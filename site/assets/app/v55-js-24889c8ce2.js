@@ -1,7 +1,16 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#tab-qg .vzLoad>*:not(.gzt){display:none!important}
+const css=`#b57{position:fixed;inset:0;z-index:60;background:rgba(6,4,14,.94);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Inter,system-ui,sans-serif;color:#fff}
+#b57 .c{width:100%;max-width:380px;text-align:center;border-radius:22px;padding:22px 18px;background:linear-gradient(160deg,#3a0b12,#1a0b2e);border:1px solid #ffd16677;box-shadow:0 0 30px #ff2a8555}
+#b57 h3{font-family:'Bebas Neue',Impact,sans-serif;font-size:36px;letter-spacing:2px;margin:0;color:#ffd166}
+#b57 .k{font-size:12px;letter-spacing:3px;color:#58fff2;margin:6px 0 2px}
+#b57 .t{font:900 24px/1.25 Inter,system-ui;margin:16px 0;min-height:90px;display:flex;align-items:center;justify-content:center}
+#b57 .e{font-size:54px}
+#b57 button{font:900 16px Inter,system-ui;border:0;border-radius:14px;padding:14px;width:100%;color:#fff;background:linear-gradient(90deg,#ff2a85,#8b3dff);margin-top:8px}
+#b57 button.x{background:none;opacity:.7;font-weight:600}
+#b57 .j{font-size:12px;opacity:.75;margin-top:10px}
+#tab-qg .vzLoad>*:not(.gzt){display:none!important}
 #tab-qg .vzLoad{margin-bottom:0!important}
 #tab-qg .vzLoad>img.gzt{display:block;width:100%;height:auto}
 .vzMHero button:not(:first-child) b,.vzMHero button:not(:first-child) span{padding-right:40px}
@@ -42,6 +51,7 @@ function build(){
   const card=(ic,t,s,bg,fn,cls,id)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;if(id)b.id=id;b.style.background=bg;b.innerHTML='<i>'+ic+'</i><b></b><span></span>';b.querySelector('b').textContent=t;b.querySelector('span').textContent=s;b.addEventListener('click',fn);g.appendChild(b);return b};
   const blue=card('🔵','BLEU BITE !','Appuie dès qu’il dit une bêtise','',()=>{try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}bi=(bi+1)%BLUES.length;blue.style.background=BLUES[bi];blue.classList.add('pop');setTimeout(()=>{blue.classList.remove('pop');upd()},180);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}},'t55wide','t55Blue');
   blue.style.background=BLUES[0];
+  const big=document.createElement('button');big.type='button';big.className='t55wide';big.style.cssText='background:linear-gradient(135deg,#ffb703,#e63946);min-height:120px';big.innerHTML='<i>🍻</i><b>Thomas boit ou fait boire</b><span>Tire une carte : Thomas, un pote ou toute l’équipe</span>';big.addEventListener('click',drink);g.appendChild(big);
   const ph=card('📱','Son téléphone','Réponds à Ambre à sa place','linear-gradient(135deg,#43ffbe,#0f8f6e)',()=>{window.openPhone&&openPhone()});
   card('🎙️','El Patrón','Écris, il le dit avec sa voix','linear-gradient(135deg,#c9a6ff,#5b2a9e)',()=>{window.vzPatron&&vzPatron()});
   card('★','Dossier Thomas','Ses casseroles, ses aveux','linear-gradient(135deg,#ff8a3d,#ff2a85)',()=>{const f=call('showHQ');f&&f('target')});
@@ -64,6 +74,40 @@ function nav(){
   const sp=[...b.querySelectorAll('span')].find(s=>/Sortir/.test(s.textContent));if(sp)sp.textContent='Thomas';
   b.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();show()},true);
   document.querySelectorAll('.mobile-tab-btn').forEach(o=>{if(o!==b)o.addEventListener('click',hide,true)});
+}
+
+
+/* ---- Jeu à boire : Thomas boit ou fait boire ---- */
+const POTES=['Antoine','Axel','Charles','Clément','Cyprien','Maxime','Nicolas','Romain','Théo','Valentin','Yohann'];
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const CARTES=[
+ ['👑','THOMAS BOIT',()=>'Thomas boit '+R([1,2,2,3])+' gorgée(s). Le futur marié montre l’exemple.'],
+ ['👑','THOMAS BOIT',()=>'Thomas boit cul sec… ou raconte sa pire honte devant tout le monde.'],
+ ['👑','THOMAS BOIT',()=>'Thomas boit autant de gorgées que de « Bleu Bite » ce soir (max 3).'],
+ ['🎯','THOMAS FAIT BOIRE',()=>'Thomas désigne quelqu’un qui boit 2 gorgées.'],
+ ['🎯','THOMAS FAIT BOIRE',()=>'Thomas fait boire '+R(POTES)+' : 2 gorgées, sans discuter.'],
+ ['🎯','THOMAS FAIT BOIRE',()=>'Thomas distribue 4 gorgées comme il veut.'],
+ ['🍻','TOUTE L’ÉQUIPE',()=>'Toute l’équipe boit ! Sauf Thomas, qui regarde.'],
+ ['🍻','TOUTE L’ÉQUIPE',()=>'Santé au futur marié : tout le monde boit 1 gorgée, Thomas compris.'],
+ ['🍻','TOUTE L’ÉQUIPE',()=>'Le dernier à lever son verre boit 2 gorgées.'],
+ ['🤝','DUEL',()=>'Thomas contre '+R(POTES)+' : pierre-feuille-ciseaux, le perdant boit 2 gorgées.'],
+ ['🤝','DUEL',()=>'Thomas et '+R(POTES)+' trinquent bras dessus bras dessous.'],
+ ['🧠','QUIZ AMBRE',()=>'Thomas, donne la couleur préférée d’Ambre. Faux ? 2 gorgées. Juste ? Tu fais boire 2 gorgées.'],
+ ['🧠','QUIZ AMBRE',()=>'Thomas, date de votre premier rendez-vous ? Faux : 3 gorgées.'],
+ ['😇','JOKER',()=>'Carte joker : Thomas annule la prochaine carte qui le fait boire.'],
+ ['🎤','GAGE',()=>'Thomas chante le refrain de son choix. Refus = 3 gorgées.'],
+ ['🫵','DÉSIGNÉ',()=>R(POTES)+' boit 1 gorgée et raconte une anecdote sur Thomas.'],
+];
+let lastC=-1;
+function drink(){
+  if(document.getElementById('b57'))return;
+  const m=document.createElement('div');m.id='b57';
+  m.innerHTML='<div class="c"><h3>THOMAS BOIT OU FAIT BOIRE</h3><div class="k">TIRE UNE CARTE</div><div class="e">🍻</div><div class="t">Prêts ? Appuie sur « Tirer ».</div><button type="button" class="go">🎲 Tirer une carte</button><button type="button" class="x">Fermer</button><div class="j">🥤 Chaque gorgée peut se remplacer par un joker sans alcool : eau, soda ou gorgée de jus. Ça reste drôle pour tout le monde.</div></div>';
+  document.body.appendChild(m);
+  const t=m.querySelector('.t'),k=m.querySelector('.k'),e=m.querySelector('.e');
+  m.querySelector('.go').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*CARTES.length)}while(i===lastC);lastC=i;const c=CARTES[i];e.textContent=c[0];k.textContent=c[1];t.textContent=c[2]();if(navigator.vibrate)try{navigator.vibrate(40)}catch(_){} });
+  m.querySelector('.x').addEventListener('click',()=>m.remove());
+  m.addEventListener('click',ev=>{if(ev.target===m)m.remove()});
 }
 
 /* ---- Le plan + Sur place ---- */
