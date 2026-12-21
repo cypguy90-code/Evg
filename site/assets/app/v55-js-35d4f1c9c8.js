@@ -1,7 +1,35 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`.an70{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:99;padding:16px;border-radius:18px;background:linear-gradient(90deg,#ff2a85,#8b3dff);color:#fff;font-family:Inter,system-ui;box-shadow:0 10px 30px #000a;animation:an70 .4s cubic-bezier(.2,1.4,.4,1)}
+const css=`#bb71{--b:0;position:fixed;inset:0;z-index:61;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));color:#fff;font-family:Inter,system-ui;background:radial-gradient(circle at 50% 38%,rgb(calc(40 - 30*var(--b)) calc(60 + 40*var(--b)) calc(160 + 95*var(--b))),#07030c 72%);overflow:hidden}
+#bb71 .hd{display:flex;justify-content:space-between;align-items:center}#bb71 .hd b{font-family:'Bebas Neue',Impact,sans-serif;font-size:34px;letter-spacing:3px;color:#58fff2;text-shadow:0 0 18px #1e6bff}
+#bb71 .x{border:1px solid #ffffff33;background:#ffffff12;color:#fff;border-radius:12px;padding:10px 14px;font:800 14px Inter}
+#bb71 .lv{text-align:center;margin-top:6px}#bb71 .lv b{display:block;font:900 22px Inter;letter-spacing:2px;color:#fff;text-shadow:0 0 14px #00c2ff}
+#bb71 .pg{height:10px;border-radius:99px;background:#ffffff18;margin:8px auto 4px;max-width:320px;overflow:hidden}#bb71 .pg i{display:block;height:100%;background:linear-gradient(90deg,#00c2ff,#1e6bff,#8b3dff);transition:width .4s}
+#bb71 .lv small{opacity:.8;font-size:13px}
+#bb71 .st{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#bb71 .st .hd63{position:relative;width:min(62vw,270px);aspect-ratio:300/357;border:0;background:none;padding:0;animation:wob71 2.6s ease-in-out infinite;filter:drop-shadow(0 0 calc(10px + 40px*var(--b)) #00c2ff)}
+#bb71 .st .hd63 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#bb71 .st .hd63 img.bl{filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(7) brightness(.9)}
+#bb71 .st .hd63.hit{animation:hit71 .45s}
+@keyframes wob71{50%{transform:rotate(var(--wob,1deg)) translateY(-6px)}0%,100%{transform:rotate(calc(-1*var(--wob,1deg)))}}
+@keyframes hit71{30%{transform:scale(1.15) rotate(-8deg)}60%{transform:scale(.95) rotate(6deg)}}
+#bb71 .tip{opacity:.75;font-size:13px;margin:10px 0 0}
+#bb71 .sp{position:absolute;left:50%;top:45%;font-style:normal;font-size:26px;pointer-events:none;animation:sp71 .9s ease-out forwards}
+@keyframes sp71{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+#bb71 .gl{text-align:center;font:900 11px Inter;letter-spacing:3px;color:#ffd166;margin:4px 0 6px}
+#bb71 .bd{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#bb71 .bd button{border:2px solid #ffd16699;background:#ffffff10;border-radius:14px;padding:4px 2px 6px;color:#fff;font:800 10px Inter;overflow:hidden}
+#bb71 .bd button img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 12%;border-radius:10px;display:block;margin-bottom:3px}
+#bb71 .bd button.lk{filter:grayscale(1) brightness(.4);border-color:#ffffff22}
+.pj71{position:absolute;left:12px;right:12px;bottom:calc(120px + env(safe-area-inset-bottom));z-index:3;display:flex;gap:12px;align-items:flex-end;transform:translateY(140%);opacity:0;transition:transform .4s cubic-bezier(.2,1.4,.4,1),opacity .3s;pointer-events:none}
+.pj71.on{transform:none;opacity:1}
+.pj71 img{width:96px;height:128px;object-fit:cover;object-position:50% 10%;border-radius:16px;border:3px solid #ffd166;box-shadow:0 8px 24px #000a}
+.pj71.big img{width:130px;height:170px}
+.pj71 .bu{flex:1;background:#fff;color:#1a0b2e;border-radius:18px 18px 18px 4px;padding:10px 12px;box-shadow:0 8px 24px #000a}
+.pj71 .bu small{display:block;font:900 10px Inter;letter-spacing:2px;color:#ff2a85}.pj71 .bu b{font:900 16px/1.25 Inter}
+.pj71.big .bu b{font-size:19px}
+.an70{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:99;padding:16px;border-radius:18px;background:linear-gradient(90deg,#ff2a85,#8b3dff);color:#fff;font-family:Inter,system-ui;box-shadow:0 10px 30px #000a;animation:an70 .4s cubic-bezier(.2,1.4,.4,1)}
 .an70 small{display:block;font:900 11px Inter;letter-spacing:2px;opacity:.9}.an70 b{display:block;font:900 20px/1.25 Inter;margin:4px 0 10px}
 .an70 button{padding:9px 18px;border-radius:10px;border:0;background:#fff;color:#1a0b2e;font:900 14px Inter}
 @keyframes an70{from{transform:translateY(-140%)}}
@@ -201,7 +229,7 @@ function build(){
   const G=n=>'linear-gradient(135deg,'+n+')';
   // 1. Bleu Bite
   const g0=document.createElement('div');g0.className='t55g';page.appendChild(g0);
-  const blue=card(g0,'🔵','BLEU BITE !','Appuie dès qu’il dit une bêtise','',()=>{try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}bi=(bi+1)%BLUES.length;blue.style.background=BLUES[bi];blue.classList.add('pop');setTimeout(()=>{blue.classList.remove('pop');upd();bleuUp()},350);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}fx('bleu')},'t55wide','t55Blue');
+  const blue=card(g0,'🔵','BLEU BITE !','Appuie dès qu’il dit une bêtise','',()=>{bleuScreen();return;try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}bi=(bi+1)%BLUES.length;blue.style.background=BLUES[bi];blue.classList.add('pop');setTimeout(()=>{blue.classList.remove('pop');upd();bleuUp()},350);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}fx('bleu')},'t55wide','t55Blue');
   blue.style.background=BLUES[0];
   blue.innerHTML='<div class="bb63"><img alt="" src="assets/thomas-tete-v63.webp"><img class="bl" alt="" src="assets/thomas-tete-v63.webp"></div><div class="tx"><b>BLEU BITE !</b><span></span><small class="lv"></small></div>';
   // 2. À boire
@@ -270,7 +298,7 @@ const CARTES=[
  ['🫵','DÉSIGNÉ',()=>R(POTES)+' boit 1 gorgée et raconte une anecdote sur Thomas.'],
 ];
 let lastC=-1;
-function bb(){try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}stat('bleu');setTimeout(bleuUp,300)}
+function bb(){blueN();bLoc++;try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}stat('bleu');setTimeout(bleuUp,300)}
 function drink(){
   if(document.getElementById('b57'))return;
   const m=document.createElement('div');m.id='b57';
@@ -465,8 +493,8 @@ function hookCast(){
 
 /* ---- Niveau de Bleu Bite : Thomas bleuit ---- */
 const LV=[[0,'FRAIS COMME UN GARDON'],[3,'LÉGÈREMENT BLEUTÉ'],[7,'BLEU MÉTAL'],[12,'SCHTROUMPF'],[20,'AVATAR'],[30,'BLEU BITE ABSOLU']];
-function blueN(){return document.getElementById('blueHome')?(+blueCount()||0):(ST.bleu||0)}
-function blueLvl(){const c=blueN();let t=LV[0][1],i=0;LV.forEach((l,j)=>{if(c>=l[0]){t=l[1];i=j}});return {c,t,i,o:Math.min(1,c/25)}}
+let bLoc=0,bFb=-1;function blueN(){const fb=+blueCount()||0;if(fb!==bFb){bFb=fb;bLoc=fb}return Math.max(fb,bLoc)}
+function blueLvl(){const c=blueN();let t=LV[0][1],i=0;LV.forEach((l,j)=>{if(c>=l[0]){t=l[1];i=j}});return {c,t,i,o:Math.min(1,c/15)}}
 let lastLv=-1;
 function bleuUp(){const l=blueLvl();if(lastLv>=0&&l.i>lastLv){toast(['lv','🔵','Thomas est '+l.t.toLowerCase()])}lastLv=l.i}
 
@@ -648,6 +676,51 @@ function fxFor(b){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a,[role=button]');if(!b)return;
   let busy=false;try{const r=new Function('return typeof radio!=="undefined"?radio:null')();busy=r&&r.busy}catch(_){}
   if(busy)return;const k=fxFor(b);if(k)setTimeout(()=>fx(k,.6),60)});
+
+/* ---- V71 : écran « Thomas Bleu Bite » interactif avec les protagonistes ---- */
+const PJ=[
+ {id:'policia',n:'La Policía',img:'assets/pj-policia-v71.webp',snd:'policia',l:['Contrôle d’alcoolémie, señor !','Thomas, souffle dans le ballon.','Papiers, et une gorgée.']},
+ {id:'fumadora',n:'La Fumadora',img:'assets/pj-fumadora-v71.webp',snd:'fumer',l:['Encore bleu ? J’adore.','Mmh… un homme bleu, c’est mon style.','Tu fumes, Thomas ? Non, tu bleuis.']},
+ {id:'toro',n:'El Toro',img:'assets/pj-toro-v71.webp',snd:'courir',l:['Olé ! Le taureau a vu bleu.','Je charge, ou tu bois ?','Même dans l’arène, personne n’est aussi bleu.']},
+ {id:'roger',n:'Señor Roger',img:'assets/pj-roger-v71.webp',snd:'mission',l:['Jeu, set et bleu bite.','Service gagnant : une gorgée pour Thomas.','Même à Wimbledon, jamais vu ce bleu.']},
+ {id:'patron',n:'El Patrón',img:'assets/pj-patron-v71.webp',snd:null,l:null}
+];
+window.EVG_PJ=PJ;
+function pjSay(p,host,big){
+  (host||document.body).querySelectorAll('.pj71').forEach(x=>x.remove());const d=document.createElement('div');d.className='pj71'+(big?' big':'');d.innerHTML='<img alt=""><div class="bu"><small></small><b></b></div>';
+  d.querySelector('img').src=p.img;d.querySelector('small').textContent=p.n;
+  const line=p.l?R(p.l):R(PAT.bleu);d.querySelector('b').textContent=line;
+  (host||document.body).appendChild(d);setTimeout(()=>d.classList.add('on'),20);setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},big?3800:2600);
+  if(p.id==='patron'){lastPat=0;patAuto('bleu',1,100)}else if(p.snd&&patOn){const it=SB.find(x=>x.id===p.snd);if(it)sbPlay(it.file)}
+}
+function bleuScreen(){
+  if(document.getElementById('bb71'))return;
+  const m=document.createElement('div');m.id='bb71';
+  m.innerHTML='<div class="hd"><b>BLEU BITE</b><button type="button" class="x">Fermer</button></div><div class="lv"><b></b><div class="pg"><i></i></div><small></small></div><div class="st"><button type="button" class="hd63" aria-label="Rendre Thomas plus bleu"><img alt="" src="assets/thomas-tete-v63.webp"><img class="bl" alt="" src="assets/thomas-tete-v63.webp"></button><p class="tip">Touche Thomas à chaque bêtise 👆</p></div><p class="gl">LA BANDE DE ZARAGOZA</p><div class="bd"></div>';
+  document.body.appendChild(m);
+  const head=m.querySelector('.hd63'),st=m.querySelector('.st'),bd=m.querySelector('.bd');
+  PJ.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<img alt=""><small></small>';b.querySelector('img').src=p.img;b.querySelector('small').textContent=p.n;b.dataset.i=i;b.addEventListener('click',()=>{if(b.classList.contains('lk')){b.querySelector('small').textContent='Niveau '+(i+1);setTimeout(()=>b.querySelector('small').textContent=p.n,1200);return}pjSay(p,m)});bd.appendChild(b)});
+  let prev=blueLvl().i;
+  function paint(){const L=blueLvl();const nx=LV[L.i+1];
+    head.querySelector('.bl').style.opacity=L.o;m.style.setProperty('--b',Math.min(1,L.c/25));
+    m.querySelector('.lv b').textContent=L.t;m.querySelector('.lv small').textContent=L.c+' 🔵'+(nx?' · prochain niveau à '+nx[0]:' · niveau max');
+    const lo=LV[L.i][0],hi=nx?nx[0]:lo+1;m.querySelector('.pg i').style.width=Math.min(100,Math.round((L.c-lo)/(hi-lo)*100))+'%';
+    bd.querySelectorAll('button').forEach(b=>b.classList.toggle('lk',+b.dataset.i+1>L.i));
+    head.style.setProperty('--wob',(1+L.i*.6)+'deg');}
+  paint();
+  head.addEventListener('click',e=>{
+    bb();fxLast=0;
+    head.classList.remove('hit');void head.offsetWidth;head.classList.add('hit');buzz(25);
+    for(let i=0;i<10;i++){const s=document.createElement('i');s.className='sp';s.textContent=R(['💧','🔵','💙','🫧']);s.style.setProperty('--dx',(Math.random()*2-1)*160+'px');s.style.setProperty('--dy',(-Math.random()*180-40)+'px');st.appendChild(s);setTimeout(()=>s.remove(),900)}
+    setTimeout(()=>{paint();const L=blueLvl();
+      if(L.i>prev&&L.i>=1){const p=PJ[Math.min(L.i,5)-1];pjSay(p,m,true)}
+      else if(Math.random()<.55){const un=PJ.filter((p,i)=>i+1<=Math.max(1,L.i));pjSay(R(un),m)}
+      else fx('bleu',.4);
+      prev=L.i},350);
+  });
+  m.querySelector('.x').addEventListener('click',()=>{m.remove();if(page&&page._upd)page._upd()});
+}
+window.evgBleu=bleuScreen;
 
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
