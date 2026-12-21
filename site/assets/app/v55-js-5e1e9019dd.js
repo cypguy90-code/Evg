@@ -174,10 +174,10 @@ function reflex(){
   const z=m.querySelector('.rz'),t=m.querySelector('.t');let st='idle',t0=0,to=0;
   z.addEventListener('click',()=>{
     if(st==='idle'||st==='done'){st='wait';z.style.background='#a3162b';z.textContent='Attends le vert…';t.textContent='';to=setTimeout(()=>{st='go';t0=performance.now();z.style.background='#16c172';z.textContent='MAINTENANT !'},1200+Math.random()*2600)}
-    else if(st==='wait'){clearTimeout(to);st='done';z.style.background='#333';z.textContent='Rejouer';t.textContent='Trop tôt ! 1 gorgée pour le tricheur.';patron('triche')}
+    else if(st==='wait'){clearTimeout(to);st='done';z.style.background='#333';z.textContent='Rejouer';t.textContent='Trop tôt ! 1 gorgée pour le tricheur.';fx('triche')}
     else if(st==='go'){const ms=Math.round(performance.now()-t0);st='done';z.style.background='#333';z.textContent='Rejouer';
       const v=ms<250?'Réflexes de pilote de karting 🏁':ms<400?'Encore frais 😎':ms<600?'Ça commence à tanguer 🥴':'Thomas, il est temps de boire de l’eau 💧';
-      t.textContent=ms+' ms : '+v;if(ms>=600){bb();t.textContent+=' Bleu bite +1 🔵'}patron(ms<400?'rapide':'lent')}
+      t.textContent=ms+' ms : '+v;if(ms>=600){bb();t.textContent+=' Bleu bite +1 🔵'}fx(ms<400?'rapide':'lent')}
   });
   m.querySelector('.x').addEventListener('click',()=>{clearTimeout(to);m.remove()});
 }
@@ -188,14 +188,14 @@ function build(){
   page=document.createElement('section');page.id='t55';page.hidden=true;
   const img=($('#tab-qg .couple11 img')||{}).src||'';
   page.innerHTML='<div class="t55h">'+(img?'<img alt="" src="'+img+'">':'')+'<div><h2>THOMAS</h2><div class="t55st">★★★★★ RECHERCHÉ</div></div><button type="button" class="t58pat" style="margin-left:auto;border:1px solid #ffffff33;background:#ffffff12;color:#fff;border-radius:12px;padding:8px 10px;font:800 12px Inter"></button></div><button type="button" class="t61pf" style="display:block;width:100%;margin:4px 0 10px;padding:11px;border-radius:14px;border:1px solid #ffd16688;background:linear-gradient(90deg,#3a0b12,#1a0b2e);color:#ffd166;font:900 14px Inter">🏅 Mon profil et mes badges</button><p class="t55s">Le futur marié, ses bêtises et tout ce qu’on peut lui faire subir.</p>';
-  page.querySelector('.t61pf').addEventListener('click',profile);const pb=page.querySelector('.t58pat');const pl=()=>{pb.textContent=patOn?'🎙️ El Patrón ON':'🎙️ El Patrón OFF'};pl();pb.addEventListener('click',()=>{patOn=!patOn;try{localStorage.setItem('t58_pat',patOn?'1':'0')}catch(e){}pl();if(patOn)patron('boit')});
+  page.querySelector('.t61pf').addEventListener('click',profile);const pb=page.querySelector('.t58pat');const pl=()=>{pb.textContent=patOn?'🔊 Ambiance ON':'🔇 Ambiance OFF'};pl();pb.addEventListener('click',()=>{patOn=!patOn;try{localStorage.setItem('t58_pat',patOn?'1':'0')}catch(e){}pl();if(patOn)patron('boit')});
   const sec=t=>{const h=document.createElement('p');h.className='t55s';h.style.cssText='margin:18px 2px 8px;opacity:1;font:900 13px Inter;letter-spacing:3px;color:#58fff2';h.textContent=t;page.appendChild(h);const g=document.createElement('div');g.className='t55g';page.appendChild(g);return g};
   const card=(g,ic,t,s,bg,fn,cls,id)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;if(id)b.id=id;b.style.background=bg;b.innerHTML='<i>'+ic+'</i><b></b><span></span>';b.querySelector('b').textContent=t;b.querySelector('span').textContent=s;b.addEventListener('click',fn);g.appendChild(b);return b};
   const chip=t=>()=>{hide();const c=[...document.querySelectorAll('#more .smChip')].find(x=>x.textContent.trim()===t);if(c)c.click()};
   const G=n=>'linear-gradient(135deg,'+n+')';
   // 1. Bleu Bite
   const g0=document.createElement('div');g0.className='t55g';page.appendChild(g0);
-  const blue=card(g0,'🔵','BLEU BITE !','Appuie dès qu’il dit une bêtise','',()=>{try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}bi=(bi+1)%BLUES.length;blue.style.background=BLUES[bi];blue.classList.add('pop');setTimeout(()=>{blue.classList.remove('pop');upd();bleuUp()},350);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}patron('bleu')},'t55wide','t55Blue');
+  const blue=card(g0,'🔵','BLEU BITE !','Appuie dès qu’il dit une bêtise','',()=>{try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}bi=(bi+1)%BLUES.length;blue.style.background=BLUES[bi];blue.classList.add('pop');setTimeout(()=>{blue.classList.remove('pop');upd();bleuUp()},350);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}fx('bleu')},'t55wide','t55Blue');
   blue.style.background=BLUES[0];
   blue.innerHTML='<div class="bb63"><img alt="" src="assets/thomas-tete-v63.webp"><img class="bl" alt="" src="assets/thomas-tete-v63.webp"></div><div class="tx"><b>BLEU BITE !</b><span></span><small class="lv"></small></div>';
   // 2. À boire
@@ -226,7 +226,7 @@ function build(){
   page._upd=upd;document.body.appendChild(page);
 }
 
-function show(){if(!page)build();page._upd();page.hidden=false;page.scrollTop=0;const nb=$('[data-tab=places]');document.querySelectorAll('.mobile-tab-btn').forEach(b=>b.setAttribute('aria-current',b===nb?'page':'false'));}
+function show(){if(!page)build();if(Math.random()<.5)fx('thomas',.4);page._upd();page.hidden=false;page.scrollTop=0;const nb=$('[data-tab=places]');document.querySelectorAll('.mobile-tab-btn').forEach(b=>b.setAttribute('aria-current',b===nb?'page':'false'));}
 function hide(){if(page)page.hidden=true}
 function nav(){
   const b=$('.mobile-tab-btn[data-tab=places]');if(!b||b.dataset.t55)return;b.dataset.t55=1;
@@ -271,7 +271,7 @@ function drink(){
   m.innerHTML='<div class="c"><h3>THOMAS BOIT OU FAIT BOIRE</h3><div class="k">TIRE UNE CARTE</div><div class="e">🍻</div><div class="t">Prêts ? Appuie sur « Tirer ».</div><button type="button" class="go">🎲 Tirer une carte</button><button type="button" class="x">Fermer</button><div class="j">🥤 Chaque gorgée peut se remplacer par un joker sans alcool : eau, soda ou gorgée de jus. Ça reste drôle pour tout le monde.</div></div>';
   document.body.appendChild(m);
   const t=m.querySelector('.t'),k=m.querySelector('.k'),e=m.querySelector('.e');
-  m.querySelector('.go').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*CARTES.length)}while(i===lastC);lastC=i;const c=CARTES[i];if(Math.random()<.5)patron(/ÉQUIPE/.test(c[1])?'equipe':'boit');e.textContent=c[0];k.textContent=c[1];t.textContent=c[2]();if(navigator.vibrate)try{navigator.vibrate(40)}catch(_){} });
+  m.querySelector('.go').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*CARTES.length)}while(i===lastC);lastC=i;const c=CARTES[i];fx(/ÉQUIPE/.test(c[1])?'equipe':/DUEL/.test(c[1])?'duel':/QUIZ/.test(c[1])?'quiz':/JOKER/.test(c[1])?'joker':/GAGE/.test(c[1])?'gage':/BLEU/.test(c[1])?'bleu':'boit');e.textContent=c[0];k.textContent=c[1];t.textContent=c[2]();if(navigator.vibrate)try{navigator.vibrate(40)}catch(_){} });
   m.querySelector('.x').addEventListener('click',()=>m.remove());
   m.addEventListener('click',ev=>{if(ev.target===m)m.remove()});
 }
@@ -361,7 +361,7 @@ const BADGES=[
  ['matin','☕','Debout malgré tout','Utiliser l’appli avant 9 h le week-end',s=>!!s.matin],
  ['tubo','🍢','A survécu au Tubo','Ouvrir l’appli le samedi 27 février',s=>!!s.sam]
 ];
-function toast(b){const t=document.createElement('div');t.className='bd61t';t.innerHTML='<i>'+b[1]+'</i><div><small>BADGE DÉBLOQUÉ</small><b></b></div>';t.querySelector('b').textContent=b[2];document.body.appendChild(t);buzz([30,60,30,60,80]);setTimeout(()=>t.classList.add('on'),20);setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),400)},3200)}
+function toast(b){setTimeout(()=>fx(b[0]==='lv'?'niveau':'badge',.6),50);const t=document.createElement('div');t.className='bd61t';t.innerHTML='<i>'+b[1]+'</i><div><small>BADGE DÉBLOQUÉ</small><b></b></div>';t.querySelector('b').textContent=b[2];document.body.appendChild(t);buzz([30,60,30,60,80]);setTimeout(()=>t.classList.add('on'),20);setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),400)},3200)}
 function stat(k,v){if(v===undefined)ST[k]=(ST[k]||0)+1;else ST[k]=v;ST.got=ST.got||{};BADGES.forEach(b=>{if(!ST.got[b[0]]&&b[4](ST)){ST.got[b[0]]=1;toast(b)}});try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}}
 (()=>{const d=new Date(),h=d.getHours(),ds=d.toISOString().slice(0,10);if(h>=2&&h<5)ST.nuit=1;if(h<9&&(d.getDay()===6||d.getDay()===0))ST.matin=1;if(ds==='2027-02-27')ST.sam=1;setTimeout(()=>stat('_open'),4000)})();
 /* -- Profil -- */
@@ -390,7 +390,7 @@ function soiree(){
   const B=(ic,t,bg,fn,w)=>{const b=document.createElement('button');b.type='button';if(w)b.className='w';b.style.background='linear-gradient(135deg,'+bg+')';b.innerHTML='<i>'+ic+'</i><span></span>';b.querySelector('span').textContent=t;b.addEventListener('click',()=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),180);buzz(25);fn()});g.appendChild(b)};
   const fnc=()=>$('#fnCard');
   B('🍻','Thomas boit ou fait boire','#ffb703,#e63946',drink,1);
-  B('🔵','Bleu Bite !','#1e6bff,#00c2ff',()=>{bb();setTimeout(upTp,400)});
+  B('🔵','Bleu Bite !','#1e6bff,#00c2ff',()=>{bb();fx('bleu');setTimeout(upTp,400)});
   B('🎙️','Gage pour Thomas','#ff2a85,#7b2ff7',()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()});
   B('⚡','Réflexes','#16c172,#0b5e45',reflex);
   B('🎲','Son au hasard','#ffd166,#c77d00',()=>{sbPlay(R(SB).file);stat('son')});
@@ -404,11 +404,11 @@ function soiree(){
   const pl=document.createElement('p');pl.className='pl';pl.textContent=R(PL);
   m.insertBefore(pl,g);m.insertBefore(tp,pl);
   const plT=setInterval(()=>{if(!m.isConnected)return clearInterval(plT);pl.textContent=R(PL);upTp()},9000);
-  B('🎁','Surprise !','#58fff2,#8b3dff',()=>{const f=R([drink,reflex,()=>{bb();upTp()},()=>{sbPlay(R(SB).file)},()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()}]);f()},1);
+  B('🎁','Surprise !','#58fff2,#8b3dff',()=>{fx('surprise',.3);const f=R([drink,reflex,()=>{bb();upTp()},()=>{sbPlay(R(SB).file)},()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()}]);f()},1);
   document.body.appendChild(m);
   try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}catch(e){}
-  patAuto('nuit',1,800);
+  setTimeout(()=>fx('soiree',.8),400);
   m.querySelector('.x').addEventListener('click',()=>{m.remove();try{wl&&wl.release()}catch(e){}wl=null;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}});
 }
 window.evgSoiree=soiree;
@@ -462,7 +462,7 @@ const LV=[[0,'FRAIS COMME UN GARDON'],[3,'LÉGÈREMENT BLEUTÉ'],[7,'BLEU MÉTAL
 function blueN(){return document.getElementById('blueHome')?(+blueCount()||0):(ST.bleu||0)}
 function blueLvl(){const c=blueN();let t=LV[0][1],i=0;LV.forEach((l,j)=>{if(c>=l[0]){t=l[1];i=j}});return {c,t,i,o:Math.min(1,c/25)}}
 let lastLv=-1;
-function bleuUp(){const l=blueLvl();if(lastLv>=0&&l.i>lastLv){toast(['lv','🔵','Thomas est '+l.t.toLowerCase()]);patAuto('bleu',1,300)}lastLv=l.i}
+function bleuUp(){const l=blueLvl();if(lastLv>=0&&l.i>lastLv){toast(['lv','🔵','Thomas est '+l.t.toLowerCase()])}lastLv=l.i}
 
 
 /* ---- V65 : modération (paris, dépenses, signalements, gages) dans league.fun ---- */
@@ -497,7 +497,7 @@ function admin(){
     b.addEventListener('click',async()=>{if(danger&&!confirmBox(b))return;b.disabled=true;try{const r=await fn();b.querySelector('small').textContent=r||'Fait ✅'}catch(e){b.querySelector('small').textContent='Échec : connexion requise'}b.disabled=false});ac.appendChild(b)};
   function confirmBox(b){if(b.dataset.ok){delete b.dataset.ok;return true}b.dataset.ok=1;b.querySelector('small').textContent='Appuie encore une fois pour confirmer';setTimeout(()=>{delete b.dataset.ok},4000);return false}
   function open(){f.hidden=true;ac.hidden=false;m.querySelector('.m').textContent='Déverrouillé. Les remises à zéro partagées touchent tout le groupe.';
-    act('🔵','Réinitialiser Bleu Bite','Remet le compteur du groupe à 0',async()=>{const w=call('writeShared');if(!w)throw 0;const ok=await w(ref=>ref.update({bleuBiteCount:0,bleuBiteLastBy:null}));if(ok===false)throw 0;ST.bleu=0;try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}lastLv=-1;if(page&&page._upd)page._upd();return 'Compteur remis à 0 ✅'},1);
+    act('🔵','Réinitialiser Bleu Bite','Remet le compteur du groupe à 0',async()=>{const w=call('writeShared');if(!w)throw 0;const ok=await w(ref=>ref.update({bleuBiteCount:0,bleuBiteLastBy:null}));if(ok===false)throw 0;ST.bleu=0;try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}lastLv=-1;if(page&&page._upd)page._upd();fx('reset');return 'Compteur remis à 0 ✅'},1);
     act('⭐','Remettre Most Wanted à zéro','Ouvre la remise à zéro du classement',async()=>{m.remove();window.vzMwReset&&vzMwReset();return ''});
     act('🧹','Modération','Supprimer un pari, une dépense, un signalement ou un gage',async()=>{let h=m.querySelector('.mdh');if(!h){h=document.createElement('div');h.className='mdh';ac.parentNode.insertBefore(h,ac.nextSibling)}moderation(h);h.scrollIntoView({behavior:'smooth'});return 'Liste ouverte plus bas ⬇️'});
     act('🏅','Effacer mes badges','Seulement sur ce téléphone',async()=>{ST={};try{localStorage.removeItem(SK)}catch(e){}return 'Badges effacés ✅'},1);
@@ -548,6 +548,28 @@ function castShare(){
   m.querySelector('.tv').addEventListener('click',()=>{location.href=TV_URL});
   m.querySelector('.ok').addEventListener('click',c);m.addEventListener('click',e=>{if(e.target===m)c()});
 }
+
+/* ---- V68 : réalisateur sonore : un son de la banque à chaque action, puis parfois El Patrón ---- */
+const FX={
+ bleu:[['bleubite','bleu'],['vendredibleu','bleu']],
+ boit:[['alcoolcool','boit'],['sardines','boit'],['couscous','boit']],
+ equipe:[['sardines','equipe'],['tchoin','equipe'],['bismillah','nuit']],
+ duel:[['courir','chaos'],['outusors','chaos']],
+ quiz:[['cestbizarre','verdict'],['ohbizarre','verdict']],
+ joker:[['malentendu','oui']],gage:[['presente','rire'],['jacquouille','rire']],
+ rapide:[['siuuuu','rapide'],['mission','bravo']],lent:[['gta6wasted','lent'],['merdasse','lent'],['gtavdeath','rate']],
+ triche:[['tagueule','triche'],['pasbien','triche']],
+ badge:[['mission','bravo']],niveau:[['policia','bleu']],soiree:[['gtasan','nuit'],['tchoin','nuit']],
+ thomas:[['toctoc','thomas'],['policia','thomas']],reset:[['terminebonsoir',null]],surprise:[['risitas','rire'],['riredamiens','rire'],['un-deux-trois','jeux']]
+};
+let fxLast=0;
+function fx(kind,patP){
+  if(!patOn)return;const now=Date.now();if(now-fxLast<1500)return;fxLast=now;
+  const c=FX[kind];if(!c)return;const [id,pk]=R(c);const it=SB.find(x=>x.id===id);if(!it)return;
+  sbPlay(it.file);const a=sbA;stat('son');
+  if(pk&&a&&Math.random()<(patP==null?.5:patP)){a.addEventListener('ended',()=>{lastPat=0;patAuto(pk,1,150)},{once:true})}
+}
+window.evgFx=fx;
 
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
