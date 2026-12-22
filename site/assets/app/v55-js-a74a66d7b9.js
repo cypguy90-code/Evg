@@ -1,7 +1,19 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#navTop{background:linear-gradient(180deg,#1a0b2ef7,#100b1cf2)!important;border-bottom:0!important;box-shadow:0 2px 0 #ff2a85,0 3px 14px #ff2a8555}
+const css=`#dzHub .fun-intro{padding:10px 16px!important;min-height:0!important}
+#dzHub .fun-intro p,#dzHub .fun-intro small{display:none!important}
+#dzHub #v13-draw-text,#dzHub #v13-express>small{display:none!important}
+#dzHub #v13-express{padding:14px 16px!important}
+#dzHub .ex78{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#dzHub .ex78 button{margin:0!important;width:100%;min-height:52px;padding:8px 4px!important;font-size:13px!important;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:14px!important}
+#dzHub .ex78 #v13-draw{background:linear-gradient(90deg,#ff2a85,#ffb703)!important;color:#fff!important}
+@media (max-width:440px){.crewbar .vzWanted,.crewbar #cs62Btn{display:none!important}}
+.crewbar .connection{margin-left:6px}
+.crewbar .who{display:inline-flex!important;align-items:center!important;gap:6px}
+#sr66Cast{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:12px 14px;border-radius:16px;border:1px solid #58fff266;background:#58fff214;color:#fff;font:800 14px Inter;text-align:left}
+#sr66Cast i{font-style:normal;font-size:22px}
+#navTop{background:linear-gradient(180deg,#1a0b2ef7,#100b1cf2)!important;border-bottom:0!important;box-shadow:0 2px 0 #ff2a85,0 3px 14px #ff2a8555}
 #navTop::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,#ff2a85,#ffd166,#58fff2)}
 #navTop #ntTitle{flex:1;font-family:'Bebas Neue',Impact,sans-serif!important;font-size:26px!important;letter-spacing:2px;color:#ffd166!important;text-shadow:0 0 12px #ff2a8599;display:flex;align-items:center;gap:8px;text-transform:uppercase}
 #navTop img.n76{height:30px;width:auto;filter:drop-shadow(0 0 6px #ff2a8588)}
@@ -851,6 +863,16 @@ function hookDossierTile(){document.querySelectorAll('#tab-qg .vzFiles button').
 
 setInterval(()=>{if(page&&!page.hidden){const nb=document.querySelector('.mobile-tab-btn[data-tab=places]');document.querySelectorAll('.mobile-tab-btn').forEach(b=>{const v=b===nb?'page':'false';if(b.getAttribute('aria-current')!==v)b.setAttribute('aria-current',v)})}
   const t=document.getElementById('ntTitle');if(t&&!document.querySelector('#navTop .n76')){const i=document.createElement('img');i.className='n76';i.alt='';i.src='assets/e9009ac18a086fafbd4c.webp';t.parentNode.insertBefore(i,t)}},400);
+function hookJouer78(){
+  const hub=document.getElementById('dzHub');if(!hub)return;
+  const ex=document.getElementById('v13-express'),st=hub.querySelector('.vzStarsSec');
+  if(ex&&st&&st.nextElementSibling!==ex&&!st.__78){st.__78=1;ex.parentNode.insertBefore(st,ex)}
+  const d=document.getElementById('v13-draw');if(d&&ex){let row=ex.querySelector('.ex78');if(!row){row=document.createElement('div');row.className='ex78';d.parentNode.insertBefore(row,d)}
+    [d,document.getElementById('g53Rand'),document.getElementById('mx59Btn')].forEach(b=>{if(b&&b.parentNode!==row){b.style.marginLeft='';row.appendChild(b)}})}
+  const mm=document.querySelector('#more .vzMMain'),sg=document.getElementById('sr66Go');
+  if(mm&&sg&&!document.getElementById('sr66Cast')){const c=document.createElement('button');c.type='button';c.id='sr66Cast';c.innerHTML='<i>📺</i><span>Mettre l’appli sur la télé</span>';c.addEventListener('click',()=>{try{document.getElementById('more').close()}catch(e){}setTimeout(cast,60)});sg.parentNode.insertBefore(c,sg.nextSibling)}
+}
+setInterval(()=>{try{hookJouer78()}catch(e){}},800);
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
   if(!panel||panel.querySelector('#p55sw'))return;
