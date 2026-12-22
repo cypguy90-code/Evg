@@ -1,28 +1,29 @@
 /* V103 : les grandes engueulades. El Patrón est la caricature de la star française partie à Madrid pour une coupe
-   qu'il n'a toujours pas, jamais content, de passage sur les terrains de Saragosse ; El Técnico le journaliste
+   qu'il n'a toujours pas, jamais content, sa phrase : « Pas content ? Triplé. », de passage sur les terrains de Saragosse ; El Técnico le journaliste
    franco-argentin qui commente ses matchs et ne comprend pas son comportement, El Débilo vient de Marseille,
    reste dans son coin, ne comprend rien, et gagne plus d'argent que les deux autres.
    Placées avant les autres : longues, donc lancées en premier. Rien ici ne dévoile la surprise. */
 EVG_VOIX.conversations([
-{titre:"Pas content, le triplé",m:'accueil pause',r:[
-['patron',"Pas content."],
-['tecnico',"Un à zéro pour la mauvaise humeur ! Que se passe-t-il, Patrón ?"],
-['patron',"Pas content."],
-['tecnico',"Le doublé ! Le doublé, messieurs dames !"],
-['patron',"Pas content."],
-['tecnico',"¡Triplete! Le coup du chapeau ! Il repart avec le ballon et avec la tête !"],
-['debilo',"Y a quelqu’un qu’est pas content ou bien ?"],
-['patron',"La pelouse est verte. J’avais demandé un autre vert."],
-['tecnico',"Trois buts de râlerie, zéro but sur le terrain ! Même le ballon a demandé à changer d’équipe !"],
-['patron',"On ne me donne pas le ballon."],
-['tecnico',"On te l’a donné ! Tu as demandé son contrat !"],
-['debilo',"Thomas, lui, il est content tout le temps. Même par terre, il est content."],
-['patron',"Il est content parce qu’il ne paie rien. Moi non plus je ne paie rien, et je ne suis pas content."],
-['tecnico',"Il est petit, il est costaud, il sourit ! C’est tout l’inverse d’un grand attaquant français !"],
-['patron',"Pas content."],
-['tecnico',"Le quadruplé ! Il est inarrêtable ! Donnez-lui une compote !"],
-['debilo',"J’en vends. Pomme ou poire ?"],
-['patron',"Pomme. Mais je ne suis pas content."]]},
+{titre:"Pas content ? Triplé.",m:'accueil pause',r:[
+['tecnico',"Flash info ! El Patrón a été sifflé, il a été critiqué, et le buffet était froid ! Il n’est pas content !"],
+['patron',"Pas content ? Triplé."],
+['tecnico',"Comment ça, triplé ?"],
+['patron',"Tu m’as mis trois sur dix. J’ai mis trois buts. On est quittes."],
+['debilo',"Attends, à chaque fois qu’t’es pas content, tu marques trois buts ?"],
+['patron',"Toujours."],
+['debilo',"Et quand t’es content ?"],
+['patron',"Je ne sais pas. Ce n’est jamais arrivé."],
+['tecnico',"C’est vrai ! La douche était tiède : triplé ! On lui a pris sa place de parking : triplé ! On a mis de la coriandre : ¡triplete!"],
+['patron',"Je n’aime pas la coriandre."],
+['tecnico',"Mais le petit roi argentin, lui, il marque et il est content ! Il sourit au ballon ! Le ballon lui sourit !"],
+['patron',"Répète."],
+['tecnico',"Le petit est meilleur que toi !"],
+['patron',"Pas content ? Triplé."],
+['debilo',"Oh le sang, énervez-le encore ! J’ai parié cinquante balles dessus !"],
+['tecnico',"Et Thomas ! Quand Thomas n’est pas content, il fait quoi ?"],
+['patron',"Triplé aussi. Mais au bar."],
+['tecnico',"Trois chupitos en deux minutes ! Petit mais costaud ! Le coup du chapeau, et il a perdu le chapeau !"],
+['debilo',"C’est bon, j’ai gagné cent cinquante balles. Demain, j’lui raye la voiture."]]},
 {titre:"La coupe aux grandes oreilles",m:'accueil apero',r:[
 ['patron',"Je suis venu à Madrid pour une seule chose. La coupe aux grandes oreilles."],
 ['tecnico',"Et tu l’as, Patrón ?"],
@@ -33,7 +34,8 @@ EVG_VOIX.conversations([
 ['tecnico',"Le club la gagnait sans toi ! Tu arrives, et elle ne vient plus ! C’est toi, le chat noir !"],
 ['patron',"Elle est timide. Elle m’a vu, elle s’est cachée."],
 ['tecnico',"Et ton ancien club ! Tu pars, et il la gagne ! Il l’a gagnée sans toi, Patrón ! ¡Sin ti!"],
-['patron',"Pas content. Pas content. Pas content."],
+['patron',"Pas content ? Triplé."],
+['tecnico',"Trois buts, et toujours pas de coupe ! Il collectionne les ballons, pas les oreilles !"],
 ['debilo',"Moi j’en ai une, de coupe. J’lai achetée quinze balles au marché. Elle a deux oreilles, elle brille, tout ça."],
 ['patron',"Montre."],
 ['tecnico',"Non ! Il la regarde ! Il a les yeux humides ! Patrón, ne fais pas ça !"],
@@ -47,7 +49,7 @@ EVG_VOIX.conversations([
 ['tecnico',"Un peu de silence, s’il vous plaît. On va parler du roi."],
 ['patron',"Merci. Je vous écoute."],
 ['tecnico',"Pas toi ! Le vrai ! Le petit ! L’Argentin !"],
-['patron',"Pas content."],
+['patron',"Pas content ? Triplé."],
 ['tecnico',"Lui, le ballon, il ne le frappe pas, il le caresse ! Il lui parle, il le borde, il lui lit une histoire !"],
 ['debilo',"Il dort avec le ballon ? C’est chelou, non ?"],
 ['tecnico',"C’est l’amour, Débilo ! Le toucher de velours ! Il sait tout, il voit tout, il marche, et quand il marche, les autres tombent !"],
@@ -61,7 +63,7 @@ EVG_VOIX.conversations([
 ['tecnico',"Exactement ! Le petit roi de Béziers ! Pied gauche, main droite, et la pinte ne touche jamais le sol !"],
 ['patron',"Donc dans cette équipe, il y a un roi, il y a Thomas, et moi je suis où ?"],
 ['debilo',"Bah, t’es grand. Tu peux changer l’ampoule."],
-['patron',"Pas content."]]},
+['patron',"Pas content ? Triplé. Trois ampoules."]]},
 {titre:"L’ovni de la Canebière",m:'accueil apero',r:[
 ['tecnico',"Alerte ! Un objet non identifié remonte la Canebière ! Il est sur une seule roue !"],
 ['debilo',"C’est moi, les sangs ! Le J, le S, en Y, avec le petit stunt ! J’suis un ovni !"],
@@ -99,7 +101,7 @@ EVG_VOIX.conversations([
 ['debilo',"À vie ? Oh le sang. Et y a pas de mi-temps ?"],
 ['patron',"Si. C’est ce week-end."],
 ['tecnico',"Quelle phrase ! Pour une fois, il est décisif ! Notez la date !"],
-['patron',"Conférence terminée. Je pars content. Non. Finalement, non."]]},
+['patron',"Conférence terminée. Je ne suis pas content. Prévenez le gardien : triplé."]]},
 {titre:"Le roi du cartel",m:'accueil pause',r:[
 ['tecnico',"Portrait exclusif ! Il est arrivé de France avec une valise, un ballon et des lunettes noires ! Il voulait être le roi de Madrid ! Le roi de Saragosse ! Le roi de tout !"],
 ['patron',"Je le suis. Du ballon rond, et du cartel."],
@@ -177,8 +179,8 @@ EVG_VOIX.conversations([
 ['debilo',"Du coup c’est qui qu’a gagné, le J ou la flûte ?"],
 ['patron',"Le journalisme a changé. Avant, on racontait le match. Maintenant, on raconte sa vie."],
 ['tecnico',"Deux sur dix ! Je viens de baisser la note ! En direct !"],
-['patron',"Pas content. Pas content. Pas content."],
-['tecnico',"Et voilà le triplé ! Enfin !"]]},
+['patron',"Pas content ? Triplé."],
+['tecnico',"Il menace de marquer ! Enfin !"]]},
 {titre:"Quarante minutes de BMX",m:'apero pause',r:[
 ['tecnico',"Alerte générale, messieurs dames ! Thomas vient de poser son verre. Il prend son souffle. Il va parler du BMX !"],
 ['patron',"Fermez les portes. Non, attendez. Laissez-moi sortir d’abord."],
@@ -313,7 +315,7 @@ EVG_VOIX.conversations([
 ]);
 /* Répliques en solo, dans le même esprit. */
 (function(S){for(var v in S)S[v].forEach(function(x){EVG_VOIX.modules[v].repliques.push({e:x[0],t:x[1]})})})({patron:[
-['pause accueil',"Pas content. Pas content. Pas content. Voilà, c’est un triplé."],
+['pause accueil',"Pas content ? Triplé. Je n’ai rien d’autre à déclarer."],
 ['echec',"Lui, il rate un défi, et tout le monde rigole. Moi, je rate une coupe, et on fait trois émissions."],
 ['reussite',"Bravo. Il a gagné quelque chose. Je ne suis pas jaloux. Je demande juste à voir la coupe. À la toucher. Cinq minutes."],
 ['apero',"Je suis venu à Madrid pour la coupe aux grandes oreilles. Pour l’instant, j’ai eu des olives."]
