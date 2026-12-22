@@ -411,7 +411,64 @@ setInterval(function(){
   if(!JEU3D&&!relance&&pret&&Date.now()-repos>180000&&evenement('pause',1))relance=true;
 },15000);
 
+/* ---- Vidéo d'ouverture : El Patrón la commente, une phrase courte par scène ----
+   Phrases séparées : elles se génèrent en parallèle et, au tout premier lancement, celles qui sont prêtes à temps passent quand même.
+   La vidéo n'attend jamais la voix. Rien ici ne dévoile la surprise : Thomas l'entend aussi. */
+var INTRO=[ /* [début de la scène en s, dernier moment pour parler, texte] */
+  [.1,1.5,'Ay, Thomas… Profite, c’est la dernière.'],      /* feux d'artifice */
+  [3,3.9,'J’avais dit : un verre.'],                        /* bar à shooters */
+  [5,6,'Un. Pas la carte.'],                                /* la ruelle au matin */
+  [7,9.6,'Debout, cabrón ! Ambre t’attend. Federer, non.']  /* 8 h, le costume */
+];
+var introSons=[];
+function introPreparer(){
+  if(muet()||choix()==='off')return;
+  INTRO.forEach(function(p,i){
+    if(introSons[i])return;var x=introSons[i]={url:null};
+    obtenir({id:'patron'},p[2]).then(function(b){x.url=URL.createObjectURL(b)},function(){introSons[i]=null});
+  });
+}
+/* v = la vidéo, boite = son cadre. Renvoie {stop, finir(fn)} : finir laisse terminer la phrase en cours (3 s au plus). */
+function introVideo(v,boite){
+  var a=new Audio(),i=0,parle=false,bloque=false,mort=false,fin=null,bouton=null;
+  introPreparer();
+  function libre(){parle=false;if(fin){var f=fin;fin=null;f()}}
+  function stop(){mort=true;fin=null;clearInterval(h);parle=false;try{a.pause()}catch(e){}}
+  a.onended=a.onerror=function(){if(!mort)libre()};
+  a.onpause=function(){if(!mort&&parle&&!a.ended)libre()};
+  function jouer(url){
+    parle=true;a.src=url;
+    var p=a.play();if(p)p.catch(function(e){if(mort)return;if(e&&e.name==='NotAllowedError')demander();libre()});
+  }
+  /* iPhone : aucun son sans un toucher. La vidéo continue, un bouton propose le son. */
+  function demander(){
+    bloque=true;if(bouton)return;
+    bouton=document.createElement('button');bouton.type='button';bouton.className='son';bouton.textContent='🔊 Mettre le son';boite.appendChild(bouton);
+  }
+  boite.addEventListener('click',function(e){
+    if(mort||!bloque||e.target.closest('button:not(.son)'))return;
+    bloque=false;if(bouton){bouton.remove();bouton=null}
+    /* Phrase de la scène à l'écran, sinon un silence qui autorise les suivantes. */
+    var k=0;INTRO.forEach(function(p,n){if(v.currentTime>=p[0])k=n});
+    var x=introSons[k];i=x&&x.url?k+1:k;jouer(x&&x.url||silence());
+  });
+  function tour(){
+    if(mort)return;
+    if(muet()||choix()==='off'||document.hidden){if(parle)a.pause();return}
+    if(bloque||parle||v.ended)return;
+    var t=v.currentTime;
+    while(i<INTRO.length&&t>INTRO[i][1])i++;
+    if(i>=INTRO.length||t<INTRO[i][0])return;
+    var x=introSons[i];if(x&&x.url){i++;jouer(x.url)}
+  }
+  var h=setInterval(tour,80);
+  return {stop:stop,finir:function(f){if(mort||!parle)return f();fin=f;setTimeout(function(){if(fin===f){fin=null;f()}},3000)}};
+}
+/* Dès l'ouverture, pendant l'affiche : la voix se prépare, puis reste sur le téléphone. */
+if(!JEU3D&&window.__introDone!==true&&!/[?&]tv/.test(location.search))introPreparer();
+
 window.EVG_VOIX={
+  introVideo:introVideo,
   module:function(m){
     m.parler=function(i){ajouter(m,typeof i==='number'?m.repliques[i]:{t:String(i).slice(0,600),e:''},true)};
     m.auHasard=function(){auHasard(m)};

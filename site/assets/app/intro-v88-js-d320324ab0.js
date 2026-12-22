@@ -7,7 +7,8 @@ const ob=window.evgOnboard;
 if(ob)window.evgOnboard=function(){const a=arguments;if(done)return ob.apply(this,a);q.push(()=>ob.apply(window,a));return true;};
 const css=`#evgTeaserVid{position:fixed;inset:0;z-index:90;background:#000;display:flex;align-items:center;justify-content:center}
 #evgTeaserVid video{width:100%;height:100%;object-fit:contain}
-#evgTeaserVid button{position:absolute;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));font:900 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,#ff2a85,#8b3dff);border:0;border-radius:12px;padding:12px 18px;box-shadow:0 0 20px rgba(255,42,133,.6)}`;
+#evgTeaserVid button{position:absolute;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));font:900 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,#ff2a85,#8b3dff);border:0;border-radius:12px;padding:12px 18px;box-shadow:0 0 20px rgba(255,42,133,.6)}
+#evgTeaserVid button.son{right:auto;left:14px;background:#120b20;box-shadow:none;border:1px solid #ffffff59;text-transform:none;letter-spacing:0}`;
 function playTeaser(){
   if(document.getElementById('evgTeaserVid'))return;
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -15,9 +16,12 @@ function playTeaser(){
   box.innerHTML='<video src="assets/intro.mp4" playsinline autoplay></video><button type="button">Passer ▶▶</button>';
   document.body.appendChild(box);
   const v=box.querySelector('video');
-  const end=()=>{try{v.pause()}catch(e){}box.remove();finish();};
+  let voix=null;
+  const end=()=>{if(voix)voix.stop();try{v.pause()}catch(e){}box.remove();finish();};
   box.querySelector('button').addEventListener('click',end);
-  v.addEventListener('ended',end);v.addEventListener('error',end);
+  v.addEventListener('ended',()=>voix?voix.finir(end):end());v.addEventListener('error',end);
+  /* V88 : El Patrón commente la vidéo, sans jamais la retarder. */
+  try{if(window.EVG_VOIX&&EVG_VOIX.introVideo)voix=EVG_VOIX.introVideo(v,box)}catch(e){}
   v.play().catch(()=>{v.muted=true;v.play().catch(end);});
 }
 const orig=window.closeGtaTeaser;
