@@ -1,29 +1,57 @@
-// Worker Cloudflare : sert le site (dossier site/) et la voix d'El Patrón sur /api/fish-tts
-const VOICE = "83154314d3d64d56b8a434583a659a91";
-const MAX = 300;
-async function tts(request, env) {
+// Worker Cloudflare : sert le site (dossier site/) et les trois voix sur /api/fish-tts
+const VOICE = "83154314d3d64d56b8a434583a659a91"; // El Patrón, voix par défaut
+const VOICES = {
+  patron: VOICE,
+  tecnico: "777faf1c60154a2aae399fa48ce69ecf",
+  debilo: "66754cdcb9554e62bdff1ab6446dc78d",
+};
+const MAX = 600;
+const AUDIO = { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" };
+// Clé de cache serveur : une même phrase dite par la même voix n'est générée qu'une fois par centre Cloudflare.
+async function cacheKey(request, voice, text) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(voice + "\n" + text));
+  const hex = [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return new Request(new URL("/api/fish-cache/" + hex, request.url).toString());
+}
+async function tts(request, env, ctx) {
   if (request.method !== "POST") return new Response("Méthode refusée", { status: 405 });
   const key = env.FISH_API_KEY;
   if (!key) return new Response("FISH_API_KEY manquante", { status: 500 });
-  let text = "";
-  try { text = String((await request.json()).text || "").trim().slice(0, MAX); } catch {}
+  let text = "", voice = VOICE;
+  try {
+    const body = await request.json();
+    text = String(body.text || "").trim().slice(0, MAX);
+    if (Object.hasOwn(VOICES, body.voice)) voice = VOICES[body.voice];
+  } catch {}
   if (!text) return new Response("Texte vide", { status: 400 });
+  let store = null, k = null;
+  try {
+    store = caches.default;
+    k = await cacheKey(request, voice, text);
+    const hit = await store.match(k);
+    if (hit) return new Response(hit.body, { status: 200, headers: AUDIO });
+  } catch { store = null; }
   let r = null;
   for (const model of ["s3-pro-free", "s2.1-pro-free"]) {
     r = await fetch("https://api.fish.audio/v1/tts", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", model },
-      body: JSON.stringify({ text, reference_id: VOICE, format: "mp3" }),
+      body: JSON.stringify({ text, reference_id: voice, format: "mp3" }),
     });
     if (r.ok || r.status === 401 || r.status === 403) break;
   }
   if (!r.ok) return new Response(await r.text(), { status: r.status });
-  return new Response(r.body, { status: 200, headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
+  const audio = await r.arrayBuffer();
+  if (store && audio.byteLength) {
+    const copy = new Response(audio, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=7776000" } });
+    ctx.waitUntil(store.put(k, copy).catch(() => {}));
+  }
+  return new Response(audio, { status: 200, headers: AUDIO });
 }
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/fish-tts" || url.pathname === "/.netlify/functions/fish-tts") return tts(request, env);
+    if (url.pathname === "/api/fish-tts" || url.pathname === "/.netlify/functions/fish-tts") return tts(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };

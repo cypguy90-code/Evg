@@ -476,7 +476,7 @@ Object.assign(PAT,{
 });
 const MAP2={passed:'bravo',done:'bravo',fail:'rate',lost:'rate',drinks:'boit',party:'boit',night:'nuit',blue:'bleu',friday:'bleu',verdict:'verdict',guilty:'verdict',innocent:'oui',court:'verdict',chaos:'chaos',bets:'money',budget:'money',cost:'money',receipt:'money',bounty:'money',food:'food',crew:'crew',rollcall:'crew',squad:'crew',yes:'oui',no:'non',laughs:'rire',roast:'rire',plans:'plan',games:'jeux',wheel:'jeux',dossier:'thomas',scoreboard:'bravo',prediction:'verdict',oracle:'verdict',alibi:'thomas',road:'plan',silence:'non'};
 let lastPat=0;
-function patAuto(k,p,delay){if(!k||Math.random()>p)return;const now=Date.now();if(now-lastPat<20000)return;lastPat=now;setTimeout(()=>patron(k),delay||3500)}
+function patAuto(k,p,delay,lui){if(!k||Math.random()>p)return;const now=Date.now();if(now-lastPat<20000)return;lastPat=now;setTimeout(()=>{if(!lui&&window.EVG_VOIX&&EVG_VOIX.prend(k))return;patron(k)},delay||3500)}
 window.evgPatronAuto=patAuto;
 function hookMore(){
   let r=null;try{r=new Function('return typeof radio!=="undefined"?radio:null')()}catch(e){}
@@ -689,7 +689,7 @@ function admin(){
     act('🏅','Effacer mes badges','Seulement sur ce téléphone',async()=>{ST={};try{localStorage.removeItem(SK)}catch(e){}return 'Badges effacés ✅'},1);
     act('👋','Rejouer l’accueil guidé','Choix du profil au prochain lancement',async()=>{window.evgOnboardReset&&evgOnboardReset();return 'Au prochain lancement ✅'});
     act('🎙️','Vider le cache d’El Patrón','Les voix seront regénérées',async()=>{try{await caches.delete('evg-patron-v1')}catch(e){}return 'Cache vidé ✅'},1);
-    act('🔄','Forcer la mise à jour','Recharge la dernière version de l’appli',async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='evg-patron-v1').map(k=>caches.delete(k)))}catch(e){}location.reload();return ''});
+    act('🔄','Forcer la mise à jour','Recharge la dernière version de l’appli',async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='evg-patron-v1'&&!/^evg-(tecnico|debilo)-voix/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload();return ''});
   }
   if(adminOk)open();
   f.addEventListener('submit',async e=>{e.preventDefault();const v=(f.querySelector('input').value||'').trim().toUpperCase();if((await sha(v))===H_UNL){adminOk=true;open()}else msg('Code incorrect.')});
@@ -803,7 +803,7 @@ function pjSay(p,host,big){
   d.querySelector('img').src=p.img;d.querySelector('small').textContent=p.n;
   const line=p.l?R(p.l):R(PAT.bleu);d.querySelector('b').textContent=line;
   (host||document.body).appendChild(d);setTimeout(()=>d.classList.add('on'),20);setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},big?3800:2600);
-  if(p.id==='patron'){lastPat=0;patAuto('bleu',1,100)}else if(p.snd&&patOn){const it=SB.find(x=>x.id===p.snd);if(it)sbPlay(it.file)}
+  if(p.id==='patron'){lastPat=0;patAuto('bleu',1,100,1)}else if(p.snd&&patOn){const it=SB.find(x=>x.id===p.snd);if(it)sbPlay(it.file)}
 }
 function bleuScreen(){
   if(document.getElementById('bb71'))return;
@@ -863,7 +863,7 @@ function cameo(kind,force){
   host.querySelectorAll('.pj71').forEach(x=>x.remove());
   const d=document.createElement('div');d.className='pj71';d.innerHTML='<img alt=""><div class="bu"><small></small><b></b></div>';d.querySelector('img').src=q.img;d.querySelector('small').textContent=q.n;d.querySelector('b').textContent=q.l?q.l[0]:R(PAT.bleu);
   host.appendChild(d);setTimeout(()=>d.classList.add('on'),20);setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},2800);
-  if(id==='patron'){lastPat=0;patAuto(kind==='money'?'money':kind==='recap'||kind==='badge'?'bravo':'boit',1,200)}
+  if(id==='patron'){lastPat=0;patAuto(kind==='money'?'money':kind==='recap'||kind==='badge'?'bravo':'boit',1,200,1)}
 }
 window.evgCameo=cameo;
 setInterval(()=>{if(document.hidden)return;if(Math.random()<.5)cameo(R(['accueil','thomas','boit','wanted','sortir','roger','roger']))},200000);

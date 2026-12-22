@@ -45,6 +45,7 @@ function show(n){
  el.setAttribute('aria-label','Notification de '+n[1]+' : '+n[4]);
  el.classList.add('on');clearTimeout(hideT);hideT=setTimeout(hide,7000);shown++;
  if(navigator.vibrate)try{navigator.vibrate(40)}catch{}
+ if(window.EVG_VOIX)setTimeout(()=>EVG_VOIX.evenement('notif',.35),1200);
 }
 function hide(){el.classList.remove('on')}
 el.onclick=e=>{
