@@ -37,7 +37,7 @@ async function flush(){
       l.exploits=l.exploits||{};var n=0;
       q.forEach(function(x){l.exploits[x.id]=l.exploits[x.id]||{};if(!l.exploits[x.id][x.name]){l.exploits[x.id][x.name]=x.at;n++}});
       if(!n)return false;
-    });
+    },'exploits');
     if(ok){setQueue([]);q.forEach(function(x){if(x.name===me())toast('+'+EXPLOITS[x.id].pts+' pts Most Wanted · '+EXPLOITS[x.id].label)})}
   }finally{busy=false}
 }

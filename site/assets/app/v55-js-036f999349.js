@@ -628,11 +628,11 @@ function moderation(host){
 }
 
 /* ---- V70 : Admin plus fin (annonce, qui est où, couper l'ambiance chez tous, récap en image) ---- */
-function funUp(fn){const u=call('mwUpdate');if(!u)return Promise.reject(0);return u(function(t,l){l.fun=l.fun||{};return fn(l.fun)})}
+function funUp(fn,auto){const u=call('mwUpdate');if(!u)return Promise.reject(0);return u(function(t,l){l.fun=l.fun||{};return fn(l.fun)},auto)}
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'à l’instant':m<60?'il y a '+m+' min':'il y a '+Math.round(m/60)+' h'};
 /* présence : dernier écran ouvert (au plus 1 écriture par minute) */
 let presLast=0,presTab='';
-function presence(tab){const n=me();if(!n||n==='Témoin'||TVMODE)return;presTab=tab||presTab;const now=Date.now();if(now-presLast<60000)return;presLast=now;funUp(f=>{f.pres=f.pres||{};f.pres[n.replace(/[.#$\[\]\/]/g,'')]={tab:presTab,at:now}}).catch(()=>{})}
+function presence(tab){const n=me();if(!n||n==='Témoin'||TVMODE)return;presTab=tab||presTab;const now=Date.now();if(now-presLast<60000)return;presLast=now;funUp(f=>{f.pres=f.pres||{};f.pres[n.replace(/[.#$\[\]\/]/g,'')]={tab:presTab,at:now}},'presence').catch(()=>{})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mobile-tab-btn');if(b)presence({qg:'QG',plan:'Le plan',challenges:'Jouer',places:'Thomas',menu:'Menu'}[b.dataset.tab]||'?')},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){presLast=0;presence(presTab||'QG')}});
 setTimeout(()=>presence('QG'),8000);
