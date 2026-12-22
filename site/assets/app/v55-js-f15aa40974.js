@@ -1,7 +1,12 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`.t55h{min-width:0}.t55h>*{min-width:0}.t55h h2{font-size:clamp(28px,10vw,40px)!important;overflow-wrap:anywhere}
+const css=`.bd61t{top:auto!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;transform:translate(-50%,180%)!important;max-width:calc(100vw - 24px)}
+.bd61t.on{transform:translate(-50%,0)!important}
+#bb71 .lv b{font-size:clamp(15px,5.6vw,22px)!important;letter-spacing:1px!important}
+#bb71 h1,#bb71 h2,#sr61 h1,#sr61 h2{font-size:clamp(26px,9vw,44px)!important;min-width:0;overflow-wrap:anywhere}
+#bb71>header,#sr61>header,#bb71 .hd,#sr61 .hd{gap:8px;min-width:0}
+.t55h{min-width:0}.t55h>*{min-width:0}.t55h h2{font-size:clamp(28px,10vw,40px)!important;overflow-wrap:anywhere}
 #t55 .tx{min-width:0;flex:1}#t55 .tx b{font-size:clamp(20px,7.5vw,30px)!important;white-space:normal!important}
 #t58pat,#t55 [id^=t58pat]{flex:none;max-width:44px}
 @media (max-width:350px){#t55 .tx small{font-size:10px!important}.t55h img{width:52px!important;height:52px!important}}
