@@ -932,7 +932,7 @@ function jingle(){
 }
 function stopJ(){if(jg){try{jg.gain.setTargetAtTime(0,ac.currentTime,.05);const g=jg;setTimeout(()=>g.disconnect(),300)}catch(e){}jg=null}}
 window.evgJingle=jingle;
-new MutationObserver(ms=>{ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.id==='evgTeaserVid')jingle()});m.removedNodes.forEach(n=>{if(n.id==='evgTeaserVid')stopJ()})})}).observe(document.body,{childList:true});
+new MutationObserver(ms=>{ms.forEach(m=>{/* V88 : plus de fanfare sur la vidéo d'ouverture, El Patrón la commente (voix-moteur). */m.removedNodes.forEach(n=>{if(n.id==='evgTeaserVid')stopJ()})})}).observe(document.body,{childList:true});
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.vzIntroSnd');if(!s)return;if(jg)stopJ();else{const v=s.closest('.vzIntro')&&s.closest('.vzIntro').querySelector('video');if(v){try{v.currentTime=0;v.play()}catch(_){}}jingle()}});
 
 function poster(){const l=$('#tab-qg .vzLoad');if(l&&!l.querySelector('.gzt')){const i=document.createElement('img');i.className='gzt';i.src='assets/gzt-home-v56.webp';i.alt='Grand Zeste Toto : Zaragoza';i.width=780;i.height=1040;i.decoding='async';l.appendChild(i)}}
