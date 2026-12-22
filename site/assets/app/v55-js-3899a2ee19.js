@@ -1,7 +1,10 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#gl91{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:14px 16px;border-radius:18px;border:2px solid #ffd166;background:linear-gradient(90deg,#3a2400,#6b3a00);color:#fff;text-align:left;box-shadow:0 0 18px #ffd16655;font-family:Inter,system-ui}
+const css=`.p94h{margin:-6px 4px 14px;font:600 12.5px/1.4 Inter,system-ui;color:#ffd166;opacity:.9}
+#gl91{padding:8px 12px!important;margin:8px 0 4px!important;border:1px solid #ffd16655!important;background:#ffffff0d!important;box-shadow:none!important;border-radius:14px!important}
+#gl91 i{font-size:20px!important}#gl91 b{font-size:13px!important;letter-spacing:0!important}#gl91 small{display:none}#gl91 em{padding:4px 10px!important;font-size:13px}
+#gl91{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:14px 16px;border-radius:18px;border:2px solid #ffd166;background:linear-gradient(90deg,#3a2400,#6b3a00);color:#fff;text-align:left;box-shadow:0 0 18px #ffd16655;font-family:Inter,system-ui}
 #gl91 i{font-style:normal;font-size:32px}#gl91 b{display:block;font:900 17px Inter;color:#ffd166;letter-spacing:.5px}#gl91 small{opacity:.85;font-size:13px}#gl91 em{margin-left:auto;font-style:normal;background:#ffd166;color:#2a1600;font-weight:900;border-radius:12px;padding:8px 12px}
 #sr61 .gl91s{background:linear-gradient(135deg,#ffb703,#a0522d)!important}
 html{scroll-padding-top:calc(84px + env(safe-area-inset-top))}
@@ -907,29 +910,40 @@ function openGlasses(){try{const m=document.getElementById('sr61');if(m&&m.offse
 window.evgGlasses=openGlasses;
 function hookGlasses91(){
   const h=document.getElementById('hqHome');
-  if(h&&!document.getElementById('gl91')){const cd=h.querySelector('.vzTimer');
+  if(h&&!document.getElementById('gl91')){const cd=h.querySelector('.hero')||h.querySelector('.vzTimer');
     if(cd){const b=document.createElement('button');b.type='button';b.id='gl91';b.innerHTML='<i>🍺</i><span><b>COMPTEUR DE VERRES</b><small>Qui a bu le plus ce week-end ?</small></span><em>+1</em>';b.addEventListener('click',openGlasses);cd.parentNode.insertBefore(b,cd.nextSibling)}}
   const g=document.querySelector('#sr61 .gr');
   if(g&&!g.querySelector('.gl91s')){const b=document.createElement('button');b.type='button';b.className='w gl91s';b.textContent='🍺 Compteur de verres';b.addEventListener('click',openGlasses);g.insertBefore(b,g.children[1]||null)}
 }
 setInterval(()=>{try{hookGlasses91()}catch(e){}},800);
 /* ---- Le plan + Sur place ---- */
+function now94(){try{const q=new URLSearchParams(location.search).get('now');if(q)return new Date(q)}catch(e){}return new Date()}
+function live94(){const t=now94().getTime();return t>=Date.parse('2027-02-26T00:00:00+01:00')&&t<=Date.parse('2027-02-28T20:00:00+01:00')}
+let man94=0;
+function navPlan94(){document.querySelectorAll('.mobile-tab-btn').forEach(x=>{const on=x.dataset.tab==='plan';x.setAttribute('aria-current',on?'page':'false');x.classList.toggle('active',on);x.classList.toggle('is-active',on)})}
+setInterval(()=>{const tl=document.getElementById('tab-places');if(tl&&tl.offsetParent&&!document.body.classList.contains('t55on'))navPlan94()},700);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#p55sw button');if(b)man94=Date.now();
+  const n=e.target.closest&&e.target.closest('.mobile-tab-btn[data-tab=plan]');
+  if(n&&live94()&&Date.now()-man94>20*60000){setTimeout(()=>{const f=window.switchTab;f&&f('places');navPlan94()},30)}},true);
+
 function sw(panel,which){
   if(!panel||panel.querySelector('#p55sw'))return;
   const d=document.createElement('div');d.id='p55sw';
-  d.innerHTML='<button type="button" data-k="plan">📋 Programme & résas</button><button type="button" data-k="places">📍 Sur place</button>';
+  d.innerHTML='<button type="button" data-k="plan">🧳 À préparer</button><button type="button" data-k="places">📍 Sur place</button>';
   d.querySelector('[data-k='+which+']').classList.add('on');
   d.addEventListener('click',e=>{const k=e.target.closest('button');if(!k||k.classList.contains('on'))return;
     if(k.dataset.k==='plan'){const p=$('.mobile-tab-btn[data-tab=plan]');p&&p.click()}
-    else{const f=call('switchTab');f&&f('places');setTimeout(()=>{document.querySelectorAll('.mobile-tab-btn').forEach(b=>b.setAttribute('aria-current',b.dataset.tab==='plan'?'page':'false'))},60)}
+    else{const f=call('switchTab');f&&f('places');setTimeout(()=>{navPlan94()},60)}
     window.scrollTo(0,0)});
   panel.insertBefore(d,panel.firstChild);
+  const h=document.createElement('p');h.className='p94h';h.textContent=live94()?'🔥 Jour J : l’appli s’ouvre sur « Sur place ». Le programme reste à côté.':'🗓️ Avant l’EVG : tout ce qu’on prépare. Le ven. 26 fév., l’écran passe tout seul sur « Sur place ».';d.after(h);
 }
 function plan(){
   const tp=$('#tab-plan'),tl=$('#tab-places');sw(tp,'plan');sw(tl,'places');
   const now=$('#nowCard'),s=$('#p55sw');
-  if(now&&tp&&s&&now.parentNode===tp&&now.previousElementSibling===s)return;
-  if(now&&tp&&s)tp.insertBefore(now,s.nextSibling);
+  const a=(tp&&tp.querySelector('.p94h'))||s;
+  if(now&&tp&&a&&now.parentNode===tp&&now.previousElementSibling===a)return;
+  if(now&&tp&&a)tp.insertBefore(now,a.nextSibling);
 }
 
 /* ---- Jingle de fanfare (original, généré dans le navigateur) ---- */
