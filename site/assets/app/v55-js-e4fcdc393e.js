@@ -254,8 +254,8 @@ function build(){
   const g3=sec('📂 SON UNIVERS');
   const ph=card(g3,'📱','Son téléphone','Réponds à Ambre à sa place',G('#43ffbe,#0f8f6e'),()=>{window.openPhone&&openPhone()});
   card(g3,'🎙️','El Patrón','Écris, il le dit avec sa voix',G('#c9a6ff,#5b2a9e'),()=>{window.vzPatron&&vzPatron()});
-  card(g3,'★','Dossier Thomas','Ses casseroles, ses aveux',G('#ff8a3d,#ff2a85'),()=>{const f=call('showHQ');f&&f('target')});
-  card(g3,'💰','Paris & primes','Qui craque en premier ?',G('#ffd166,#c77d00'),()=>{const f=call('showHQ');f&&f('bets')});
+  card(g3,'📁','Le dossier','Ses casseroles, ses aveux, ses fiches',G('#ff8a3d,#ff2a85'),()=>{hide();window.__fromT=1;const f=call('showHQ');f&&f('target')});
+  card(g3,'💰','Paris & primes','Qui craque en premier ?',G('#ffd166,#c77d00'),()=>{hide();window.__fromT=1;const f=call('showHQ');f&&f('bets')});
   card(g3,'❓','Message mystère','Un vocal à écouter… si tu oses',G('#ff6fb5,#a3166b'),()=>{hide();const a=$('#ambreVm');const q=call('switchTab');q&&q('qg');setTimeout(()=>a&&a.scrollIntoView({behavior:'smooth',block:'center'}),150)},'t55wide');
   function upd(){const L=blueLvl();blue.querySelector('span').textContent='Compteur : '+L.c+' 🔵';blue.querySelector('.bl').style.opacity=L.o;blue.querySelector('.lv').textContent=L.t;const n=($('#tphoneBadge')||{}).textContent;let em=ph.querySelector('em');if(n&&+n>0){if(!em){em=document.createElement('em');ph.appendChild(em)}em.textContent=n}else if(em)em.remove()}
   page._upd=upd;document.body.appendChild(page);
@@ -754,6 +754,13 @@ function cameo(kind,force){
 window.evgCameo=cameo;
 setInterval(()=>{if(document.hidden)return;if(Math.random()<.5)cameo(R(['accueil','thomas','boit','wanted','sortir']))},200000);
 
+/* ---- V75 : toutes les entrées « Dossier Thomas » mènent à l'onglet Thomas ---- */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a,[role=button]');if(!b||b.closest('#t55'))return;
+  const oc=b.getAttribute('onclick')||'',t=(b.textContent||'').trim();
+  if(/showHQ\(['"]target['"]\)/.test(oc)||/^★?\s*Dossier Thomas/.test(t)){e.preventDefault();e.stopImmediatePropagation();try{const m=document.getElementById('more');m&&m.open&&m.close()}catch(_){}setTimeout(show,40)}},true);
+document.addEventListener('click',e=>{if(!window.__fromT)return;const b=e.target.closest&&e.target.closest('button,a');if(!b)return;if(/Retour au QG/.test(b.textContent||'')){window.__fromT=0;setTimeout(show,60)}else if(b.classList.contains('mobile-tab-btn'))window.__fromT=0});
+function hookDossierTile(){document.querySelectorAll('#tab-qg .vzFiles button').forEach(b=>{if(b.__75)return;if(/showHQ\(['"]target['"]\)/.test(b.getAttribute('onclick')||'')){b.__75=1;const sp=b.querySelector('#blueHome');[...b.childNodes].forEach(n=>{if(n.nodeType===3&&/Dossier/.test(n.textContent))n.textContent='Espace Thomas'})}})}
+
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
   if(!panel||panel.querySelector('#p55sw'))return;
@@ -803,6 +810,6 @@ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest
 
 function poster(){const l=$('#tab-qg .vzLoad');if(l&&!l.querySelector('.gzt')){const i=document.createElement('img');i.className='gzt';i.src='assets/gzt-home-v56.webp';i.alt='Grand Zeste Toto : Zaragoza';i.width=780;i.height=1040;i.decoding='async';l.appendChild(i)}}
 function jouerMix(){const d=document.getElementById('g53Rand');if(!d||document.getElementById('mx59Btn'))return;const b=d.cloneNode(false);b.id='mx59Btn';b.textContent='🎛️ Sons';b.addEventListener('click',mixer);d.parentNode.insertBefore(b,d.nextSibling)}
-function run(){nav();plan();poster();hookRadio();hookMore();jouerMix();hookProfile();hookSoiree();hookPassed();hookCast();hookSoireeGo()}
+function run(){nav();plan();poster();hookRadio();hookMore();jouerMix();hookProfile();hookSoiree();hookPassed();hookCast();hookSoireeGo();hookDossierTile()}
 [0,500,1500,3500,7000].forEach(t=>setTimeout(run,t));
 })();
