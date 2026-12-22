@@ -1,4 +1,5 @@
 // Worker Cloudflare : sert le site (dossier site/) et les trois voix sur /api/fish-tts
+import { api as push, rappels } from "./push.js";
 const VOICE = "83154314d3d64d56b8a434583a659a91"; // El Patrón, voix par défaut
 const VOICES = {
   patron: VOICE,
@@ -52,6 +53,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/fish-tts" || url.pathname === "/.netlify/functions/fish-tts") return tts(request, env, ctx);
+    if (url.pathname.startsWith("/api/push/")) return push(request, env);
     return env.ASSETS.fetch(request);
+  },
+  // Rappels du programme : toutes les 5 min, du 26 au 28 février seulement (voir wrangler.jsonc).
+  async scheduled(event, env) {
+    await rappels(env);
   },
 };

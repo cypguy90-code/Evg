@@ -70,6 +70,7 @@ function open(select,people,onPick){
     body.appendChild(btn('Activer','ob-main',async()=>{
       let r='default';try{r=await Notification.requestPermission();}catch(e){}
       if(r==='granted'){
+        if(window.evgAlertes)evgAlertes.abonner().catch(()=>{});
         try{const reg=await navigator.serviceWorker?.getRegistration();const o={body:'Les alertes EVG sont activées 🍻',icon:'/assets/app/img-e834a23005.png'};reg?reg.showNotification('EVG de Thomas',o):new Notification('EVG de Thomas',o);}catch(e){}
         done('C’est activé ✅');
       }else done('Pas de souci, tu pourras le faire plus tard.');

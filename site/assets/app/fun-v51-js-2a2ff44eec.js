@@ -236,7 +236,7 @@ function showRecap(){
   document.body.appendChild(o);
 }
 
-/* 6. Notifications El Patrón, 15 min avant chaque étape (téléphone ouvert sur le site). */
+/* 6. Notifications El Patrón, 15 min avant chaque étape (bannière dans l'appli ; les vraies notifications sont dans alertes-v91). */
 function notifTick(){
   if(document.hidden||document.querySelector('dialog[open]')||document.body.matches('.teaser-active,.f-driving')||document.getElementById('whoModal')||(function(s){return s&&s.offsetParent})(document.getElementById('gtaTeaserSplash')))return;
   var t=now().getTime(),seen={};try{seen=JSON.parse(localStorage.getItem('evg_fun_notif')||'{}')}catch(e){}
@@ -244,7 +244,6 @@ function notifTick(){
     var at=e.a-15*6e4;if(t<at||t>e.a||seen[i])return;seen[i]=1;
     try{localStorage.setItem('evg_fun_notif',JSON.stringify(seen))}catch(x){}
     var txt=PATRON_NOTIF[i];banner(e.i+' '+txt);
-    try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(function(r){r.showNotification('El Patrón',{body:txt,icon:'assets/app/img-9eac01bcbc.png',tag:'patron'+i})})}catch(x){}
   });
 }
 function banner(txt){
