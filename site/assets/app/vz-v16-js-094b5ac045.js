@@ -32,7 +32,7 @@ function show(kind,text){
   fx.querySelector('img').alt=kind==='passed'?'Mission passed':'Wasted';fx.querySelector('p').textContent=text||'';
   void fx.offsetWidth;fx.className=kind+' on';
   clearTimeout(fxTimer);fxTimer=setTimeout(function(){fx.className=kind},2600);
-  clip(kind==='passed'?'gtasan':'gta6wasted',0.7);
+  if(kind==='passed'&&window.evgPassed)evgPassed();else clip('gta6wasted',0.7);
   if(navigator.vibrate)try{navigator.vibrate(kind==='passed'?[40,40,80]:[200])}catch(e){}
 }
 window.vzGta={passed:function(t){show('passed',t||'Respect +')},wasted:function(t){show('wasted',t||'')}};

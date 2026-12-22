@@ -171,7 +171,7 @@ function bet(id,o,p){var n=me();if(!crew(n)||n===TH())return toast(n===TH()?'Tho
   up(function(f){var b=f.bets&&f.bets[id];if(!b||b.res!=null)return false;b.st=b.st||{};if(b.st[n])return false;b.st[n]={o:o,p:+p}}).then(function(ok){if(ok){toast('💰 Mise enregistrée.');render()}})}
 function betRes(id,o){var n=me();if(!crew(n)||n===TH())return toast('Seul un témoin clôture un pari.');
   if(!confirm('Clôturer ce pari avec « '+o+' » ? Les points seront distribués.'))return;
-  up(function(f){var b=f.bets&&f.bets[id];if(!b||b.res!=null)return false;b.res=o;b.rb=n;b.ra=Date.now()}).then(function(ok){if(ok){toast('🏁 Pari clôturé : '+o+'.');render()}})}
+  up(function(f){var b=f.bets&&f.bets[id];if(!b||b.res!=null)return false;b.res=o;b.rb=n;b.ra=Date.now()}).then(function(ok){if(ok){toast('🏁 Pari clôturé : '+o+'.');if(window.evgPassed)evgPassed();render()}})}
 
 /* 5. Comptes partagés. */
 function payer(n){return crew(n)&&n!==TH()}

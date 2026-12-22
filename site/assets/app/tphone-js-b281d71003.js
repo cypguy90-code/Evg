@@ -505,6 +505,7 @@ function verdict(e,id){
  const [title,text,img,emo]=s>=20?['Mariage maintenu 💍','Ambre valide. Le pick-up peut repartir.','gta-v-ok','💍']:s>=5?['Sous surveillance 👀','Ambre a fait une capture d’écran. Pour plus tard.','gta-v-watch','👀']:['Dodo avec Aïoli 🐶','Ce soir, Aïoli prend ta place dans le lit. Toi, le panier.','gta-v-dog','🐶'];
  const extra=e.end?e.end(game):null;
  state.done[e.id]=title;
+ if(s>=5&&window.evgPassed)evgPassed();
  if(window.vzExploit){vzExploit('phone1');if(allDone())vzExploit('phoneAll')}
  // Débloquages : Aïoli prend le téléphone quand la confiance s'effondre (ou que la team mariée t'adopte).
  let unlocked=null;

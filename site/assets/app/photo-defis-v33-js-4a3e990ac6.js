@@ -103,7 +103,7 @@ async function vote(cid,mid,val){
   var name=me();if(!crew(name))return toast('Choisis ton profil d’abord.');
   var up=g('mwUpdate');if(!up)return;
   var ok=await up(function(t,l){var e=l.phd&&l.phd[cid]&&l.phd[cid][mid];if(!e||e.who===name)return false;e.v=e.v||{};if(e.v[name]===val)delete e.v[name];else e.v[name]=val});
-  if(ok){var e=entries().filter(function(x){return x.mid===mid})[0];if(e&&tally(e).ok)toast('🎉 Défi validé pour '+e.who+' !');}
+  if(ok){var e=entries().filter(function(x){return x.mid===mid})[0];if(e&&tally(e).ok){toast('🎉 Défi validé pour '+e.who+' !');if(val&&window.evgPassed)evgPassed()}}
 }
 async function del(cid,mid){
   if(!confirm('Retirer cette photo du défi ?'))return;

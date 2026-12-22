@@ -131,7 +131,7 @@ mo.addEventListener('pointerdown',e=>{e.preventDefault();mShow();spSurprise(.25)
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>mo.addEventListener(ev,mHide));
 mo.addEventListener('contextmenu',e=>e.preventDefault());
 function mTally(){const t=store.get('missionDone',{});$('spMTally').innerHTML=Object.entries(t).map(([n,v])=>'<span>'+n+' : '+v+' ✅</span>').join('')}
-$('spMDone').onclick=()=>{const t=store.get('missionDone',{});t[user()]=(t[user()]||0)+1;store.set('missionDone',t);mTally();toast('Mission accomplie, '+user()+' !');cue('win',true);setTimeout(()=>spSurprise(.5),800)};
+$('spMDone').onclick=()=>{const t=store.get('missionDone',{});t[user()]=(t[user()]||0)+1;store.set('missionDone',t);mTally();toast('Mission accomplie, '+user()+' !');evgPassed()};
 $('spMSkip').onclick=()=>{const k=user()+day(),s=mState();store.set('mission',{key:k,skip:(s.key===k?s.skip||0:0)+1});toast('Nouvelle mission : tu bois 1 shot de pénalité.');mHide()};
 mTally();
 
