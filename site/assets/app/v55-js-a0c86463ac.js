@@ -1,7 +1,10 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#dzHub .fun-intro{padding:10px 16px!important;min-height:0!important}
+const css=`main>.brand{position:sticky!important;top:0;z-index:38;margin:-20px -12px 8px!important;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px!important;background:linear-gradient(180deg,#120a1ef2,#120a1ed9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ff2a8540;box-shadow:0 6px 18px #0008}
+main>.brand .evg-logo{height:46px!important;width:92px!important;max-width:none!important;object-fit:cover!important;object-position:50% 52%;transform:scale(1.15);filter:drop-shadow(0 0 6px #ff2a8580)}
+#navTop{display:none!important}
+#dzHub .fun-intro{padding:10px 16px!important;min-height:0!important}
 #dzHub .fun-intro p,#dzHub .fun-intro small{display:none!important}
 #dzHub #v13-draw-text,#dzHub #v13-express>small{display:none!important}
 #dzHub #v13-express{padding:14px 16px!important}
