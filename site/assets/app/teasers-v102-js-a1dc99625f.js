@@ -1,4 +1,4 @@
-/* Teasers (V96) : huit transmissions brouillées, programmées jusqu'à la veille de l'EVG, une par protagoniste puis tous ensemble.
+/* Teasers (V102 : conversations entre les trois voix) : huit transmissions brouillées, programmées jusqu'à la veille de l'EVG, une par protagoniste puis tous ensemble.
    Jamais plein écran d'office : un bandeau « appel entrant », et la scène démarre au toucher (l'iPhone exige ce toucher pour la voix).
    Un seul bandeau, pour la plus récente non vue. Le profil Thomas ne voit rien. Rien n'est écrit dans Firebase. */
 (()=>{
@@ -10,60 +10,187 @@ const QUI={
  toro:{n:'El Toro',c:'#ff6b3d',i:P+'toro'+V},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger'+V},
  tous:{n:'Toute la bande',c:'#ffd166',i:'assets/thomas-tete-v63.webp'}
 };
-/* pas : [voix, ce qu'elle dit, ce qui s'affiche, effet, personnage montré]. rep : [réponse, chute]. Dépôt public : ne rien écrire ici qui dévoile une surprise. */
+/* pas : [voix, ce qu'elle dit, ce qui s'affiche (vide = la réplique), effet, personnage montré (vide = celui qui parle)]. rep : [réponse, chute]. Dépôt public : ne rien écrire ici qui dévoile une surprise. */
 const T=[
 {id:'patron',d:'2026-12-22T18:00',a:'TRANSMISSION INTERCEPTÉE.\nNe prévenez pas Thomas.',b:'Décrocher',pas:[
- ['patron','Señores. Vous êtes dans l’opération.','SEÑORES.\nVous êtes dans l’opération.','scan','patron'],
+ ['patron','Señores. Vous êtes dans l’opération.','SEÑORES.\nVous êtes dans l’opération.','scan'],
  ['patron','Vendredi vingt-six février. Saragosse.','26 FÉVRIER.\nSARAGOSSE.','mire'],
+ ['tecnico','¡Saragosse! La ville où El Patrón a raté un but vide, messieurs dames ! Vide ! Même le gardien était gêné !','','rouge'],
+ ['patron','Le but avait bougé.'],
+ ['tecnico','Le but avait bougé ! Trente ans de journalisme, on ne me l’avait jamais faite !'],
+ ['patron','Toi, en trente ans, tu n’as jamais touché un ballon. Même en photo.','','tord'],
+ ['tecnico','Il quitte la France, il débarque en Espagne, il dit : je serai le roi du ballon rond ! Et on attend toujours la couronne !'],
+ ['patron','Roi du ballon rond, et roi du cartel. La couronne est au pressing.'],
+ ['tecnico','Le cartel ? Quel cartel ? Moi, à Buenos Aires, un cartel, c’est une affiche !'],
+ ['debilo','Wesh, c’est qui qui crie ? J’étais tranquille à Marseille, moi. On m’a dit : viens, y a un match.'],
+ ['debilo','Je suis dans mon coin, je fais mon biz. J’ai vendu trois cents écharpes de l’EVG. Y a une faute dessus, mais ça part tout seul.'],
+ ['patron','Ce n’est pas un match. C’est l’EVG de Thomas.'],
+ ['debilo','Ah, Thomas ! Le petit de Pollestres qui pleure quand Federer perd ?'],
+ ['tecnico','Lui-même ! Une fois devant Wimbledon, une fois à Noël ! Quelle régularité !'],
  ['patron','Thomas sait qu’il se prépare quelque chose. Il ne sait pas quoi. Il dort mal.','Thomas ne sait rien.\nIl dort mal.','tord'],
+ ['debilo','Attends, moi aussi je sais pas quoi. Ça veut dire que c’est mon EVG ?'],
  ['patron','D’ici là, des gens vont vous appeler. Ils travaillent tous pour moi. Enfin, presque tous.','Des gens vont vous appeler.','noir'],
- ['patron','Un seul mot à Thomas, et vous payez toutes les tournées.','UN SEUL MOT\nET VOUS PAYEZ TOUT.','rouge','patron']],
+ ['tecnico','Presque ! Il parle de moi ! Je suis un journaliste libre !'],
+ ['patron','Libre, oui. Personne ne t’a jamais recruté.'],
+ ['patron','Un seul mot à Thomas, et vous payez toutes les tournées.','UN SEUL MOT\nET VOUS PAYEZ TOUT.','rouge']],
  rep:[['Compris, Patrón','Bien. Cette conversation n’a jamais existé.'],['C’est qui, les autres ?','Chaque chose en son temps. Le prochain parle très, très fort.']]},
 {id:'tecnico',d:'2027-01-08T18:00',a:'FRÉQUENCE INCONNUE.\nQuelqu’un hurle.',b:'Baisser le son',pas:[
- ['tecnico','Et c’est parti, mesdames et messieurs ! Bienvenue à l’entraînement !','BIENVENUE\nÀ L’ENTRAÎNEMENT !','scan','tecnico'],
+ ['tecnico','Et c’est parti, mesdames et messieurs ! Bienvenue à l’entraînement !','BIENVENUE\nÀ L’ENTRAÎNEMENT !','scan'],
  ['tecnico','Sur le terrain, douze joueurs ! Onze qui savent, et Thomas !','11 qui savent.\nEt Thomas.','tord'],
+ ['patron','Et un qui hurle depuis la tribune. Baisse le son.'],
+ ['tecnico','Je baisserai le son quand tu marqueras ! Dimanche, sept tirs, sept pigeons touchés !','','rouge'],
+ ['patron','Les pigeons étaient hors-jeu.'],
+ ['tecnico','Mon père est argentin, ma mère est française, et ni l’un ni l’autre n’a compris cette phrase !'],
+ ['patron','Personne ne me comprend. C’est le prix de la couronne.'],
+ ['debilo','Il fait quoi comme poste, le pigeon ? Parce que nous à Marseille, on a des gabians, c’est costaud, ça défend bien.'],
+ ['tecnico','Le Marseillais recrute des mouettes ! Et on revient à Thomas ! Il fait le tour du terrain en BMX !'],
+ ['patron','Champion à douze ans. Il va encore nous le raconter pendant quarante minutes.'],
+ ['tecnico','Quarante minutes ! Et les prolongations !'],
+ ['debilo','Moi il me l’a raconté deux fois. La deuxième, c’était pour me réveiller de la première.'],
+ ['debilo','Mais j’ai vendu les places ! Dix balles l’histoire du BMX, quinze avec les bruitages ! J’ai fait un billet, mon sang !'],
+ ['patron','Le cartel prend trente pour cent.'],
+ ['debilo','Le cartel, il a déjà acheté une place, Patrón.'],
  ['tecnico','Oh, il pose une question ! Le groupe se regarde ! Personne ne répond ! Quelle défense !','Il pose une question…\nPERSONNE NE RÉPOND !','mire'],
- ['tecnico','Le coup d’envoi approche ! Le foie est déjà à l’échauffement !','LE FOIE\nS’ÉCHAUFFE.','rouge','tecnico']],
+ ['debilo','Si, moi j’ai répondu. J’ai dit : c’est une surprise, tu verras bien le vingt-six.'],
+ ['patron','Tu as dit quoi ?','TU AS DIT QUOI ?','noir'],
+ ['debilo','Le vingt-six ! J’ai pas dit de quel mois, je suis pas fou !'],
+ ['tecnico','But contre son camp ! ¡Madre mía! Fermez le stade !','BUT CONTRE SON CAMP !','rouge'],
+ ['tecnico','Le coup d’envoi approche ! Le foie est déjà à l’échauffement !','LE FOIE\nS’ÉCHAUFFE.','scan']],
  rep:[['Qui est titulaire ?','Tout le monde ! Et Charles est déjà sur le banc, avec les verres !'],['Moins fort !','Impossible ! C’est le volume minimum !']]},
 {id:'fumadora',d:'2027-01-18T19:00',a:'ELLE NE DONNE PAS SON NOM.\nElle demande du feu.',b:'Lui répondre',pas:[
  ['patron','La Fumadora. Elle sait tout sur tout le monde. Elle ne parle qu’à moi.','Elle sait tout\nsur tout le monde.','noir','fumadora'],
- ['patron','Elle dit que l’un de vous a failli tout raconter à Thomas.','L’UN DE VOUS\nA FAILLI PARLER.','rouge'],
+ ['tecnico','Faux ! Elle m’a parlé hier ! En direct ! En exclusivité !'],
+ ['patron','Elle t’a dit : pousse-toi.'],
+ ['tecnico','Et avec quelle intensité ! Quelle voix ! J’ai encore des frissons !'],
+ ['debilo','Moi elle m’a demandé du feu. J’ai appelé les pompiers. J’ai mal compris, je crois.','','tord'],
+ ['patron','Elle dit que l’un de vous a failli tout raconter à Thomas.','L’UN DE VOUS\nA FAILLI PARLER.','rouge','fumadora'],
+ ['tecnico','Un traître ! Des noms ! Clément, avec son téléphone greffé à la main ? Charles, après la troisième tournée ?'],
+ ['debilo','C’est pas moi ! Enfin, demande quand même, je me souviens pas de tout.'],
  ['patron','Elle a un prénom. Elle a souri.','Elle a un prénom.\n███████','tord','fumadora'],
- ['patron','Elle dit aussi : prenez une veste. Le vent de Saragosse ne plaisante pas.','PRENEZ UNE VESTE.','scan'],
- ['patron','Elle a raccroché. Elle raccroche toujours la première.','Elle a raccroché.','noir']],
+ ['tecnico','Donne-le, ce prénom ! Le public a le droit de savoir !'],
+ ['patron','Le public a surtout le droit de te couper le micro.'],
+ ['tecnico','Et toi, qui t’a coupé les jambes ? Deux buts en trois saisons, dont un avec le dos !','','rouge'],
+ ['patron','C’était un très beau dos.'],
+ ['tecnico','En Argentine, on pleure quand on marque ! Lui, il marque, il regarde sa montre ! Je ne comprends pas cet homme !'],
+ ['patron','J’avais rendez-vous avec le cartel. Le cartel du jambon. On ne fait pas attendre le jambon.'],
+ ['debilo','Et Thomas, il fume ?'],
+ ['patron','Thomas, il bleuit.'],
+ ['patron','Elle dit aussi : prenez une veste. Le vent de Saragosse ne plaisante pas.','PRENEZ UNE VESTE.','scan','fumadora'],
+ ['debilo','Moi j’ai pris un maillot de bain. C’est au bord de la mer, non ?'],
+ ['debilo','Par contre, des vestes, j’en ai quarante dans le coffre. Vingt balles. Pour Thomas, trente, c’est le marié.'],
+ ['patron','Elle a raccroché. Elle raccroche toujours la première.','Elle a raccroché.','noir','fumadora']],
  rep:[['C’est pas moi !','Personne ne t’avait accusé. Intéressant.'],['C’est Clément','Elle souffle la fumée. Ça ne veut pas dire non.']]},
 {id:'debilo',d:'2027-01-28T19:00',a:'NUMÉRO MASQUÉ.\nIl a donné son nom quand même.',b:'Décrocher',pas:[
- ['debilo','Wesh la team ! C’est moi ! On m’a confié une mission secrète !','MISSION SECRÈTE.\n(Il le crie.)','mire','debilo'],
+ ['debilo','Wesh la team ! C’est moi ! On m’a confié une mission secrète !','MISSION SECRÈTE.\n(Il le crie.)','mire'],
+ ['patron','Personne ne t’a rien confié.'],
+ ['debilo','Ben si. T’as dit : surtout, ne touche à rien. J’ai pris ça pour une mission.'],
+ ['tecnico','Et il a touché à tout, messieurs dames ! Du grand art ! Il a mis le mois de février à la poubelle !'],
  ['debilo','Je dois surtout pas le dire à Thomas. Attends. C’est pas Thomas, là ? Vous êtes sûrs ?','C’est pas Thomas, là ?\nVous êtes sûrs ?','tord'],
- ['debilo','Bon, j’ai perdu le plan. Mais j’ai trouvé un plan de métro, ça va le faire !','PLAN PERDU.\nPlan de métro trouvé.','scan','debilo'],
- ['debilo','Quoi, y’a pas de métro à Saragosse ? Ah. Bah on marchera !','Il n’y a pas de métro.','noir']],
+ ['patron','Thomas, c’est celui qui a deux maillots l’un sur l’autre. L’USAP et le Barça.'],
+ ['debilo','Ah, c’est un seul gars ? Moi je croyais que c’était deux mecs très proches.'],
+ ['debilo','Bon, j’ai perdu le plan. Mais j’ai trouvé un plan de métro, ça va le faire !','PLAN PERDU.\nPlan de métro trouvé.','scan'],
+ ['tecnico','Le plan de Marseille ! Il nous emmène au Vieux-Port ! Patrón, réagis, pour une fois que tu cours !','','rouge'],
+ ['patron','Je ne cours pas. Je me place.'],
+ ['tecnico','Il se place ! Quatre-vingt-dix minutes au même endroit ! Il y a un arbre qui a pris racine à côté de lui !'],
+ ['patron','L’arbre a mis moins de buts que moi.'],
+ ['tecnico','Un de moins ! Un seul !'],
+ ['patron','J’ai quitté la France pour devenir une légende. Pas pour qu’on me compare à un arbre.'],
+ ['tecnico','Une légende, c’est une histoire que personne n’a vue ! Là-dessus, on est d’accord !','','rouge'],
+ ['debilo','Quoi, y’a pas de métro à Saragosse ? Ah. Bah on marchera !','Il n’y a pas de métro.','noir'],
+ ['debilo','C’est pas grave, j’ai déjà vendu soixante tickets de métro. Le biz, c’est la confiance.'],
+ ['patron','Il ne comprend rien, et il gagne plus que nous deux.'],
+ ['debilo','Vous vous disputez, mais au fond vous vous aimez, hein ? Comme Thomas et Djokovic.'],
+ ['patron','Raccrochez-lui au nez. Pour Thomas.','','tord']],
  rep:[['Qui l’a engagé ?','Personne. Il est arrivé avec les pizzas.'],['Rends le plan','Il l’a plié en avion. Très bel avion.']]},
 {id:'policia',d:'2027-02-05T19:00',a:'POLICÍA.\nOuvrez cette appli.',b:'J’ai rien fait',pas:[
  ['debilo','Allô ? C’est encore moi ! Je suis au poste ! Mais tranquille, je gère !','Le Débilo est au poste.','rouge','policia'],
- ['debilo','Ils voulaient savoir qui prépare l’EVG. J’ai rien dit ! J’ai juste donné la liste !','IL N’A RIEN DIT.\nIl a donné la liste.','scan','debilo'],
+ ['patron','Qu’est-ce que tu as fait ?'],
+ ['debilo','Rien ! Je leur ai demandé le chemin. Et si je pouvais essayer la sirène.'],
+ ['tecnico','Et il l’a essayée ! Pendant quarante minutes ! Tout le quartier est debout, messieurs dames !'],
+ ['debilo','Ils voulaient savoir qui prépare l’EVG. J’ai rien dit ! J’ai juste donné la liste !','IL N’A RIEN DIT.\nIl a donné la liste.','scan'],
+ ['patron','Quelle liste ?','QUELLE LISTE ?','noir'],
+ ['debilo','Cyprien, Théo, Clément, Charles, Axel, Yohann, tout le monde ! Même toi ! Profession : attaquant. Le policier, il a rigolé.'],
+ ['tecnico','¡Qué maravilla! Même la police a vu ses statistiques !','','rouge'],
+ ['patron','Et le journaliste, ils l’ont noté ?'],
+ ['debilo','Oui. Dans nuisances sonores. Franco-argentin, crie dans les deux langues.'],
+ ['tecnico','C’est de la censure ! Je proteste ! J’exige mon avocat et un micro !'],
+ ['patron','Et le cartel, ils en ont parlé ?'],
+ ['debilo','Oui. Ils ont dit : c’est qui ? J’ai dit : c’est un monsieur avec beaucoup de jambon.'],
  ['debilo','Et vos adresses ! Et une photo de tout le monde !','Et vos adresses.\nEt vos photos.','tord'],
- ['debilo','Du coup ils sont super sympas. Ils demandent s’il reste de la place !','LA POLICÍA\nVEUT VENIR.','mire','policia']],
+ ['patron','Et sur Thomas, ils ont quelque chose ?'],
+ ['debilo','Un dossier gros comme ça. Quatorze posters de Federer, et une photo d’Ambre. Petite, la photo.'],
+ ['tecnico','Ambre appréciera ! Carton jaune pour le futur marié !'],
+ ['debilo','Du coup ils sont super sympas. Ils demandent s’il reste de la place !','LA POLICÍA\nVEUT VENIR.','mire','policia'],
+ ['debilo','Je leur ai vendu douze porte-clés Thomas. Ils ont payé en billets. Même la fouille, elle m’a rapporté !'],
+ ['patron','Dis-leur qu’on est complet. Et rends la sirène.']],
  rep:[['Raccroche, Débilo','Il a mis le haut-parleur. Le commissaire te salue.'],['Quelle photo ?','Celle où tu dors. Elle est au mur, maintenant.']]},
 {id:'toro',d:'2027-02-12T19:00',a:'BRUITS DE PAS.\nLe téléphone tremble.',b:'Ne pas bouger',pas:[
  ['tecnico','Attention, le voilà ! El Toro entre dans l’arène !','EL TORO\nENTRE DANS L’ARÈNE !','rouge','toro'],
- ['tecnico','Il souffle ! Il gratte le sol ! Il cherche un volontaire !','Il cherche\nun volontaire.','tord'],
- ['tecnico','Il regarde Yohann ! Yohann regarde ses chaussures !','Il regarde Yohann.\nYohann regarde ses pieds.','scan'],
- ['tecnico','Et il charge ! Ah non ! Il vient réserver sa place au karting !','IL VEUT JUSTE\nFAIRE DU KARTING.','mire','toro']],
+ ['tecnico','Il souffle ! Il gratte le sol ! Il cherche un volontaire !','Il cherche\nun volontaire.','tord','toro'],
+ ['patron','Prenez le journaliste. Il est bien en chair et il fait du bruit.'],
+ ['tecnico','Jamais ! Je suis la voix du peuple ! Prenez l’attaquant, il est déjà immobile !'],
+ ['patron','En France, on disait que j’étais une statue. J’ai pris ça pour un hommage.'],
+ ['debilo','Moi en Camargue j’ai caressé un taureau. En fait c’était un canapé. Mais un gros.'],
+ ['debilo','Je l’ai revendu le soir même. Trois cents balles. Le mec, il attend encore qu’il fasse meuh.'],
+ ['tecnico','Il regarde Yohann ! Yohann regarde ses chaussures !','Il regarde Yohann.\nYohann regarde ses pieds.','scan','toro'],
+ ['patron','Yohann a un costume de flamenco. Le taureau hésite. Moi aussi, j’hésiterais.'],
+ ['debilo','Et si Thomas il met son bandeau de tennis ? Le taureau, il croit que c’est Federer, il demande un autographe.'],
+ ['tecnico','Tu imagines Federer face au taureau ? Un revers, une main, l’élégance !'],
+ ['patron','Et toi, tu imagines te taire ? Une minute. Pour l’élégance.'],
+ ['tecnico','Me taire ? Samedi tu as demandé le ballon, on te l’a donné, et tu l’as rendu à l’adversaire en disant merci !','','rouge'],
+ ['patron','La politesse, c’est un poste.'],
+ ['tecnico','À Buenos Aires, on t’aurait jeté des chaussures !'],
+ ['debilo','Moi je les ramasse et je les revends. La paire, hein. Je suis un pro.'],
+ ['tecnico','Et il charge ! Ah non ! Il vient réserver sa place au karting !','IL VEUT JUSTE\nFAIRE DU KARTING.','mire','toro'],
+ ['debilo','Y a pas un casque avec des trous pour les cornes ?'],
+ ['patron','Axel garde les clés. Et Thomas ne crie pas box, box, box avant le départ.'],
+ ['tecnico','Il crie déjà, Patrón ! Il est dans son salon, et il crie déjà !']],
  rep:[['Olé !','Grave erreur. Il a pris ça pour une invitation.'],['Je suis déjà loin','Lui aussi. Il est juste derrière toi.']]},
 {id:'roger',d:'2027-02-19T19:00',a:'APPEL TRÈS CHIC.\nTenez-vous droits.',b:'Ajuster son bandeau',pas:[
  ['patron','J’ai eu Señor Roger. Costume impeccable. Revers impeccable.','SEÑOR ROGER.\nImpeccable.','scan','roger'],
- ['patron','Je lui ai dit : Thomas se marie. Il a dit : qui ?','« Thomas se marie. »\n« Qui ? »','noir'],
+ ['debilo','C’est lequel, Roger ? Le tonton de Thomas ?'],
+ ['tecnico','Le tonton ! Il a dit le tonton ! Coupez son micro ! Thomas a appelé son vélo Roger !'],
+ ['patron','Je lui ai dit : Thomas se marie. Il a dit : qui ?','« Thomas se marie. »\n« Qui ? »','noir','roger'],
+ ['tecnico','Aïe ! À bout portant ! Le cœur du petit ne s’en remettra pas !','','rouge'],
+ ['debilo','T’as dit Thomas comment ? Parce que des Thomas, y en a au moins quatre.'],
+ ['patron','J’ai dit : celui qui a votre poster au-dessus du lit. Il a dit : lequel ? Ils sont trois mille.'],
  ['patron','J’ai insisté. Il accepte de venir. Dans l’appli. Pas plus loin.','Il vient.\nDans l’appli.','mire','roger'],
+ ['tecnico','Grâce à mon reportage ! Reconnais-le ! C’est moi qui ai trouvé son numéro !'],
+ ['patron','Tu as trouvé le numéro d’une fromagerie.'],
+ ['tecnico','Suisse ! Une fromagerie suisse ! J’étais tout près !','','tord'],
+ ['debilo','Du coup, on a commandé quatre kilos de raclette. C’est au nom de Thomas.'],
+ ['tecnico','Patrón, explique-moi une chose : tu es le roi du cartel, et tu négocies une remise sur une raclette ?'],
+ ['patron','Un roi compte ses pièces. Un journaliste compte ses fautes.'],
+ ['debilo','J’en revends la moitié avec un autographe de Roger. Bon, l’autographe, c’est moi. J’ai mis deux g, ça fait plus suisse.'],
+ ['patron','Et Ambre, dans tout ça ?'],
+ ['tecnico','Ambre mène au score ! Mais Roger revient, Roger pousse, Roger est à deux points du mariage !'],
+ ['debilo','Moi à sa place, j’épouse la raclette.'],
  ['patron','Pas un mot à Thomas. Il serait capable d’annuler le mariage.','PAS UN MOT\nÀ THOMAS.','tord']],
  rep:[['Il signe des autographes ?','Il a signé l’addition. À ton nom.'],['Et Djokovic ?','On ne prononce pas ce nom. Jamais.']]},
 {id:'tous',d:'2027-02-25T18:00',a:'TOUTES LES LIGNES SONNENT.\nEn même temps.',b:'Tout décrocher',pas:[
- ['patron','Señores. C’est l’heure.','SEÑORES.\nC’EST L’HEURE.','noir','patron'],
- ['tecnico','Toute l’équipe est prête ! Les sacs sont faits ! Enfin, j’espère !','LES SACS SONT FAITS ?','rouge','tecnico'],
- ['debilo','Moi j’ai pris douze brosses à dents ! Et zéro slip !','12 brosses à dents.\nZéro slip.','tord','debilo'],
+ ['patron','Señores. C’est l’heure.','SEÑORES.\nC’EST L’HEURE.','noir'],
+ ['tecnico','Toute l’équipe est prête ! Les sacs sont faits ! Enfin, j’espère !','LES SACS SONT FAITS ?','rouge'],
+ ['debilo','Moi j’ai pris douze brosses à dents ! Et zéro slip !','12 brosses à dents.\nZéro slip.','tord'],
+ ['patron','Pourquoi douze ?'],
+ ['debilo','Une par personne ! Je pense aux autres, moi. Par contre, celle de Thomas, je l’ai déjà utilisée.'],
+ ['debilo','Les autres sont à vendre. Cinq euros. Six avec le capuchon.'],
  ['patron','La Policía ferme les yeux.','La Policía\nferme les yeux.','scan','policia'],
  ['patron','La Fumadora garde la porte.','La Fumadora\ngarde la porte.','noir','fumadora'],
  ['patron','El Toro s’échauffe. Señor Roger regarde de loin.','El Toro s’échauffe.\nSeñor Roger regarde de loin.','mire','toro'],
+ ['tecnico','Et El Patrón ? Il s’échauffe, El Patrón ? Ou il se place ?'],
+ ['patron','Demain, je marque. Et tu vas pleurer dans ton micro.'],
+ ['tecnico','Si tu marques, je paie ma tournée ! Notez la date ! Elle ne sera jamais payée !','','rouge'],
+ ['patron','Je suis venu de France pour être roi. Demain, le roi, c’est Thomas. Juste un week-end. Après, il me rend la couronne.'],
+ ['tecnico','Attendez. Je comprends ! Pour la première fois, je comprends El Patrón ! ¡Qué momento!'],
+ ['patron','Tu as mal compris.','','noir'],
+ ['debilo','Arrêtez de vous engueuler, y a Thomas qui se marie, quand même. Ça me fait un truc, là. Ou alors c’est le kebab.'],
+ ['tecnico','Il a raison ! Le petit de Pollestres ! Le roi du karaoké éliminé au premier tour ! On l’aime, ce gamin !'],
+ ['patron','Oui. Bon. On se calme.'],
+ ['tecnico','Il a une larme ! El Patrón a une larme ! ¡Exclusivo!','EL PATRÓN\nA UNE LARME.','tord','patron'],
+ ['patron','C’est le vent. Il est violent, à Saragosse.'],
  ['patron','Carte d’identité. Chargeur. Et pas un mot à Thomas.','CARTE D’IDENTITÉ.\nCHARGEUR.\nSILENCE.','scan','roger'],
+ ['debilo','Et moi, je dors où ?'],
+ ['debilo','Non laissez, j’ai acheté l’hôtel. Enfin, je crois. J’ai signé un truc.'],
  ['patron','Demain, Saragosse.','DEMAIN,\nSARAGOSSE.','rouge','tous']],
  rep:[['On est prêts','Personne n’est jamais prêt. C’est ça qui est beau.'],['J’ai pas fait mon sac','Il te reste une nuit. Cours.']]}
 ];
@@ -107,8 +234,8 @@ const css=`.tz-non .tzMenu{display:none!important}.tz-non .vzMHero button:nth-la
 #tzScene .ht{position:absolute;top:calc(16px + env(safe-area-inset-top));left:18px;right:8px;display:flex;align-items:center;justify-content:space-between;font:800 14px ui-monospace,Menlo,monospace;color:var(--q);text-shadow:0 1px 4px #000}
 #tzScene .ht button{min-width:48px;min-height:48px;border:0;background:none;color:#fff;font-size:20px}
 #tzScene .bas{position:absolute;left:0;right:0;bottom:0;max-height:85%;overflow:auto;padding:0 22px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
-#tzScene .tx{margin:0;min-height:112px;display:grid;place-items:center;max-width:460px;font:800 27px/1.25 ui-monospace,Menlo,monospace;white-space:pre-line;text-wrap:balance;text-shadow:0 2px 12px #000}
-#tzScene .tx.pt{font-size:21px}
+#tzScene .tx{margin:0;min-height:132px;display:grid;place-items:center;max-width:460px;font:800 27px/1.25 ui-monospace,Menlo,monospace;white-space:pre-line;text-wrap:balance;text-shadow:0 2px 12px #000}
+#tzScene .tx.pt{font-size:21px}#tzScene .tx.tp{font-size:18px;line-height:1.35}
 #tzScene .bs{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px;min-height:116px}
 #tzScene .bs button{min-height:52px;padding:8px 16px;border-radius:14px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;font:800 17px/1.2 Inter,system-ui}
 #tzScene .bs button.go{background:var(--q);border-color:var(--q);color:#140a20}
@@ -144,7 +271,7 @@ function son(v,t){
     .then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete sons[k];return null});
 }
 /* Les phrases l'une après l'autre, pour ne pas saturer le service gratuit. */
-async function preparer(t){if(muet())return;for(const p of t.pas)await son(p[0],p[1])}
+async function preparer(t){if(muet())return;for(const p of t.pas.slice(0,3))await son(p[0],p[1])}
 const VIDE='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 
 /* ---- La scène ---- */
@@ -166,7 +293,7 @@ function jouer(t,apercu){
   d.addEventListener('cancel',e=>{e.preventDefault();fermer()});
   scene={fermer};
   const brouille=e=>{ef.className='ef '+(e||'');d.classList.toggle('tord',e==='tord');d.classList.add('fort');clearTimeout(flash);flash=setTimeout(()=>d.classList.remove('fort'),260)};
-  const dire=s=>{tx.textContent=s;tx.classList.toggle('pt',s.length>44)};
+  const dire=s=>{tx.textContent=s.replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');tx.classList.toggle('pt',s.length>44);tx.classList.toggle('tp',s.length>90)};
   const visage=k=>{const p=k&&QUI[k];im.className='im'+(p?' on':'')+(p&&p.e?' e':'');im.style.backgroundImage=p&&p.i?'url('+p.i+')':'';im.style.backgroundSize=k==='tous'?'86% auto':'';im.textContent=p&&p.e||''};
   const boutons=(...l)=>bs.replaceChildren(...l);
   const attendre=ms=>new Promise(r=>{h=setTimeout(r,ms)});
@@ -178,20 +305,22 @@ function jouer(t,apercu){
     brouille('noir');dire('Connexion…');visage();
     if(voix){preparer(t);await Promise.race([son(t.pas[0][0],t.pas[0][1]),attendre(12000)])}else await attendre(700);
     let avant='';
-    for(const [v,dit,ecrit,effet,montre] of t.pas){
+    for(const [i,[v,dit,court,effet,montre]] of t.pas.entries()){
+      const ecrit=court||dit;if(voix)t.pas.slice(i+1,i+4).forEach(p=>son(p[0],p[1]));
       if(n!==tour)return;
       /* Une phrase pas prête en 4 s passe en texte seul : la scène ne se bloque jamais. */
       const url=voix?await Promise.race([son(v,dit),attendre(4000)]):null;
       if(n!==tour)return;
       if(url&&v!==avant){try{const w=window.EVG_VOIX&&EVG_VOIX.signal?EVG_VOIX.signal(v):0;if(w)await attendre(w)}catch(e){}avant=v}
       if(n!==tour)return;
-      brouille(effet);dire(ecrit);visage(montre);
+      nom.textContent='● '+QUI[v].n.toUpperCase();nom.style.color=QUI[v].c;if(effet)brouille(effet);dire(ecrit);visage(montre||v);
       const ok=url&&await parler(url);if(n!==tour)return;
-      await attendre(ok?350:Math.max(1900,ecrit.length*70));
+      await attendre(ok?(t.pas[i+1]&&t.pas[i+1][0]!==v?180:350):Math.max(1900,ecrit.length*58));
     }
     if(n===tour)chute();
   }
   function chute(){
+    nom.textContent='● '+q.n.toUpperCase();nom.style.color='';
     brouille('scan');visage(t.id);dire(t.id==='tous'?'DEMAIN,\nSARAGOSSE.':q.n.toUpperCase()+'\nattend ta réponse.');
     boutons(...t.rep.map(([r,s])=>btn('go',r,()=>{
       brouille('tord');dire(s);
