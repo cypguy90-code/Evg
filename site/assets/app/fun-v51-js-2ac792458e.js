@@ -250,6 +250,7 @@ function notifTick(){
 function banner(txt){
   var b=document.createElement('div');b.className='fn-ban';b.innerHTML='<b>🎙️ El Patrón</b><span>'+esc(txt)+'</span><small>Touchez pour l\'entendre</small>';
   b.onclick=function(){speak(txt.replace(/^\S+\s/,''));b.remove()};document.body.appendChild(b);setTimeout(function(){b.remove()},15000);
+  if(window.EVG_VOIX)setTimeout(function(){EVG_VOIX.evenement('notif',.6)},1500);
 }
 
 /* Interface : carte « Mode soirée » sur le QG + panneau plein écran à onglets. */
