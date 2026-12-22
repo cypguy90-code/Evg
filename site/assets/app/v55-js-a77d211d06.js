@@ -950,7 +950,7 @@ function hookPlan98(){
       T.forEach(([l,q])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{const e=tp.querySelector(q);e&&e.scrollIntoView({behavior:'smooth',block:'start'})};j.appendChild(b)});
       a.after(j)}}
   ['vzBook','vzNight'].forEach(id=>{const c=document.getElementById(id);if(c&&c.children.length>1&&!c.previousElementSibling?.classList?.contains('sw98hint')){const h=document.createElement('p');h.className='sw98hint';h.textContent='← fais glisser pour voir les '+c.children.length+' →';c.before(h)}});
-  const seg=document.querySelector('#tab-places .vzSeg [data-go=map]');if(seg&&!seg.__98){seg.__98=1;seg.textContent='🗺️ Carte';const g=seg.parentNode.querySelector('[data-go=places]');if(g)g.textContent='🍻 Sortir'}
+  document.querySelectorAll('.vzSeg').forEach(v=>{const m=v.querySelector('[data-go=map]'),g=v.querySelector('[data-go=places]');if(m&&m.textContent.indexOf('Jouer sur place')<0)m.textContent='🎲 Jouer sur place';if(g&&g.textContent.indexOf('Sortir')<0)g.textContent='🍻 Sortir'});
 }
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('#placesCatalogGrid article.nzBar>p');if(p)p.parentElement.classList.toggle('x98')});
 setInterval(()=>{try{hookPlan98()}catch(e){}},800);
@@ -959,7 +959,7 @@ function now94(){try{const q=new URLSearchParams(location.search).get('now');if(
 function live94(){const t=now94().getTime();return t>=Date.parse('2027-02-26T00:00:00+01:00')&&t<=Date.parse('2027-02-28T20:00:00+01:00')}
 let man94=0;
 function navPlan94(){document.querySelectorAll('.mobile-tab-btn').forEach(x=>{const on=x.dataset.tab==='plan';x.setAttribute('aria-current',on?'page':'false');x.classList.toggle('active',on);x.classList.toggle('is-active',on)})}
-setInterval(()=>{const tl=document.getElementById('tab-places');if(tl&&tl.offsetParent&&!document.body.classList.contains('t55on'))navPlan94()},700);
+setInterval(()=>{const tl=[document.getElementById('tab-places'),document.getElementById('tab-map')].find(x=>x&&x.offsetParent);if(tl&&!document.body.classList.contains('t55on'))navPlan94()},700);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#p55sw button');if(b)man94=Date.now();
   const n=e.target.closest&&e.target.closest('.mobile-tab-btn[data-tab=plan]');
   if(n&&live94()&&Date.now()-man94>20*60000){setTimeout(()=>{const f=window.switchTab;f&&f('places');navPlan94()},30)}},true);
