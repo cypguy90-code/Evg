@@ -335,7 +335,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function insec(t){return t.replace(/ ([!?:;])/g,'\u00a0$1')}
 /* Visages : t = tête ronde (bulle, boutons, onglets), p = portraits du menu, un décor différent à chaque ouverture. Sans image, l'emoji reste. */
 var VISAGES={
-  patron:{t:'pj-patron-tete-v108',p:['pj-patron-v71']},
+  patron:{t:'pj-patron-tete-v109',p:['pj-patron-v109','pj-patron-v71']},
   tecnico:{t:'pj-tecnico-tete-v108',p:['pj-tecnico-v108']},
   debilo:{t:'pj-debilo-tete-v108',p:['pj-debilo-v108','pj-debilo-miami-v108']}
 };
