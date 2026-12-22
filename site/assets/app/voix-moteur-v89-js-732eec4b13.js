@@ -159,8 +159,8 @@ function ajouter(m,r,manuel){
 function debattre(d,manuel){
   if(manuel){file=[];couper()}
   var lien={ok:false},t=Date.now();
-  file.push({m:mods.tecnico,r:d[0],manuel:!!manuel,t:t,lien:lien},{m:mods.patron,r:d[1],manuel:!!manuel,t:t,lien:lien,suite:true});
-  d.forEach(function(r,i){obtenir(i?mods.patron:mods.tecnico,r.t).catch(function(){})});
+  file.push({m:mods[d[0].v],r:d[0],manuel:!!manuel,t:t,lien:lien},{m:mods[d[1].v],r:d[1],manuel:!!manuel,t:t,lien:lien,suite:true});
+  d.forEach(function(r){obtenir(mods[r.v],r.t).catch(function(){})});
   suivant();
 }
 function fini(x){
@@ -283,14 +283,15 @@ function possible(ev){
   return Date.now()-dernier>=(/^[jfz]:/.test(ev)?GAP_JEU:/^(reussite|echec)$/.test(ev)?GAP_RESULTAT:GAP);
 }
 /* Débats : surtout sur les victoires et les défaites, jamais deux en moins de 3 minutes. */
-var debats={},dernierDebat=0,DEBAT_POUR={reussite:'reussite','z:gagne':'reussite','f:gagne':'reussite',echec:'echec','z:perd':'echec','z:ko':'echec','f:epave':'echec','f:temps':'echec',defi:'defi'};
+var debats={},dernierDebat=0,DEBAT_POUR={reussite:'reussite','z:gagne':'reussite','f:gagne':'reussite',echec:'echec','z:perd':'echec','z:ko':'echec','f:epave':'echec','f:temps':'echec',defi:'defi',apero:'apero'};
 function debat(ev,force){
   var L=debats[DEBAT_POUR[TAGS[ev]||ev]]||[];
   if(!L.length||!mods.tecnico||!mods.patron)return null;
-  if(!force&&(choix()!=='tous'||Date.now()-dernierDebat<180000||Math.random()>(ev==='defi'?.15:.35)))return null;
-  L=L.filter(function(d){return jouables('tecnico',[d[0]]).length&&jouables('patron',[d[1]]).length});
-  var r=fraiche('tecnico',L.map(function(d){return d[0]}));
-  return r?L.filter(function(d){return d[0]===r})[0]:null;
+  if(!force&&(choix()!=='tous'||Date.now()-dernierDebat<180000||Math.random()>(/^(defi|apero)$/.test(ev)?.15:.35)))return null;
+  L=L.filter(function(d){return d.every(function(r){return jouables(r.v,[r]).length})});
+  /* La mémoire suit chaque voix : on cherche un débat dont la première réplique n'est pas récente. */
+  var o=lues(),N=L.filter(function(d){return (o[d[0].v]||[]).indexOf(empreinte(d[0].t))<0});
+  return hasard(N.length?N:L)||null;
 }
 /* Un moment du jeu : p = probabilité qu'une voix le commente. Renvoie true si une voix s'en charge. */
 function evenement(ev,p){
@@ -484,7 +485,7 @@ function liste(){
   if(D.length&&m.id!=='debilo'){
     var d2=el('details','pt'),c2=el('div','pd');d2.dataset.t='debat';d2.append(resume('🥊','Débats à deux voix',String(D.length)),c2);
     D.forEach(function(d){
-      var b=el('button','pp');b.type='button';b._r=d[0];b._r2=d[1];var tx=el('span');tx.append(el('strong',null,'El Técnico : '),insec(d[0].t),el('br'),el('strong',null,'El Patrón : '),insec(d[1].t));b.append(el('i',null,'▶'),tx);
+      var b=el('button','pp');b.type='button';b._r=d[0];b._r2=d[1];var tx=el('span');tx.append(el('strong',null,mods[d[0].v].nom+' : '),insec(d[0].t),el('br'),el('strong',null,mods[d[1].v].nom+' : '),insec(d[1].t));b.append(el('i',null,'▶'),tx);
       b.onclick=function(){if(encours&&(encours.r===d[0]||encours.r===d[1])||file.length&&file[0].r===d[1]){file=[];couper();maj();return}info('');debattre(d,true)};c2.append(b)});
     d2.open=!!ouverts.debat;d2.addEventListener('toggle',function(){ouverts.debat=d2.open});box.append(d2);
   }
@@ -568,7 +569,7 @@ async function preparer(){
 }
 async function preparerDebat(){
   if(choix()!=='tous'||muet()||navigator.connection&&navigator.connection.saveData)return;
-  var d=debat('reussite',true);if(d)try{await obtenir(mods.tecnico,d[0].t);await obtenir(mods.patron,d[1].t)}catch(e){}
+  var d=debat('reussite',true);if(d)try{await obtenir(mods[d[0].v],d[0].t);await obtenir(mods[d[1].v],d[1].t)}catch(e){}
 }
 function demarrer3D(){
   document.documentElement.classList.add('voix3d');
@@ -666,8 +667,8 @@ if(!JEU3D&&window.__introDone!==true&&!/[?&]tv/.test(location.search))introPrepa
 
 window.EVG_VOIX={
   introVideo:introVideo,accompagner:accompagner,signal:signal,
-  debats:function(o){Object.keys(o).forEach(function(k){debats[TAGS[k]||k]=o[k].map(function(d){return d.map(function(t){return {t:t,e:'',jeu:1}})})})},
-  debat:function(ev){var d=debat(ev||hasard(['reussite','echec','defi']),true);if(d)debattre(d,true);return !!d},
+  debats:function(o){Object.keys(o).forEach(function(k){debats[TAGS[k]||k]=o[k].map(function(d){var p=d[2]==='patron';return [{t:d[0],e:'',jeu:1,v:p?'patron':'tecnico'},{t:d[1],e:'',jeu:1,v:p?'tecnico':'patron'}]})})},
+  debat:function(ev){var d=debat(ev||hasard(Object.keys(debats)),true);if(d)debattre(d,true);return !!d},
   module:function(m){
     m.parler=function(i){ajouter(m,typeof i==='number'?m.repliques[i]:{t:String(i).slice(0,600),e:''},true)};
     m.auHasard=function(){auHasard(m)};

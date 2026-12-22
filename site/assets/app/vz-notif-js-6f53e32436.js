@@ -9,7 +9,7 @@ const N=[
  ['a','Ambre','assets/bride11.webp','djoko','Djokovic est en finale. Je dis ça, je dis rien. 🎾'],
  ['a','Ambre','assets/bride11.webp','voyages','Hawaï : j’ai mis ton maillot de l’USAP dans la valise. Pour rire.'],
  ['a','Ambre','assets/bride11.webp','jourj','13 mars, 15 h 30. Téléphone rangé. Même pour l’USAP.'],
- ['th','Théo','🎙️','ceremonie','Mon discours fait 14 minutes. Dont 6 sur le BMX.'],
+ ['th','Théo','🎙️','ceremonie','Mon discours parle surtout de BMX. Ambre a validé.'],
  ['th','Théo','🎙️','temoins','Répétition du « oui » ce soir. Pas de « box, box, box ».'],
  ['c','Clément','assets/clem12.webp','temoins','Question rapide : les alliances, c’est toi ou moi qui les ai ?'],
  ['c','Clément','assets/clem12.webp','evg','J’ai perdu ma poche. Pas les alliances. Ma poche.'],
@@ -30,7 +30,7 @@ const N=[
  ['a','Ambre','assets/bride11.webp','roger','Pourquoi il y a une assiette « Roger F. » sur le plan de table ?'],
  ['mm','Maman','🏡','roger','Mon chéri, ton Federer, il mange de tout ? C’est pour le traiteur.'],
  ['c','Clément','assets/clem12.webp','roger','J’ai demandé le tarif de Federer. On peut avoir son cousin. Ou son sac.'],
- ['th','Théo','🎙️','djoko','J’ai mis une blague sur Djokovic dans le discours. Une petite. De quatre minutes.'],
+ ['th','Théo','🎙️','djoko','J’ai mis une blague sur Djokovic dans le discours. Une petite.'],
 ];
 let shown=0,closed=0,timer=0,last=-1;
 const el=document.createElement('button');el.type='button';el.id='vzNotif';el.setAttribute('aria-live','polite');
