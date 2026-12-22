@@ -586,7 +586,7 @@ function soiree(){
   const plT=setInterval(()=>{if(!m.isConnected)return clearInterval(plT);pl.textContent=R(PL);upTp()},9000);
   B('🎁','Surprise !','#58fff2,#8b3dff',()=>{fx('surprise',.3);const f=R([drink,reflex,rogerGame,()=>{bb();upTp()},()=>{sbPlay(R(SB).file)},()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()}]);f()},1);
   document.body.appendChild(m);
-  try{window.evgSR&&evgSR(m)}catch(e){console.error(e)} /* V100 : onglets et jeux, fichier soiree-v100 */
+  try{window.evgSR&&evgSR(m)}catch(e){console.error(e)} /* V101 : onglets et jeux, fichier soiree-v100 */
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}catch(e){}
   setTimeout(()=>fx('soiree',.8),400);
   m.querySelector('.x').addEventListener('click',()=>{m.remove();try{wl&&wl.release()}catch(e){}wl=null});

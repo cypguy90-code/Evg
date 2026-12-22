@@ -33,3 +33,21 @@ repliques:[
 {e:'lendemain',t:"Comme ça a changé… hier soir tout le monde était confiant, et ce matin il n’y a plus personne pour parler. C’est dans ces moments-là qu’on reconnaît les grands compétiteurs. Un café, de l’eau, et on finit le travail proprement."},
 {e:'fin',t:"Voilà… on arrive au bout de ces trois jours à Saragosse. Je pense qu’on peut être fiers de ce qu’on a accompli. On a bien rigolé, on a respecté l’objectif. Maintenant, il faut rentrer à Sérignan et préparer le 13 mars. C’était un plaisir, les gars."}
 ]});
+/* V99 : phrases de Cyprien, et la série « Le … a changé » qui part dans l'absurde. */
+[
+['pause accueil',"Moi, tu me parles pas d’âge !"],
+['pause echec',"La vérité d’aujourd’hui n’est pas celle de demain."],
+['pause',"Le foot a changé. Avant, le ballon était rond. Maintenant, il est susceptible. Moi, je ne lui parle plus."],
+['pause',"Le kart a changé. Avant, il avait quatre roues. Maintenant, il a des opinions. Hier, il a refusé de tourner à gauche."],
+['accueil',"Le Thomas a changé. Avant, il arrivait en retard. Maintenant, c’est le retard qui arrive, et Thomas le suit."],
+['apero',"Le foie a changé. Avant, il filtrait. Maintenant, il prend des photos et il dit au revoir."],
+['apero',"Le Bleu Bite a changé. Avant, c’était une couleur. Maintenant, il a un avocat, deux enfants et une maison à Béziers."],
+['apero',"L’apéro a changé. Avant, on trinquait. Maintenant, les olives demandent un contrat. J’en ai signé deux. Libres."],
+['sortie',"La fête a changé. Avant, on rentrait à six heures. Maintenant, c’est six heures qui rentre chez nous. Et il ne ferme même pas la porte."],
+['accueil',"Le mariage a changé. Avant, on disait oui. Maintenant, on dit oui, et le traiteur demande les prolongations. Moi, j’ai mis le gâteau en défense centrale."],
+['federer',"Le tennis a changé. Avant, il y avait Federer. Maintenant, il y a un filet, deux raquettes et un grand silence. Même la balle a demandé son transfert."],
+['echec',"La défaite a changé. Avant, on perdait contre quelqu’un. Lui, il a perdu contre une chaise. Et la chaise n’a même pas célébré."],
+['reussite',"La victoire a changé. Avant, on levait une coupe. Maintenant, on lève un jambon. C’est plus lourd, mais ça se partage."],
+['notif',"Le téléphone a changé. Avant, il sonnait. Maintenant, il me regarde. Je l’ai mis sur le banc."],
+['lendemain',"Le matin a changé. Avant, il arrivait après la nuit. Aujourd’hui, il est arrivé pendant. J’ai demandé la vidéo."]
+].forEach(function(x){EVG_VOIX.modules.patron.repliques.push({e:x[0],t:x[1]})});

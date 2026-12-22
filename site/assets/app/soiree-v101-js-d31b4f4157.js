@@ -1,4 +1,4 @@
-/* V100 : Mode soirée, la vraie appli de soirée. Appelé par soiree() de v55 : evgSR(m) reçoit l'écran #sr61.
+/* V101 : Mode soirée, la vraie appli de soirée. Appelé par soiree() de v55 : evgSR(m) reçoit l'écran #sr61.
    Quatre onglets : Jouer (jeux à boire), Chronos, Sobriété, Ambiance (tous les anciens boutons).
    Tout reste sur ce téléphone (localStorage evg_sr_v1), rien dans Firebase.
    Les tests de sobriété sont une blague : aucun résultat ne doit laisser croire qu'on peut conduire. */
