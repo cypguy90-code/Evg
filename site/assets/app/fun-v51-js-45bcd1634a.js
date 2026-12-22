@@ -22,29 +22,24 @@ function hm(t){return new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',min
 function dayhm(t){return new Date(t).toLocaleDateString('fr-FR',{weekday:'short',timeZone:'Europe/Paris'})+' '+hm(t)}
 function eur(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2})+' €'}
 
-/* Programme (identique à l'écran Maintenant), pour lieux et notifications. */
-var PROG=[
- ['2027-02-26T15:00','🏠','Arrivée à la planque','la planque'],
- ['2027-02-26T19:30','🍤','Tapas à El Tubo','El Tubo'],
- ['2027-02-27T10:30','☕','Réveil et brunch','le brunch'],
- ['2027-02-27T14:00','🏎️','Grand Prix de Saragosse (karting)','le karting'],
- ['2027-02-27T20:30','🥩','Dîner chuletón','le resto'],
- ['2027-02-27T23:00','🪩','Nuit Calle del Temple','Calle del Temple'],
- ['2027-02-28T11:00','📸','Photo de famille au Pilar','le Pilar'],
- ['2027-02-28T13:00','🏁','Dernier repas et départ','le dernier repas']
-].map(function(e){return{a:new Date(e[0]+':00+01:00').getTime(),i:e[1],t:e[2],p:e[3]}});
+/* Programme rempli par le groupe (tree.league.prog, le même que l'écran Maintenant et les notifications). */
+var JOURS={ven:'2027-02-26',sam:'2027-02-27',dim:'2027-02-28'};
+function etapes(){
+  var p=league().prog||{};
+  return Object.keys(p).map(function(id){var e=p[id];if(!e||!e.t||!Object.prototype.hasOwnProperty.call(JOURS,e.d)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.h||''))return null;return{id:id+':'+e.d+e.h,a:new Date(JOURS[e.d]+'T'+e.h+':00+01:00').getTime(),t:String(e.t).trim().slice(0,60)}}).filter(Boolean).sort(function(x,y){return x.a-y.a});
+}
 var END=new Date('2027-02-28T15:00:00+01:00').getTime();
-function placeAt(t){var p=null;PROG.forEach(function(e){if(e.a<=t)p=e});return p?p.p:'Saragosse'}
-var PATRON_NOTIF={
- 0:'Amigos, la planque vous attend. Posez les sacs, Thomas est sous surveillance.',
- 1:'Tapas à El Tubo dans quinze minutes. La première tournée est offerte à Thomas. C\'est la loi.',
- 2:'Brunch dans quinze minutes. Les survivants, debout. Les autres, Doliprane.',
- 3:'Karting dans quinze minutes, amigos. Le perdant porte le casque rose et dit du bien de Djokovic.',
- 4:'Chuletón dans quinze minutes. Une chaise reste vide : celle de Federer. Il coûtait trop cher.',
- 5:'Calle del Temple dans quinze minutes. Ce soir, personne ne rentre avant El Patrón.',
- 6:'Photo au Pilar dans quinze minutes. Lunettes noires obligatoires. Non, Thomas, ce monsieur n\'est pas Federer.',
- 7:'Dernier repas dans quinze minutes. Préparez les comptes, et vos excuses pour Ambre.'
-};
+function placeAt(t){var p=null;etapes().forEach(function(e){if(e.a<=t)p=e});return p&&t<END?p.t:'Saragosse'}
+var PATRON_SUITE=[
+ 'Thomas reste sous surveillance.',
+ 'Les retardataires paient la tournée. C\'est la loi.',
+ 'Les survivants, debout. Les autres, Doliprane.',
+ 'Le dernier arrivé dit du bien de Djokovic.',
+ 'Une chaise reste vide : celle de Federer. Il coûtait trop cher.',
+ 'Personne ne rentre avant El Patrón.',
+ 'Lunettes noires conseillées. Non, Thomas, ce monsieur n\'est pas Federer.',
+ 'Préparez vos excuses pour Ambre.'
+];
 
 /* 1. Gages. */
 var GAGES=[
@@ -240,10 +235,11 @@ function showRecap(){
 function notifTick(){
   if(document.hidden||document.querySelector('dialog[open]')||document.body.matches('.teaser-active,.f-driving')||document.getElementById('whoModal')||(function(s){return s&&s.offsetParent})(document.getElementById('gtaTeaserSplash')))return;
   var t=now().getTime(),seen={};try{seen=JSON.parse(localStorage.getItem('evg_fun_notif')||'{}')}catch(e){}
-  PROG.forEach(function(e,i){
-    var at=e.a-15*6e4;if(t<at||t>e.a||seen[i])return;seen[i]=1;
+  etapes().some(function(e){
+    var reste=e.a-t;if(reste<=0||reste>15*6e4||seen[e.id])return false;seen[e.id]=1;
     try{localStorage.setItem('evg_fun_notif',JSON.stringify(seen))}catch(x){}
-    var txt=PATRON_NOTIF[i];banner(e.i+' '+txt);
+    var min=Math.max(1,Math.round(reste/6e4)),n=0;for(var k=0;k<e.id.length;k++)n=(n*31+e.id.charCodeAt(k))>>>0;
+    banner('⏰ '+e.t+' dans '+min+(min>1?' minutes. ':' minute. ')+PATRON_SUITE[n%PATRON_SUITE.length]);return true;
   });
 }
 function banner(txt){
