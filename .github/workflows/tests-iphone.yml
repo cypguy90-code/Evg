@@ -1,0 +1,35 @@
+name: Tests iPhone (WebKit)
+on:
+  push:
+    branches: [claude/project-thread-av5v15]
+    paths: ['tests-ios/**', '.github/workflows/tests-iphone.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i playwright@1 && npx playwright install --with-deps webkit
+      - run: (cd site && python3 -m http.server 8080 &) && sleep 2 && node tests-ios/run.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: captures-iphone, path: shots }
+      - name: Publier les captures dans la branche
+        if: always()
+        run: |
+          pip install pillow -q
+          python3 -c "
+          from PIL import Image;import glob
+          for d in sorted({f.split('-')[0] for f in glob.glob('shots/*.png')}):
+            fs=sorted(glob.glob(d+'-*.png'));ims=[Image.open(f).convert('RGB') for f in fs];h=600
+            ims=[i.resize((int(i.width*h/i.height),h)) for i in ims];W=Image.new('RGB',(sum(i.width for i in ims),h))
+            x=0
+            for i in ims: W.paste(i,(x,0));x+=i.width
+            W.save(d+'-planche.jpg',quality=70)"
+          mkdir -p tests-ios/shots && cp shots/*planche.jpg shots/rapport.txt tests-ios/shots/
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add tests-ios/shots && git commit -m "Captures iPhone" && git push origin HEAD:${GITHUB_REF_NAME}
