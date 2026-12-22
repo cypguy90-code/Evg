@@ -300,10 +300,10 @@ function conversation(ev,force){
   var L=conversations.filter(function(c){return c.r.every(function(r){return mods[r.v]&&jouables(r.v,[r]).length})&&(force||(' '+c.m+' ').indexOf(' '+ev+' ')>=0)});
   if(!L.length)return null;
   if(!force&&(JEU3D||choix()!=='tous'||Date.now()-(+lire(CONV)||0)<2400000||Math.random()>.25))return null;
-  var vues=(lire(CONV+'_vues')||'').split('|'),N=L.filter(function(c){return vues.indexOf(empreinte(c.titre))<0});
+  var vues=(lire(CONV+'_vues111')||'').split('|'),N=L.filter(function(c){return vues.indexOf(empreinte(c.titre))<0});
   if(!N.length){N=L;vues=vues.slice(-1);if(L.length>1)N=L.filter(function(c){return empreinte(c.titre)!==vues[0]})}
-  var G=N.filter(function(c){return c.r.length>10});if(G.length)N=G; /* les longues d'abord */
-  var c=hasard(N);ecrire(CONV,Date.now());ecrire(CONV+'_vues',vues.concat(empreinte(c.titre)).slice(-20).join('|'));
+  if(force){var G=N.filter(function(c){return conversations.indexOf(c)<2});if(G.length)N=G.slice(0,1)} /* à la demande : d'abord les deux scènes écrites par Cyprien */
+  var c=hasard(N);ecrire(CONV,Date.now());ecrire(CONV+'_vues111',vues.concat(empreinte(c.titre)).slice(-20).join('|'));
   return c.r;
 }
 /* Un moment du jeu : p = probabilité qu'une voix le commente. Renvoie true si une voix s'en charge. */
