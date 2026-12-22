@@ -188,6 +188,26 @@ const EP=[
   ['Djok… non. Je ne peux pas le dire.',0,[['a','Je suis fière de toi.']]]
  ]}
 ]},
+{id:'roger',ico:'🐐',title:'Ambre',sub:'L’invité mystère',preview:'C’est qui « Roger F. » sur le plan de table ?',status:'Ambre est en ligne',steps:[
+ ['a','Je relis le plan de table. C’est qui, « Roger F. », entre ta mère et moi ?'],
+ {q:[
+  ['Un cousin suisse',-5,[['a','Tu n’as pas de cousin suisse.'],['mm','Il n’a pas de cousin suisse.']],{r:'🤨'}],
+  ['Federer. On ne sait jamais.',5,[['a','Tu as invité Federer à notre mariage ?'],['a','Avant ou après ma grand-mère ?']]],
+  ['J’ai annulé, il coûte trop cher',10,[['a','Tu as demandé le prix ?!'],['c','Il a demandé le prix. J’étais là. Il a pleuré.']],{r:'😂'}]
+ ],t:12,late:[-5,[['a','Tu cherches son numéro, là ?']]]},
+ ['a','Question simple. Tu te souviens de notre premier rendez-vous ?'],
+ {q:[
+  ['Bien sûr. Tu portais… une robe ?',-5,[['a','Et la finale de Wimbledon 2019 ?'],['t','14 juillet, 4 h 57, deux balles de match à 8-7 au cinquième.'],['a','…']],{r:'💀'}],
+  ['Chaque seconde, mon amour',10,[['a','Bien. Alors c’était quel jour ?'],['d','Wouf. (il transpire)']]],
+  ['C’était l’année du 8e Wimbledon ?',-10,[['a','Tu dates notre couple en Wimbledon.']]]
+ ]},
+ ['a','Dernière question. Federer sonne à la porte pendant la cérémonie. Tu fais quoi ?'],
+ {q:[
+  ['Je dis oui. À toi. D’abord.',15,[['a','« D’abord. »'],['a','Bon. Je prends.']],{r:'❤️'}],
+  ['Je demande une pause entre deux jeux',0,[['th','90 secondes, pas une de plus. C’est le règlement.']]],
+  ['Quelle porte ? Il est où ? IL EST LÀ ?',-15,[['a','Thomas.'],['ma','Annule tout, il est irrécupérable.']],{r:'🤦‍♀️'}]
+ ],t:10,late:[-10,[['a','Il est déjà à la porte. Je le sais.']]]}
+]},
 {id:'ceremonie',ico:'🎙️',title:'Cérémonie 13.03',sub:'Théo, Violette, Ambre',group:true,preview:'Violette : « répétition du oui ce soir »',status:'4 participants',steps:[
  ['v','Bonsoir ! Répétition du « oui » à distance. Thomas, à toi.'],
  ['th','Rappel : cérémonie laïque, 15 h 30, Domaine du Petit Malherbes. Téléphones rangés.'],
@@ -577,6 +597,7 @@ const CASIER=[
   ['Fait n° 2','Ferrari rayée au voiturier des Trois Mas (propriétaire : frère de Djokovic, cousin de Mbappé)','collioure'],
   ['Fait n° 3','Ajouté par erreur au groupe de la team mariée','mariee'],
   ['Fait n° 4','Haine viscérale de Djokovic, avec menace d’annuler un mariage','djoko'],
+  ['Fait n° 6','Tentative de corruption de l’agent de Federer (offre : 12 bouteilles et une paella)','roger'],
   ['Fait n° 5','Proposition de nommer une cuvée « Bleu-Bite »','cuvee'],
  ]],
  ['Signes particuliers',[
@@ -584,6 +605,7 @@ const CASIER=[
   ['Couleur','Bleu-bite (ce n’est pas une couleur)','temoins'],
   ['Palmarès','Champion de France jeune de BMX race','djoko'],
   ['Clubs','USAP et Barça, le même jour, l’un sur l’autre','evg'],
+  ['Religion','Federer. Pratiquant.','roger'],
  ]],
  ['Entourage',[
   ['Fiancée','Ambre, vigneronne, Marseillaise. Cuvée du mariage en cours.','cuvee'],

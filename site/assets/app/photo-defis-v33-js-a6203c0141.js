@@ -18,7 +18,9 @@ var DEFIS=[
   {id:'p9',pts:150,icon:'🧾',t:'Faire signer une serviette « Viva Thomas » par 5 inconnus'},
   {id:'p10',pts:100,icon:'🚕',t:'Photo pyramide humaine (au moins 4 personnes)'},
   {id:'p11',pts:200,icon:'💍',t:'Une inconnue donne un conseil de mariage à Thomas (photo avec elle)'},
-  {id:'p12',pts:150,icon:'🌅',t:'Le groupe au lever du soleil, encore debout'}
+  {id:'p12',pts:150,icon:'🌅',t:'Le groupe au lever du soleil, encore debout'},
+  {id:'p13',pts:150,icon:'🎾',t:'Thomas en pleine pose « revers de Federer », avec un objet qui n’est pas une raquette'},
+  {id:'p14',pts:200,icon:'😱',t:'Thomas souriant à côté d’une pancarte « Allez Djokovic »'}
 ];
 var byId={};DEFIS.forEach(function(d){byId[d.id]=d});
 function crew(n){return (g('PARTICIPANTS')||[]).indexOf(n)>=0}

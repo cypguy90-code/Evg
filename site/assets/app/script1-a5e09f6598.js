@@ -1291,7 +1291,9 @@
             'Astuce chargement : « Bleu métal, bleu bite ! » débloque un respect instantané.',
             'Astuce chargement : En Espagne, les tapas arrivent souvent avant la fin du verre.',
             'Astuce chargement : Le podium du karting se gagne au freinage, pas dans les murs.',
-            'Astuce chargement : Vérifie toujours le mot COOL dans ALCOOL avant la tournée générale.'
+            'Astuce chargement : Vérifie toujours le mot COOL dans ALCOOL avant la tournée générale.',
+            'Astuce chargement : Federer n’est pas invité au mariage. Il coûte trop cher.',
+            'Astuce chargement : Ne prononce jamais « Djokovic » à moins de 10 mètres de Thomas.'
         ];
         let gtaTipIdx = 0;
 
@@ -3529,7 +3531,9 @@
             '📸 Photo collective avec un inconnu ou le serveur du bar en moins de 3 minutes.',
             '🇪🇸 Thomas doit faire un toast de 15 secondes en espagnol devant tout le groupe.',
             '🕺 Thomas lance une chorégraphie de 10 secondes sur la musique du bar.',
-            '🥂 Le dernier qui pose son pouce sur la table paie la prochaine tournée d’eau ou de cañas !'
+            '🥂 Le dernier qui pose son pouce sur la table paie la prochaine tournée d’eau ou de cañas !',
+            '🎾 Thomas commande sa prochaine boisson en mimant un service de Federer.',
+            '😱 Tout le bar doit crier « Allez Djoko ! ». Thomas n’a pas le droit de bouder.'
         ];
 
         function spinPartyWheel(mode) {

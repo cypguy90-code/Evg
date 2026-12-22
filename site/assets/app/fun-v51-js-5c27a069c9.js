@@ -71,7 +71,11 @@ var GAGES=[
  'Thomas laisse le groupe choisir sa prochaine boisson. Pas de discussion.',
  'Thomas se fait appeler « Don Tomás » pendant une heure. Il répond au vouvoiement.',
  'Thomas fait un toast en l\'honneur de chaque témoin, un par un.',
- 'Thomas pose comme une statue dans la rue jusqu\'à ce qu\'un passant lui donne une pièce.'
+ 'Thomas pose comme une statue dans la rue jusqu\'à ce qu\'un passant lui donne une pièce.',
+ 'Thomas demande à trois inconnus s\'ils ont vu Federer. Il l\'attend pour le mariage.',
+ 'Thomas laisse un faux message vocal à l\'agent de Federer pour négocier le prix de sa venue.',
+ 'Thomas crie « Allez Djokovic » devant tout le bar. Avec le sourire.',
+ 'Thomas explique à Ambre, en vidéo, pourquoi elle passe avant Federer. Trois arguments minimum.'
 ];
 var TTS='/api/fish-tts',audio=null,aurl=null;
 function speak(text){
@@ -122,7 +126,7 @@ function report(){
 }
 
 /* 4. Paris entre témoins (points Most Wanted, Thomas ne parie pas). */
-var BET_IDEAS=['Thomas tombe avant minuit ?','Thomas finit premier au karting ?','Thomas appelle Ambre avant 2 h ?','Thomas pleure pendant le discours ?','Thomas commande un mojito sans qu\'on le force ?'];
+var BET_IDEAS=['Thomas tombe avant minuit ?','Thomas finit premier au karting ?','Thomas appelle Ambre avant 2 h ?','Thomas pleure pendant le discours ?','Thomas commande un mojito sans qu\'on le force ?','Thomas parle de Federer avant le premier verre ?','Thomas prononce plus souvent « Federer » que « Ambre » ?'];
 var STAKES=[10,25,50];
 function betResult(b){
   var S=vals(b.st),pot=0,win=0,out={};S.forEach(function(s){pot+=s.p;if(s.o===b.res)win+=s.p});
