@@ -177,8 +177,15 @@ function montrer(x,etat){
 function cacherBulle(){if(bulle)bulle.classList.remove('on')}
 
 /* ---- Carte du QG ---- */
+var carteEl=null;
+function placer(){
+  var qg=document.getElementById('tab-qg');if(!qg||!carteEl||carteEl.isConnected)return;
+  var ancre=document.querySelector('#tab-qg .vzFiles');
+  if(ancre)ancre.parentNode.insertBefore(carteEl,ancre.nextSibling);else qg.appendChild(carteEl);
+}
 function carte(){
-  var qg=document.getElementById('tab-qg');if(!qg||document.getElementById('voixCarte'))return;
+  var qg=document.getElementById('tab-qg');if(!qg)return;
+  if(carteEl)return placer();
   var c=el('section');c.id='voixCarte';c.setAttribute('aria-label','Les trois voix');
   var h=el('div','vh');h.append(el('b',null,'Les 3 voix'));
   var tout=el('button','vt','Toutes les répliques');tout.type='button';tout.onclick=function(){ouvrir()};h.append(tout);
@@ -188,8 +195,9 @@ function carte(){
     b.setAttribute('aria-label','Écouter '+m.nom);
     b.onclick=function(e){e.stopPropagation();if(entendu()&&encours.m===m){file=[];couper();return}auHasard(m)};gr.append(b)});
   c.append(h,gr);
-  var ancre=document.querySelector('#tab-qg .vzFiles');
-  if(ancre)ancre.parentNode.insertBefore(c,ancre.nextSibling);else qg.appendChild(c);
+  carteEl=c;placer();
+  /* Le QG se redessine quand les données du groupe arrivent : on remet la carte à sa place. */
+  new MutationObserver(placer).observe(qg,{childList:true,subtree:true});
 }
 function auHasard(m){
   var L=visibles(m).filter(function(r){return !/^(lendemain|fin)$/.test(r.e)});
@@ -223,7 +231,7 @@ function liste(){
     b.onclick=function(){if(entendu()&&encours.r===r){file=[];couper();return}info('');ajouter(m,r,true)};box.append(b)});
 }
 function maj(){
-  var c=document.getElementById('voixCarte');
+  var c=carteEl;
   if(c)c.querySelectorAll('.vb').forEach(function(b){var on=!!encours&&encours.m.id===b.dataset.voix&&(encours.manuel||encours.joue);b.classList.toggle('on',on);b.querySelector('small').textContent=on?(encours.joue?'Couper':'Arrive…'):'Écouter'});
   if(!dlg)return;
   dlg.querySelectorAll('.pc button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.c===choix()))});
@@ -292,5 +300,7 @@ var css='#voixCarte{margin:14px 0;padding:14px;border-radius:18px;background:#16
 '#voixPanneau .pe{width:100%;min-height:48px;margin:0 0 10px;border:1px dashed #ffd21f;border-radius:14px;background:none;color:#ffd21f;font:800 14px Inter,system-ui}'+
 '@media (prefers-reduced-motion:reduce){#voixBulle{transition:none}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-[0,500,1500,3500].forEach(function(t){setTimeout(brancher,t)});
+/* Attendre que les trois modules soient chargés : sinon la carte se dessine sans ses boutons (réseau lent). */
+function demarrer(){[0,500,1500,3500].forEach(function(t){setTimeout(brancher,t)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',demarrer);else demarrer();
 })();

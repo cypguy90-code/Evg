@@ -689,7 +689,7 @@ function admin(){
     act('🏅','Effacer mes badges','Seulement sur ce téléphone',async()=>{ST={};try{localStorage.removeItem(SK)}catch(e){}return 'Badges effacés ✅'},1);
     act('👋','Rejouer l’accueil guidé','Choix du profil au prochain lancement',async()=>{window.evgOnboardReset&&evgOnboardReset();return 'Au prochain lancement ✅'});
     act('🎙️','Vider le cache d’El Patrón','Les voix seront regénérées',async()=>{try{await caches.delete('evg-patron-v1')}catch(e){}return 'Cache vidé ✅'},1);
-    act('🔄','Forcer la mise à jour','Recharge la dernière version de l’appli',async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='evg-patron-v1').map(k=>caches.delete(k)))}catch(e){}location.reload();return ''});
+    act('🔄','Forcer la mise à jour','Recharge la dernière version de l’appli',async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='evg-patron-v1'&&!/^evg-(tecnico|debilo)-voix/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload();return ''});
   }
   if(adminOk)open();
   f.addEventListener('submit',async e=>{e.preventDefault();const v=(f.querySelector('input').value||'').trim().toUpperCase();if((await sha(v))===H_UNL){adminOk=true;open()}else msg('Code incorrect.')});
