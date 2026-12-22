@@ -1,7 +1,8 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`#tab-plan h2,#tab-plan h3{font-size:clamp(22px,7.4vw,34px)!important}
+const css=`html{scroll-padding-top:calc(84px + env(safe-area-inset-top))}
+#tab-plan h2,#tab-plan h3{font-size:clamp(22px,7.4vw,34px)!important}
 .dx-h{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif!important;font-weight:900!important;letter-spacing:1px;color:#fff!important;text-shadow:3px 3px 0 #000,0 0 16px #ff2a8599!important;text-transform:uppercase}
 .bd61t{top:auto!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;transform:translate(-50%,180%)!important;max-width:calc(100vw - 24px)}
 .bd61t.on{transform:translate(-50%,0)!important}
@@ -13,7 +14,7 @@ const css=`#tab-plan h2,#tab-plan h3{font-size:clamp(22px,7.4vw,34px)!important}
 #t58pat,#t55 [id^=t58pat]{flex:none;max-width:44px}
 @media (max-width:350px){#t55 .tx small{font-size:10px!important}.t55h img{width:52px!important;height:52px!important}}
 html,body{overflow-x:hidden;-webkit-text-size-adjust:100%}
-main>.brand{position:sticky!important;top:0;z-index:38;margin:-20px -12px 8px!important;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px!important;background:linear-gradient(180deg,#120a1ef2,#120a1ed9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ff2a8540;box-shadow:0 6px 18px #0008}
+main>.brand{position:sticky!important;top:0;z-index:38;margin:-20px -12px 24px!important;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px!important;background:linear-gradient(180deg,#120a1ef2,#120a1ed9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ff2a8540;box-shadow:0 6px 18px #0008}
 main>.brand .evg-logo{height:46px!important;width:92px!important;max-width:none!important;object-fit:cover!important;object-position:50% 52%;transform:scale(1.15);filter:drop-shadow(0 0 6px #ff2a8580)}
 #navTop{display:none!important}
 #dzHub .fun-intro{padding:10px 16px!important;min-height:0!important}
