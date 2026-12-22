@@ -13,9 +13,9 @@
             function local(n){let v=0;try{v=Number(localStorage.getItem(key+n))||0}catch{}return Math.max(records.get(n)||0,Number.isSafeInteger(v)?v:0)}
             async function send(n){
                 const pts=local(n);
-                if(!connected||!loaded||pts<=best(n)||saving.has(n))return;
+                if(!connected||!loaded||pts<=best(n)||saving.has(n)||autoDenied.has('fuga2'))return;
                 saving.add(n);
-                const ok=await writeShared(ref=>ref.child('arcade/fuga2/'+n).transaction(old=>Math.max(pts,Number(old)||0)));
+                const ok=await writeShared(ref=>ref.child('arcade/fuga2/'+n).transaction(old=>Math.max(pts,Number(old)||0)),'fuga2');
                 saving.delete(n);board();
                 if(ok&&local(n)>pts)send(n);
             }
@@ -1209,10 +1209,10 @@
         }
         async function sendBest(name) {
             const score = personalBest(name);
-            if (!connected || !loaded || sendingScores.has(name) || score <= groupBest(name)) return;
+            if (!connected || !loaded || sendingScores.has(name) || autoDenied.has('sprint1') || score <= groupBest(name)) return;
             sendingScores.add(name);
             const ok = await writeShared(ref => ref.child('arcade/sprint1/' + name)
-                .transaction(old => Math.max(score, Number(old) || 0)));
+                .transaction(old => Math.max(score, Number(old) || 0)), 'sprint1');
             sendingScores.delete(name);
             renderRanks();
             if (ok && personalBest(name) > score) sendBest(name);
@@ -2678,7 +2678,7 @@
             mwEl('mwHint').textContent=bet?'Choisis un autre membre du groupe.':'Un témoin valide pour un autre joueur. Pour ton propre résultat, demande à un ami de le faire.';
             mwEl('mwDialog').showModal();
         }
-        async function mwUpdate(change){
+        async function mwUpdate(change,auto){
             let result;
             const ok=await writeShared(async ref=>{
                 result=await ref.transaction(t=>{
@@ -2686,8 +2686,8 @@
                     if(change(t,t.league)===false)return;
                     return t;
                 },undefined,false);
-            });
-            if(ok&&!result.committed)showToast('Résultat déjà modifié ou verrouillé. Vérifie le classement.');
+            },auto);
+            if(ok&&!result.committed&&!auto)showToast('Résultat déjà modifié ou verrouillé. Vérifie le classement.');
             return ok&&result.committed;
         }
         async function mwSubmit(remove=false){
@@ -2801,7 +2801,21 @@
             finally{window.vzFlushing=false;statusSync();if(n)showToast('📶 De retour en ligne : '+n+(n>1?' actions envoyées.':' action envoyée.'))}
         }
         // Création à la première action seulement. Deux téléphones peuvent arriver ensemble.
-        async function writeShared(action) {
+        // auto = envoi de fond (score, présence…) : il échoue sans message, et n'insiste pas si Firebase refuse.
+        const autoDenied = new Set();
+        const refused = e => /permission.?denied/i.test(String(e?.code || '') + ' ' + String(e?.message || ''));
+        // « set » / « maxretry » : deux envois se sont croisés, rien n'est parti, on peut recommencer sans doublon.
+        async function sendShared(action) {
+            for (let n = 0; ; n++) {
+                try { return await action(db); }
+                catch (e) {
+                    if (n >= 5 || !['set', 'maxretry'].includes(e?.message)) throw e;
+                    await new Promise(r => setTimeout(r, 120 * (n + 1) + Math.random() * 120));
+                }
+            }
+        }
+        async function writeShared(action, auto) {
+            if (auto && (!loaded || !connected || !db || autoDenied.has(auto))) return false;
             if (!loaded || !connected || !db) {
                 if (!window.firebase || String(failure).startsWith('🔴')) {
                     showToast('Connexion requise. Réessaie quand la synchro est verte.');
@@ -2814,7 +2828,7 @@
                 });
             }
             pending++;
-            failure = '';
+            if (!auto) failure = '';
             statusSync();
             try {
                 if (seed) {
@@ -2822,13 +2836,17 @@
                     await initializing;
                     seed = null;
                 }
-                await action(db);
+                await sendShared(action);
                 return true;
             } catch (e) {
                 initializing = null;
-                failure = '🔴 Écriture refusée';
                 console.error(e);
-                showToast('Modification non enregistrée. Vérifie les droits Firebase.');
+                const no = refused(e);
+                if (auto) { if (no) autoDenied.add(auto); return false; }
+                if (no) failure = '🔴 Écriture refusée';
+                showToast(no ? 'Firebase a refusé cette modification. Préviens Cyprien.'
+                    : e?.message === 'disconnect' ? '📵 Réseau coupé pendant l’envoi. Vérifie, puis recommence si besoin.'
+                    : 'Modification non enregistrée. Réessaie.');
                 return false;
             } finally {
                 pending--;
