@@ -586,13 +586,14 @@ function soiree(){
   const plT=setInterval(()=>{if(!m.isConnected)return clearInterval(plT);pl.textContent=R(PL);upTp()},9000);
   B('🎁','Surprise !','#58fff2,#8b3dff',()=>{fx('surprise',.3);const f=R([drink,reflex,rogerGame,()=>{bb();upTp()},()=>{sbPlay(R(SB).file)},()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()}]);f()},1);
   document.body.appendChild(m);
+  try{window.evgSR&&evgSR(m)}catch(e){console.error(e)} /* V100 : onglets et jeux, fichier soiree-v100 */
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}catch(e){}
   setTimeout(()=>fx('soiree',.8),400);
   m.querySelector('.x').addEventListener('click',()=>{m.remove();try{wl&&wl.release()}catch(e){}wl=null});
 }
 window.evgSoiree=soiree;
 function hookSoireeGo(){
-  const mm=document.querySelector('#more .vzMMain');if(mm&&!document.getElementById('sr66Go')){const b=document.createElement('button');b.type='button';b.id='sr66Go';b.innerHTML='<i>🔥</i><span><b>MODE SOIRÉE</b><small>Gros boutons, gages, Bleu Bite : pose le téléphone sur la table</small></span>';b.addEventListener('click',()=>{try{document.getElementById('more').close()}catch(e){}setTimeout(soiree,60)});mm.insertBefore(b,mm.firstChild)}
+  const mm=document.querySelector('#more .vzMMain');if(mm&&!document.getElementById('sr66Go')){const b=document.createElement('button');b.type='button';b.id='sr66Go';b.innerHTML='<i>🔥</i><span><b>MODE SOIRÉE</b><small>Jeux à boire, chronos, tests de sobriété</small></span>';b.addEventListener('click',()=>{try{document.getElementById('more').close()}catch(e){}setTimeout(soiree,60)});mm.insertBefore(b,mm.firstChild)}
 }
 setInterval(()=>{try{hookSoireeGo()}catch(e){}},2000);
 function hookSoiree(){const t=$('#q52Soir');if(t&&!t.__61){t.__61=1;t.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();soiree()},true)}}
