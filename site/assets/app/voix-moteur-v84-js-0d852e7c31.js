@@ -75,6 +75,8 @@ function fini(x){
   if(x.url){var u=x.url;setTimeout(function(){URL.revokeObjectURL(u)},1000)}
   cacherBulle();maj();setTimeout(suivant,400);
 }
+/* Une voix automatique encore en préparation est invisible : un toucher ne doit pas la « couper ». */
+function entendu(){return !!encours&&(encours.manuel||encours.joue)}
 function couper(){var x=encours;if(!x)return;x.stop=true;try{au.pause()}catch(e){}fini(x)}
 async function suivant(){
   if(encours||!file.length)return;
@@ -184,7 +186,7 @@ function carte(){
   ordre.forEach(function(id){var m=mods[id];if(!m)return;
     var b=el('button','vb');b.type='button';b.dataset.voix=id;couleurs(b,m);b.append(el('i',null,m.icone),el('b',null,m.nom),el('small',null,'Écouter'));
     b.setAttribute('aria-label','Écouter '+m.nom);
-    b.onclick=function(e){e.stopPropagation();if(encours&&encours.m===m){file=[];couper();return}auHasard(m)};gr.append(b)});
+    b.onclick=function(e){e.stopPropagation();if(entendu()&&encours.m===m){file=[];couper();return}auHasard(m)};gr.append(b)});
   c.append(h,gr);
   var ancre=document.querySelector('#tab-qg .vzFiles');
   if(ancre)ancre.parentNode.insertBefore(c,ancre.nextSibling);else qg.appendChild(c);
@@ -218,7 +220,7 @@ function liste(){
   if(m.id==='patron'&&window.vzPatron){var e=el('button','pe','✍️ Lui faire dire ton propre texte');e.type='button';e.onclick=function(){dlg.close();window.vzPatron()};box.append(e)}
   visibles(m).forEach(function(r){
     var b=el('button','pp');b.type='button';b._r=r;b.append(el('i',null,'▶'),el('span',null,insec(r.t)));
-    b.onclick=function(){if(encours&&encours.r===r){file=[];couper();return}info('');ajouter(m,r,true)};box.append(b)});
+    b.onclick=function(){if(entendu()&&encours.r===r){file=[];couper();return}info('');ajouter(m,r,true)};box.append(b)});
 }
 function maj(){
   var c=document.getElementById('voixCarte');
