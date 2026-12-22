@@ -333,6 +333,20 @@ function prend(kind){
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 /* Affichage seulement : pas de « ! » seul en début de ligne. */
 function insec(t){return t.replace(/ ([!?:;])/g,'\u00a0$1')}
+/* Visages : t = tête ronde (bulle, boutons, onglets), p = portraits du menu, un décor différent à chaque ouverture. Sans image, l'emoji reste. */
+var VISAGES={
+  patron:{t:'pj-patron-tete-v108',p:['pj-patron-v71']},
+  tecnico:{t:'pj-tecnico-tete-v108',p:['pj-tecnico-v108']},
+  debilo:{t:'pj-debilo-tete-v108',p:['pj-debilo-v108','pj-debilo-miami-v108']}
+};
+function visage(e,m){
+  var v=VISAGES[m.id];e.className=v?'vis':'';e.textContent=v?'':m.icone;e.style.backgroundImage=v?'url(/assets/'+v.t+'.webp)':'';return e;
+}
+function portrait(m){
+  var v=VISAGES[m.id];if(!v)return '';
+  var d=el('div','pf'),i=el('img'),t=el('div');v.n=(v.n||0)+1;i.src='/assets/'+v.p[(v.n-1)%v.p.length]+'.webp';i.alt=m.nom;i.width=120;i.height=160;
+  t.append(el('b',null,m.nom),el('span',null,m.titre));d.append(i,t);return d;
+}
 function couleurs(e,m){e.style.setProperty('--c1',m.c1);e.style.setProperty('--c2',m.c2)}
 /* Coupe un texte en sous-titres courts, sans perdre un caractère. */
 function morceaux(t){
@@ -361,7 +375,7 @@ function montrer(x,etat){
   }
   affiche=x;
   couleurs(bulle,x.m);bulle.dataset.etat=etat;
-  bulle.querySelector('i').textContent=x.m.icone;bulle.querySelector('u').textContent=x.m.nom;
+  visage(bulle.querySelector('i'),x.m);bulle.querySelector('u').textContent=x.m.nom;
   x.bouts=etat==='joue'?morceaux(x.r.t):null;
   soustitre(etat==='charge'?'S\'éclaircit la voix…':etat==='toucher'?'Touche ici pour l\'écouter':x.bouts[0]);
   if(!x.masque)bulle.classList.add('on');
@@ -401,7 +415,7 @@ function carte(){
   var tout=el('button','vt','Ouvrir le menu');tout.type='button';tout.onclick=function(){ouvrir()};h.append(tout);
   var gr=el('div','vg');
   ordre.forEach(function(id){var m=mods[id];if(!m)return;
-    var b=el('button','vb');b.type='button';b.dataset.voix=id;couleurs(b,m);b.append(el('i',null,m.icone),el('b',null,m.nom),el('small',null,'Écouter'));
+    var b=el('button','vb');b.type='button';b.dataset.voix=id;couleurs(b,m);b.append(visage(el('i'),m),el('b',null,m.nom),el('small',null,'Écouter'));
     b.setAttribute('aria-label','Écouter '+m.nom);
     b.onclick=function(e){e.stopPropagation();if(entendu()&&encours.m===m){file=[];couper();return}auHasard(m)};gr.append(b)});
   var cv=el('button','vc','💬 Les faire discuter');cv.type='button';
@@ -458,7 +472,7 @@ function ouvrir(id){
     dlg.querySelector('.px').onclick=function(){dlg.close()};
     dlg.addEventListener('click',function(e){e.stopPropagation();if(e.target===dlg)dlg.close()});
     dlg.addEventListener('close',function(){if(encours&&encours.manuel){file=[];couper()}});
-    ordre.forEach(function(i){var b=el('button');b.append(el('i',null,mods[i].icone),el('span',null,mods[i].nom));b.type='button';b.dataset.o=i;b.setAttribute('role','tab');couleurs(b,mods[i]);b.onclick=function(){onglet=i;info('');liste();maj()};dlg.querySelector('.po').append(b)});
+    ordre.forEach(function(i){var b=el('button');b.append(visage(el('i'),mods[i]),el('span',null,mods[i].nom));b.type='button';b.dataset.o=i;b.setAttribute('role','tab');couleurs(b,mods[i]);b.onclick=function(){onglet=i;info('');liste();maj()};dlg.querySelector('.po').append(b)});
     /* Réglage « qui commente », replié en bas du menu, commun aux trois voix. */
     commente=el('details','pt pq');commente.append(resume('⚙️','Qui commente pendant le jeu ?',''),el('div','pc'));
     [['tous','🎲 Les trois']].concat(ordre.map(function(i){return [i,mods[i].icone+' '+mods[i].nom]}),[['off','🔇 Personne']]).forEach(function(c){
@@ -500,7 +514,7 @@ function echanges(box,cle,ic,nom,D){
 }
 function liste(){
   var m=mods[onglet],box=dlg.querySelector('.pr');box.textContent='';box.scrollTop=0;couleurs(box,m);
-  box.append(parleur(m),el('p','pg','Ses répliques'));
+  box.append(portrait(m),parleur(m),el('p','pg','Ses répliques'));
   THEMES.forEach(function(t){
     var L=theme(m,t);if(!L.length)return;
     var d=el('details','pt'),k=m.id+t[0],c=el('div','pd');d.dataset.t=t[0];d.append(resume(t[1],t[2],String(L.length)),c);
@@ -707,6 +721,7 @@ var css='#voixCarte{margin:14px 0;padding:14px;border-radius:18px;background:#16
 '#voixCarte .vt{min-height:44px;padding:0 0 0 8px;border:0;background:none;color:#ffd166;font:800 13px Inter,system-ui;text-align:right}'+
 '#voixCarte .vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}'+
 '#voixCarte .vb{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:104px;padding:12px 4px;border:2px solid var(--c1);border-radius:16px;background:var(--c2);color:#fff}'+
+'#voixBulle i.vis,#voixCarte .vb i.vis,#voixPanneau .po i.vis{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--c1);background:center/cover;box-sizing:border-box}#voixPanneau .po i.vis{width:36px;height:36px}#voixPanneau .pf{display:flex;align-items:center;gap:14px;margin:0 0 14px}#voixPanneau .pf img{flex:none;width:120px;height:160px;object-fit:cover;border:2px solid var(--c1);border-radius:14px}#voixPanneau .pf b{display:block;font:900 20px/1.2 Inter,system-ui}#voixPanneau .pf span{display:block;margin-top:4px;font:600 14px/1.4 Inter,system-ui;opacity:.85}.voix3d #voixBulle i.vis{width:34px;height:34px}'+
 '#voixCarte .vb i{font-style:normal;font-size:30px;line-height:1.1}#voixCarte .vb b{font:900 14px/1.2 Inter,system-ui}#voixCarte .vb small{font:700 12px Inter,system-ui;opacity:.85}'+
 '#voixCarte .vc{width:100%;min-height:48px;margin-top:8px;border:1px solid #ffffff2e;border-radius:14px;background:#ffffff0d;color:#fff;font:800 14px Inter,system-ui}#voixCarte .vc.on{background:#fff;color:#140a20}'+
 '#voixPanneau .pli{display:block;margin-top:4px}#voixPanneau .pti{display:block;margin-bottom:6px;font-size:15px}#voixPanneau .pli.dit{border-radius:4px;background:#0007;box-shadow:0 0 0 5px #0007}'+
