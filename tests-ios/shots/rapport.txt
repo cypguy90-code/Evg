@@ -1,0 +1,52 @@
+iPhone SE | 1-alerte | largeur 320/320 | 
+iPhone SE | 2-video | largeur 320/320 | 
+iPhone SE | 3-qg | largeur 320/320 | 
+iPhone SE | 4-plan | largeur 320/320 | ,,,vzCard
+iPhone SE | 4-challenges | largeur 320/320 | 
+iPhone SE | 4-places | largeur 320/320 | 
+iPhone SE | 5-soiree | largeur 320/320 | 
+iPhone SE | 5-bleu | largeur 320/320 | 
+iPhone SE | 5-profil | largeur 320/320 | 
+iPhone SE | 6-minijeu | largeur 320/320 | 
+iPhone SE | 7-fuga3d | largeur 320/320 | 
+iPhone SE | 8-vicezaragoza | largeur 320/320 | 
+iPhone SE | erreurs JS : aucune
+iPhone 13 | 1-alerte | largeur 390/390 | 
+iPhone 13 | 2-video | largeur 390/390 | 
+iPhone 13 | 3-qg | largeur 390/390 | 
+iPhone 13 | 4-plan | largeur 390/390 | ,,vzCard,
+iPhone 13 | 4-challenges | largeur 390/390 | 
+iPhone 13 | 4-places | largeur 390/390 | 
+iPhone 13 | 5-soiree | largeur 390/390 | 
+iPhone 13 | 5-bleu | largeur 390/390 | 
+iPhone 13 | 5-profil | largeur 390/390 | 
+iPhone 13 | 6-minijeu | largeur 390/390 | 
+iPhone 13 | 7-fuga3d | largeur 390/390 | 
+iPhone 13 | 8-vicezaragoza | largeur 390/390 | 
+iPhone 13 | erreurs JS : aucune
+iPhone 15 Pro Max | 1-alerte | largeur 430/430 | 
+iPhone 15 Pro Max | 2-video | largeur 430/430 | 
+iPhone 15 Pro Max | 3-qg | largeur 430/430 | 
+iPhone 15 Pro Max | 4-plan | largeur 430/430 | ,,vzCard,
+iPhone 15 Pro Max | 4-challenges | largeur 430/430 | 
+iPhone 15 Pro Max | 4-places | largeur 430/430 | 
+iPhone 15 Pro Max | 5-soiree | largeur 430/430 | 
+iPhone 15 Pro Max | 5-bleu | largeur 430/430 | 
+iPhone 15 Pro Max | 5-profil | largeur 430/430 | 
+iPhone 15 Pro Max | 6-minijeu | largeur 430/430 | 
+iPhone 15 Pro Max | 7-fuga3d | largeur 430/430 | 
+iPhone 15 Pro Max | 8-vicezaragoza | largeur 430/430 | 
+iPhone 15 Pro Max | erreurs JS : aucune
+iPhone 13 landscape | 1-alerte | largeur 750/750 | 
+iPhone 13 landscape | 2-video | largeur 750/750 | 
+iPhone 13 landscape | 3-qg | largeur 750/750 | 
+iPhone 13 landscape | 4-plan | largeur 750/750 | vzCard,,,
+iPhone 13 landscape | 4-challenges | largeur 750/750 | 
+iPhone 13 landscape | 4-places | largeur 750/750 | 
+iPhone 13 landscape | 5-soiree | largeur 750/750 | 
+iPhone 13 landscape | 5-bleu | largeur 750/750 | 
+iPhone 13 landscape | 5-profil | largeur 750/750 | 
+iPhone 13 landscape | 6-minijeu | largeur 750/750 | 
+iPhone 13 landscape | 7-fuga3d | largeur 750/750 | 
+iPhone 13 landscape | 8-vicezaragoza | largeur 750/750 | 
+iPhone 13 landscape | erreurs JS : aucune
