@@ -18,7 +18,9 @@ var DEFIS=[
   {id:'p9',pts:150,icon:'🧾',t:'Faire signer une serviette « Viva Thomas » par 5 inconnus'},
   {id:'p10',pts:100,icon:'🚕',t:'Photo pyramide humaine (au moins 4 personnes)'},
   {id:'p11',pts:200,icon:'💍',t:'Une inconnue donne un conseil de mariage à Thomas (photo avec elle)'},
-  {id:'p12',pts:150,icon:'🌅',t:'Le groupe au lever du soleil, encore debout'}
+  {id:'p12',pts:150,icon:'🌅',t:'Le groupe au lever du soleil, encore debout'},
+  {id:'p13',pts:150,icon:'🎾',t:'Thomas en pleine pose « revers de Federer », avec un objet qui n’est pas une raquette'},
+  {id:'p14',pts:200,icon:'😱',t:'Thomas souriant à côté d’une pancarte « Allez Djokovic »'}
 ];
 var byId={};DEFIS.forEach(function(d){byId[d.id]=d});
 function crew(n){return (g('PARTICIPANTS')||[]).indexOf(n)>=0}
@@ -101,7 +103,7 @@ async function vote(cid,mid,val){
   var name=me();if(!crew(name))return toast('Choisis ton profil d’abord.');
   var up=g('mwUpdate');if(!up)return;
   var ok=await up(function(t,l){var e=l.phd&&l.phd[cid]&&l.phd[cid][mid];if(!e||e.who===name)return false;e.v=e.v||{};if(e.v[name]===val)delete e.v[name];else e.v[name]=val});
-  if(ok){var e=entries().filter(function(x){return x.mid===mid})[0];if(e&&tally(e).ok)toast('🎉 Défi validé pour '+e.who+' !');}
+  if(ok){var e=entries().filter(function(x){return x.mid===mid})[0];if(e&&tally(e).ok){toast('🎉 Défi validé pour '+e.who+' !');if(val&&window.evgPassed)evgPassed()}}
 }
 async function del(cid,mid){
   if(!confirm('Retirer cette photo du défi ?'))return;

@@ -1291,7 +1291,9 @@
             'Astuce chargement : « Bleu métal, bleu bite ! » débloque un respect instantané.',
             'Astuce chargement : En Espagne, les tapas arrivent souvent avant la fin du verre.',
             'Astuce chargement : Le podium du karting se gagne au freinage, pas dans les murs.',
-            'Astuce chargement : Vérifie toujours le mot COOL dans ALCOOL avant la tournée générale.'
+            'Astuce chargement : Vérifie toujours le mot COOL dans ALCOOL avant la tournée générale.',
+            'Astuce chargement : Federer n’est pas invité au mariage. Il coûte trop cher.',
+            'Astuce chargement : Ne prononce jamais « Djokovic » à moins de 10 mètres de Thomas.'
         ];
         let gtaTipIdx = 0;
 
@@ -1397,7 +1399,7 @@
             if(won){title.textContent='Mission accomplie'; title.className='gta-logo-text text-vice-gold text-3xl';}
             const result=won?'Thomas est à l’heure. Les alliances aussi.':byPolice?'La Policía a trouvé le cortège.':'Le constat va finir dans le diaporama du mariage.';
             sub.textContent=driver+' • '+result+' '+g.score+' pts • '+Math.floor(g.elapsed)+' s • combo ×'+g.peak+(record?' • Nouveau record !':'');
-            radio.cue(!won?'death':record?'record':'win');
+            if(won)evgPassed();else radio.cue('death');
         }
 
         function startThomasDodgeGame() {
@@ -1758,6 +1760,7 @@
         // 2B. SOUNDBOARD, MP3, SIRÈNE
         // ==========================================
         const SOUNDBOARD_ITEMS = [
+{"id":"bambino","label":"OSS 117 : Bambino","file":"oss117-bambino.mp3","cat":"culte"},{"id":"empire","label":"OSS 117 : À notre empire colonial","file":"oss117-empire-colonial.mp3","cat":"culte"},{"id":"fermerossa","label":"OSS 117 : Mais il va la fermer","file":"oss117-fermer-sa-gueule.mp3","cat":"clash"},{"id":"tonpasse","label":"Tenue de soirée : On l’connaît ton passé","file":"tenue-de-soiree-ton-passe.mp3","cat":"clash"},{"id":"tenuejvais","label":"Tenue de soirée : J’vais t’…","file":"tenue-de-soiree-jvais.mp3","cat":"clash"},{"id":"menfin","label":"Tenue de soirée : M’enfin","file":"tenue-de-soiree-menfin.mp3","cat":"culte"},{"id":"viensboire","label":"Viens boire un p’tit coup","file":"viens-boire-un-ptit-coup.mp3","cat":"alcool"},{"id":"jaimeboire","label":"J’aime bien boire","file":"jaime-bien-boire.mp3","cat":"alcool"},
 {"id": "aqua", "label": "Aquapute", "file": "aquapute.mp3", "cat": "culte"},
 {"id": "monsieur", "label": "C’est moi, je suis un monsieur", "file": "cest-moi-je-suis-un-monsieur.mp3", "cat": "culte"},
 {"id": "melange", "label": "Et je mélange · Kaaris", "file": "et-je-melange-kaaris.mp3", "cat": "culte"},
@@ -2050,7 +2053,28 @@
         }
         let sharedFace='';
         // Extraits fournis avec cette édition. Un seul canal de répliques par appareil.
-        const samples={"fumer": "assets/mais-vous-fumez-monsieur.mp3", "sardines": "assets/les-sardines.mp3", "ahshit": "assets/y2mate_OQnyD9i.mp3", "jacquouille": "assets/jacquouille-la-fripouille.mp3", "mbappe": "assets/mbappe-le-football-il-a-change.mp3", "outusors": "assets/francois-damiens-ou-tu-sors-ou-je-te-sors.mp3", "gtasan": "assets/gta-san-andreas-abertura-oficial.mp3", "benvoyons": "assets/_ben-voyons_-eric-zemmour.mp3", "policia": "assets/sirene-da-policia-militar.mp3", "gta6wasted": "assets/gta-6-wasted-sound.mp3", "merdasse": "assets/les-visiteurs-la-merdasse.mp3", "alcoolcool": "assets/lalcool-cest-pas-cool.mp3", "siuuuu": "assets/suuuuuuuuuuuuu.mp3", "maladetoi": "assets/tes_malade_toi.mp3", "messi": "assets/gol-messi-vs-getafe-narrat-per-puyal-full-hd-1080p-audiotrimmer.mp3", "cestbizarre": "assets/zemmour-cest-bizzare.mp3", "riredamiens": "assets/francois-damiens-rire-real.mp3", "prejent": "assets/mathieu-mateya-prejent.mp3", "macron": "assets/for-sure-macron.mp3", "terminebonsoir": "assets/termine-bonsoir-francois-damiens.mp3", "vendredibleu": "assets/vendredi-apres-midi-bleu-chicandier.mp3", "poulardes": "assets/les-visiteurs-ou-sont-les-poulardes.mp3", "ohbizarre": "assets/zemmour-oh-comme-cest-bizarre.mp3", "toctoc": "assets/toc-toc-on-frappe-a-ma-porte.mp3", "paszinedine": "assets/pas_ca_zinedine_ok.mp3", "couscous": "assets/couscous-merguez.mp3", "branlette": "assets/je-propose-une-branlette-collective.mp3", "gtavdeath": "assets/gta-v-death-sound-effect-102.mp3", "perpignan": "assets/perpignan-saint-germain.mp3", "nulgermin": "assets/nul-nul-germain.mp3", "zizi": "assets/tu-veux-mon-zizi_jwdSTZd.mp3", "patrick": "assets/sans-titre_rXyNcXc.mp3", "leboeuf": "assets/salut-cest-frank-leboeuf-complet.mp3", "bismillah": "assets/bismillah-le-soir.mp3", "courir": "assets/je-vais-te-faire-courrir-pd.mp3", "fermephys": "assets/ferme-la-physiquement.mp3", "fermegitan": "assets/ferme-ta-geule-gitan.mp3", "tagueule": "assets/ta-gueule_6iavH8Q.mp3", "henninul": "assets/henni-tes-nul_jb1Jn8Z.mp3", "romanos": "assets/dehors-les-romanos.mp3", "moigitan": "assets/moi-gitantech_c0eRdQf.mp3", "germany": "assets/germany-march.mp3", "aqua": "assets/aquapute.mp3", "monsieur": "assets/cest-moi-je-suis-un-monsieur.mp3", "melange": "assets/et-je-melange-kaaris.mp3", "pasbien": "assets/francois-damiens-pas-bien-mr.mp3", "hydro": "assets/hydropute.mp3", "casse": "assets/il-nous-casse-les-couilles.mp3", "octoalk": "assets/octopute-alkpote.mp3", "octo": "assets/octopute.mp3", "presente": "assets/presentez-vous.mp3", "vald": "assets/pute-pute-vald-alkapote.mp3", "refgitan": "assets/ref-gitan.mp3", "malentendu": "assets/sur-un-malentendu-ca-peut-marcher.mp3", "dalle": "assets/ta-la-dalle-et-ta-envie-de-ken.mp3", "tchoin": "assets/tchoin-tchoin-tchoin.mp3", "un-deux-trois": "assets/83d2e7bf820428591c22.mp3", "eddy": "assets/7ba6aa4cf3330d4a1d6c.mp3", "risitas": "assets/2df5e526f11b9c7eaea9.mp3", "finkielkraut": "assets/38ac7a597afe93e6fc81.mp3", "kaaris": "assets/03078ec69b38dbbf83fe.mp3", "zemmour": "assets/0c388593af0a919a2b50.mp3", "republique": "assets/aabe0962b17f7da392a7.mp3", "papacito": "assets/ceed2a2d219e34794f4c.mp3", "kylianfoot": "assets/kylian-foot.mp3", "kyliancentral": "assets/kylian-central.mp3", "zemaioli": "assets/zemmour-aioli.mp3", "zembenvoyons": "assets/zemmour-benvoyons.mp3", "zemunechose": "assets/zemmour-unechose.mp3"};
+        const samples={"mission": "assets/mission-passed.mp3", "bambino": "assets/oss117-bambino.mp3", "empire": "assets/oss117-empire-colonial.mp3", "fermerossa": "assets/oss117-fermer-sa-gueule.mp3", "tonpasse": "assets/tenue-de-soiree-ton-passe.mp3", "tenuejvais": "assets/tenue-de-soiree-jvais.mp3", "menfin": "assets/tenue-de-soiree-menfin.mp3", "viensboire": "assets/viens-boire-un-ptit-coup.mp3", "jaimeboire": "assets/jaime-bien-boire.mp3", "fumer": "assets/mais-vous-fumez-monsieur.mp3", "sardines": "assets/les-sardines.mp3", "ahshit": "assets/y2mate_OQnyD9i.mp3", "jacquouille": "assets/jacquouille-la-fripouille.mp3", "mbappe": "assets/mbappe-le-football-il-a-change.mp3", "outusors": "assets/francois-damiens-ou-tu-sors-ou-je-te-sors.mp3", "gtasan": "assets/gta-san-andreas-abertura-oficial.mp3", "benvoyons": "assets/_ben-voyons_-eric-zemmour.mp3", "policia": "assets/sirene-da-policia-militar.mp3", "gta6wasted": "assets/gta-6-wasted-sound.mp3", "merdasse": "assets/les-visiteurs-la-merdasse.mp3", "alcoolcool": "assets/lalcool-cest-pas-cool.mp3", "siuuuu": "assets/suuuuuuuuuuuuu.mp3", "maladetoi": "assets/tes_malade_toi.mp3", "messi": "assets/gol-messi-vs-getafe-narrat-per-puyal-full-hd-1080p-audiotrimmer.mp3", "cestbizarre": "assets/zemmour-cest-bizzare.mp3", "riredamiens": "assets/francois-damiens-rire-real.mp3", "prejent": "assets/mathieu-mateya-prejent.mp3", "macron": "assets/for-sure-macron.mp3", "terminebonsoir": "assets/termine-bonsoir-francois-damiens.mp3", "vendredibleu": "assets/vendredi-apres-midi-bleu-chicandier.mp3", "poulardes": "assets/les-visiteurs-ou-sont-les-poulardes.mp3", "ohbizarre": "assets/zemmour-oh-comme-cest-bizarre.mp3", "toctoc": "assets/toc-toc-on-frappe-a-ma-porte.mp3", "paszinedine": "assets/pas_ca_zinedine_ok.mp3", "couscous": "assets/couscous-merguez.mp3", "branlette": "assets/je-propose-une-branlette-collective.mp3", "gtavdeath": "assets/gta-v-death-sound-effect-102.mp3", "perpignan": "assets/perpignan-saint-germain.mp3", "nulgermin": "assets/nul-nul-germain.mp3", "zizi": "assets/tu-veux-mon-zizi_jwdSTZd.mp3", "patrick": "assets/sans-titre_rXyNcXc.mp3", "leboeuf": "assets/salut-cest-frank-leboeuf-complet.mp3", "bismillah": "assets/bismillah-le-soir.mp3", "courir": "assets/je-vais-te-faire-courrir-pd.mp3", "fermephys": "assets/ferme-la-physiquement.mp3", "fermegitan": "assets/ferme-ta-geule-gitan.mp3", "tagueule": "assets/ta-gueule_6iavH8Q.mp3", "henninul": "assets/henni-tes-nul_jb1Jn8Z.mp3", "romanos": "assets/dehors-les-romanos.mp3", "moigitan": "assets/moi-gitantech_c0eRdQf.mp3", "germany": "assets/germany-march.mp3", "aqua": "assets/aquapute.mp3", "monsieur": "assets/cest-moi-je-suis-un-monsieur.mp3", "melange": "assets/et-je-melange-kaaris.mp3", "pasbien": "assets/francois-damiens-pas-bien-mr.mp3", "hydro": "assets/hydropute.mp3", "casse": "assets/il-nous-casse-les-couilles.mp3", "octoalk": "assets/octopute-alkpote.mp3", "octo": "assets/octopute.mp3", "presente": "assets/presentez-vous.mp3", "vald": "assets/pute-pute-vald-alkapote.mp3", "refgitan": "assets/ref-gitan.mp3", "malentendu": "assets/sur-un-malentendu-ca-peut-marcher.mp3", "dalle": "assets/ta-la-dalle-et-ta-envie-de-ken.mp3", "tchoin": "assets/tchoin-tchoin-tchoin.mp3", "un-deux-trois": "assets/83d2e7bf820428591c22.mp3", "eddy": "assets/7ba6aa4cf3330d4a1d6c.mp3", "risitas": "assets/2df5e526f11b9c7eaea9.mp3", "finkielkraut": "assets/38ac7a597afe93e6fc81.mp3", "kaaris": "assets/03078ec69b38dbbf83fe.mp3", "zemmour": "assets/0c388593af0a919a2b50.mp3", "republique": "assets/aabe0962b17f7da392a7.mp3", "papacito": "assets/ceed2a2d219e34794f4c.mp3", "kylianfoot": "assets/kylian-foot.mp3", "kyliancentral": "assets/kylian-central.mp3", "zemaioli": "assets/zemmour-aioli.mp3", "zembenvoyons": "assets/zemmour-benvoyons.mp3", "zemunechose": "assets/zemmour-unechose.mp3"};
+        let lastAud=null;
+        const audOn=()=>!!(lastAud&&!lastAud.paused&&!lastAud.ended);
+        // Un seul son à la fois : lancer un fichier audio coupe le précédent.
+        (()=>{
+            const play=HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play=function(){
+                if(this instanceof HTMLAudioElement&&!this.muted){
+                    if(lastAud!==this&&audOn())lastAud.pause();
+                    lastAud=this;
+                    try{radio.stop()}catch{}
+                }
+                return play.apply(this,arguments);
+            };
+        })();
+        // « Mission Passed » de GTA à chaque réussite, au plus une fois toutes les 5 s.
+        let passedAt=0;
+        window.evgPassed=()=>{
+            try{if(tree?.league?.fun?.cfg?.mute)return}catch{}
+            if(Date.now()-passedAt<5000)return;
+            if(radio.cue('passed',true))passedAt=Date.now();
+        };
         const radio=(()=>{
             const decoded=new Map(),recent=new Map();
             let ctx,active=null,seq=0,intro=true,enabled=true,started=false;
@@ -2076,19 +2100,19 @@
                 return cue(event,false,true);
             }
             const pools={
-              crew:['prejent','monsieur'],rollcall:['presente'],dossier:['toctoc','jacquouille'],
-              food:['dalle','poulardes','couscous'],party:['tchoin','kyliancentral','sardines','patrick'],
+              crew:['prejent','monsieur','empire'],rollcall:['presente'],dossier:['toctoc','jacquouille','tonpasse'],
+              food:['dalle','poulardes','couscous'],party:['tchoin','kyliancentral','sardines','patrick','bambino','viensboire'],
               wheel:['melange'],bets:['malentendu','zembenvoyons','ohbizarre'],prediction:['cestbizarre','malentendu'],
-              yes:['macron','prejent'],no:['pasbien','paszinedine'],proof:['zemmour','zemunechose','riredamiens','monsieur'],
-              cost:['maladetoi','fumer'],receipt:['benvoyons','zembenvoyons','ohbizarre'],bounty:['outusors','courir'],
-              drinks:['alcoolcool','kyliancentral','sardines'],blue:['bleubite','vendredibleu'],passed:['mission','siuuuu'],
-              guilty:['pasbien','zemaioli','outusors'],innocent:['monsieur','macron'],forbidden:['tagueule','fermephys','casse'],
-              lost:['henninul','nulgermin','paszinedine'],scoreboard:['perpignan','kylianfoot','messi','siuuuu'],
+              yes:['macron','prejent'],no:['pasbien','paszinedine','menfin'],proof:['zemmour','zemunechose','riredamiens','monsieur'],
+              cost:['maladetoi','fumer','menfin'],receipt:['benvoyons','zembenvoyons','ohbizarre'],bounty:['outusors','courir'],
+              drinks:['alcoolcool','kyliancentral','sardines','viensboire','jaimeboire'],blue:['bleubite','vendredibleu'],passed:['mission'],
+              guilty:['pasbien','zemaioli','outusors'],innocent:['monsieur','macron'],forbidden:['tagueule','fermephys','casse','fermerossa'],
+              lost:['henninul','nulgermin','paszinedine','menfin'],scoreboard:['perpignan','kylianfoot','messi','siuuuu'],
               chaos:['aqua','hydro','octo','octoalk','vald','refgitan','moigitan','fermegitan','romanos','branlette','zizi'],
               squad:['germany','bismillah'],road:['leboeuf','gtasan'],fail:['gtavdeath','merdasse'],
-              night:['tchoin','kyliancentral','bismillah'],plans:['malentendu','toctoc'],budget:['benvoyons','zembenvoyons','ohbizarre'],
-              laughs:['riredamiens','zemaioli','risitas','kyliancentral'],games:['melange'],verdict:['republique','zemunechose','eddy','zemmour'],
-              silence:['finkielkraut','tagueule'],roast:['papacito','kaaris','casse']
+              night:['tchoin','kyliancentral','bismillah','bambino'],plans:['malentendu','toctoc'],budget:['benvoyons','zembenvoyons','ohbizarre'],
+              laughs:['riredamiens','zemaioli','risitas','kyliancentral','empire','bambino'],games:['melange'],verdict:['republique','zemunechose','eddy','zemmour'],
+              silence:['finkielkraut','tagueule','fermerossa'],roast:['papacito','kaaris','casse','tenuejvais','tonpasse']
             };
             const turns=new Map();
             const events={
@@ -2102,14 +2126,14 @@
                 receipt:['benvoyons',.84,.77], proof:['riredamiens',2.38,.67],
                 bounty:['outusors',3.8,.7], posted:['toctoc',2.34,.6,.51],
                 home:['ahshit',3.3,.77],death:['gta6wasted',5.85,.78],police:['policia',2.52,.38],
-                win:['siuuuu',1.65,.67],record:['messi',3.5,.62],turbo:['siuuuu',1.65,.52],
-                beer:['alcoolcool',2.08,.72],bottle:['fumer',1.42,.8],pills:['maladetoi',1.85,.8],
+                win:['mission',4.4,.75],record:['messi',3.5,.62],turbo:['siuuuu',1.65,.52],
+                beer:['jaimeboire',1.2,.8],bottle:['fumer',1.42,.8],pills:['maladetoi',1.85,.8],
                 dress:['riredamiens',2.45,.65],ring:['benvoyons',.84,.85],cake:['merdasse',2.1,.67],
                 duck:['cestbizarre',2.07,.75],slipper:['maladetoi',1.85,.8],kebab:['merdasse',2.08,.62],
                 ball:['mbappe',1.18,.74],striker:['mbappe',1.18,.74],crash:['riredamiens',2.1,.65],
                 wheel:['sardines',3.6,.6],challenge:['outusors',3.8,.72],quote:['riredamiens',2.65,.68],
                 vote:['benvoyons',.84,.78],prediction:['cestbizarre',2.08,.66],cost:['maladetoi',1.82,.74],
-                drinks:['alcoolcool',2.08,.68],blue:['bleubite',2.8,.72],passed:['mission',4,.68],
+                drinks:['alcoolcool',2.08,.68],blue:['bleubite',2.8,.72],passed:['mission',7.2,.8],
                 target:['jacquouille',3.58,.72],introRace:['gtasan',3.45,.48]
             };
             function context(){
@@ -2142,10 +2166,10 @@
             }
             function cue(event,force=false,navigation=false){
                 if(!enabled||document.hidden||(!reactions&&event!=='home'))return;
-                if(currentAudioEl&&!currentAudioEl.paused&&!currentAudioEl.ended)return;
+                if(!force&&audOn())return;
                 const choices=(pools[event]||[]).filter(k=>samples[k]||audioLinks.has(k));
                 const turn=turns.get(event)||0,chosen=choices[turn%choices.length];
-                const spec=chosen&&chosen!==events[event]?.[0]?[chosen,3.8,.66]:events[event];if(!spec)return;
+                const spec=chosen&&chosen!==events[event]?.[0]?[chosen,{empire:4.2,bambino:5.2,tonpasse:6.8,viensboire:5.4,mission:7.2}[chosen]||3.8,.66]:events[event];if(!spec)return;
                 const [id,limit,level,offset=0]=spec,now=Date.now();
                 if(!samples[id]&&!audioLinks.has(id))return;
                 const priority=force?10:event==='death'||event==='win'||event==='record'?8:event==='police'?6:event==='home'?5:navigation?1:2;
@@ -2162,7 +2186,7 @@
                 if(navigation)recent.set('nav',now);
                 if(priority<=2)recent.set('line',now);
                 recent.set(id,now);if(event==='police')recent.set('police',now);
-                stopAllBoardSounds();
+                stopAllBoardSounds();if(audOn())lastAud.pause();
                 const ticket=seq;
                 active={priority};
                 const run=async()=>{
@@ -2242,7 +2266,7 @@
                     if(event)visit(event);
                 });
             }
-            return {init,toggle,mode,network,start,stop,cue,visit,welcome,context,get busy(){return !!active||!!(currentAudioEl&&!currentAudioEl.paused&&!currentAudioEl.ended)},get enabled(){return enabled&&reactions}};
+            return {init,toggle,mode,network,start,stop,cue,visit,welcome,context,get busy(){return !!active||audOn()},get enabled(){return enabled&&reactions}};
         })();
 
         function stopAllBoardSounds() {
@@ -3151,7 +3175,7 @@
         function activateViceCheat() {
             syncAdd('respectBonus', 500);
             syncSet('wantedStars', 6);
-            radio.cue('passed');
+            evgPassed();
             const msgs = [
                 'Code triche activé : tournée générale offerte par la maison !',
                 'Mode Vice Zaragoza : immunité totale contre la gueule de bois !',
@@ -3529,7 +3553,9 @@
             '📸 Photo collective avec un inconnu ou le serveur du bar en moins de 3 minutes.',
             '🇪🇸 Thomas doit faire un toast de 15 secondes en espagnol devant tout le groupe.',
             '🕺 Thomas lance une chorégraphie de 10 secondes sur la musique du bar.',
-            '🥂 Le dernier qui pose son pouce sur la table paie la prochaine tournée d’eau ou de cañas !'
+            '🥂 Le dernier qui pose son pouce sur la table paie la prochaine tournée d’eau ou de cañas !',
+            '🎾 Thomas commande sa prochaine boisson en mimant un service de Federer.',
+            '😱 Tout le bar doit crier « Allez Djoko ! ». Thomas n’a pas le droit de bouder.'
         ];
 
         function spinPartyWheel(mode) {
@@ -3571,7 +3597,7 @@
             const nowDone = !ch.done;
             if (!await syncSet(`done/${id}`, nowDone || null)) return;
             if (nowDone) {
-                radio.cue(audioLinks.has('mission')?'passed':'done');
+                evgPassed();
                 showMissionBanner('GAGE VALIDÉ', ch.text, ch.pts);
             }
         }

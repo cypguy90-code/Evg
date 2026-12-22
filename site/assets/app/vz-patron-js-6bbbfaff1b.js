@@ -3,7 +3,7 @@
   // La voix et la clé Fish Audio vivent sur le serveur Netlify (fonction fish-tts) : aucun téléphone n'a de clé.
   var RELAY='/api/fish-tts',MAX=300;
   try{localStorage.removeItem('vz-fish-key')}catch(e){}
-  var CHIPS=['¡Thomas, a la cárcel!','Ce soir, tournée générale au Tubo.','Thomas, Ambre a appelé. Elle sait tout.','Aquí mando yo. Et je dis : encore un verre.','Bienvenue à Saragosse, les touristes.','Bleu bite, cabrón.'];
+  var CHIPS=['¡Thomas, a la cárcel!','Ce soir, tournée générale au Tubo.','Thomas, Ambre a appelé. Elle sait tout.','Aquí mando yo. Et je dis : encore un verre.','Bienvenue à Saragosse, les touristes.','Bleu bite, cabrón.','Thomas, Federer ne viendra pas. Il coûte trop cher.','Allez Djokovic ! Pardon, Thomas.','Ambre a dit oui. Federer a dit : qui ?','Thomas, choisis : le mariage ou Wimbledon.'];
   var $=function(id){return document.getElementById(id)},dlg=$('vzPatron'),url=null,relayDown=false;
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
   function msg(t,ok){var m=$('vpMsg');m.textContent=t||'';m.className='vpMsg'+(ok?' ok':'')}

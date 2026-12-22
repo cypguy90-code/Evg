@@ -46,7 +46,7 @@ function toast(t){var s=g('showToast');if(s)s(t)}
 window.vzExploit=function(id){
   var name=me();if(!EXPLOITS[id]||!crew(name)||has(id,name))return;
   var q=queue();if(q.some(function(x){return x.id===id&&x.name===name}))return;
-  q.push({id:id,name:name,at:Date.now()});setQueue(q);flush();
+  q.push({id:id,name:name,at:Date.now()});setQueue(q);flush();if(id!=='patron'&&window.evgPassed)evgPassed();
 };
 /* Exploits déjà faits sur ce téléphone (sauvegardes locales des jeux). */
 /* Après une remise à zéro, chaque téléphone prend une base : seuls les nouveaux exploits comptent. */

@@ -39,10 +39,10 @@ var PATRON_NOTIF={
  0:'Amigos, la planque vous attend. Posez les sacs, Thomas est sous surveillance.',
  1:'Tapas à El Tubo dans quinze minutes. La première tournée est offerte à Thomas. C\'est la loi.',
  2:'Brunch dans quinze minutes. Les survivants, debout. Les autres, Doliprane.',
- 3:'Karting dans quinze minutes, amigos. Le perdant porte le casque rose toute la soirée.',
- 4:'Chuletón dans quinze minutes. Thomas, la viande est plus tendre que ton avenir.',
+ 3:'Karting dans quinze minutes, amigos. Le perdant porte le casque rose et dit du bien de Djokovic.',
+ 4:'Chuletón dans quinze minutes. Une chaise reste vide : celle de Federer. Il coûtait trop cher.',
  5:'Calle del Temple dans quinze minutes. Ce soir, personne ne rentre avant El Patrón.',
- 6:'Photo au Pilar dans quinze minutes. Lunettes noires obligatoires, la honte aussi.',
+ 6:'Photo au Pilar dans quinze minutes. Lunettes noires obligatoires. Non, Thomas, ce monsieur n\'est pas Federer.',
  7:'Dernier repas dans quinze minutes. Préparez les comptes, et vos excuses pour Ambre.'
 };
 
@@ -71,7 +71,11 @@ var GAGES=[
  'Thomas laisse le groupe choisir sa prochaine boisson. Pas de discussion.',
  'Thomas se fait appeler « Don Tomás » pendant une heure. Il répond au vouvoiement.',
  'Thomas fait un toast en l\'honneur de chaque témoin, un par un.',
- 'Thomas pose comme une statue dans la rue jusqu\'à ce qu\'un passant lui donne une pièce.'
+ 'Thomas pose comme une statue dans la rue jusqu\'à ce qu\'un passant lui donne une pièce.',
+ 'Thomas demande à trois inconnus s\'ils ont vu Federer. Il l\'attend pour le mariage.',
+ 'Thomas laisse un faux message vocal à l\'agent de Federer pour négocier le prix de sa venue.',
+ 'Thomas crie « Allez Djokovic » devant tout le bar. Avec le sourire.',
+ 'Thomas explique à Ambre, en vidéo, pourquoi elle passe avant Federer. Trois arguments minimum.'
 ];
 var TTS='/api/fish-tts',audio=null,aurl=null;
 function speak(text){
@@ -122,7 +126,7 @@ function report(){
 }
 
 /* 4. Paris entre témoins (points Most Wanted, Thomas ne parie pas). */
-var BET_IDEAS=['Thomas tombe avant minuit ?','Thomas finit premier au karting ?','Thomas appelle Ambre avant 2 h ?','Thomas pleure pendant le discours ?','Thomas commande un mojito sans qu\'on le force ?'];
+var BET_IDEAS=['Thomas tombe avant minuit ?','Thomas finit premier au karting ?','Thomas appelle Ambre avant 2 h ?','Thomas pleure pendant le discours ?','Thomas commande un mojito sans qu\'on le force ?','Thomas parle de Federer avant le premier verre ?','Thomas prononce plus souvent « Federer » que « Ambre » ?'];
 var STAKES=[10,25,50];
 function betResult(b){
   var S=vals(b.st),pot=0,win=0,out={};S.forEach(function(s){pot+=s.p;if(s.o===b.res)win+=s.p});
@@ -167,7 +171,7 @@ function bet(id,o,p){var n=me();if(!crew(n)||n===TH())return toast(n===TH()?'Tho
   up(function(f){var b=f.bets&&f.bets[id];if(!b||b.res!=null)return false;b.st=b.st||{};if(b.st[n])return false;b.st[n]={o:o,p:+p}}).then(function(ok){if(ok){toast('💰 Mise enregistrée.');render()}})}
 function betRes(id,o){var n=me();if(!crew(n)||n===TH())return toast('Seul un témoin clôture un pari.');
   if(!confirm('Clôturer ce pari avec « '+o+' » ? Les points seront distribués.'))return;
-  up(function(f){var b=f.bets&&f.bets[id];if(!b||b.res!=null)return false;b.res=o;b.rb=n;b.ra=Date.now()}).then(function(ok){if(ok){toast('🏁 Pari clôturé : '+o+'.');render()}})}
+  up(function(f){var b=f.bets&&f.bets[id];if(!b||b.res!=null)return false;b.res=o;b.rb=n;b.ra=Date.now()}).then(function(ok){if(ok){toast('🏁 Pari clôturé : '+o+'.');if(window.evgPassed)evgPassed();render()}})}
 
 /* 5. Comptes partagés. */
 function payer(n){return crew(n)&&n!==TH()}

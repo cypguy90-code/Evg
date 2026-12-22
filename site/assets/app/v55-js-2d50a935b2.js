@@ -150,6 +150,8 @@ body>.pj71,#sr61>.pj71{position:fixed;z-index:97}
 #b57 .e{font-size:54px}
 #b57 button{font:900 16px Inter,system-ui;border:0;border-radius:14px;padding:14px;width:100%;color:#fff;background:linear-gradient(90deg,#ff2a85,#8b3dff);margin-top:8px}
 #b57 button.x{background:none;opacity:.7;font-weight:600}
+.rg77{overflow:auto}#b57.rg77 .c{margin:auto}#b57.rg77 h3{font-size:clamp(20px,6.6vw,28px);white-space:nowrap;letter-spacing:1px}#b57.rg77 .t{min-height:70px;margin:10px 0;font-size:21px}#b57 .t small{display:block;font:600 15px/1.35 Inter,system-ui;margin-top:6px;opacity:.9}#b57 .jg{display:flex;align-items:center;gap:8px;font:800 12px Inter;margin-top:10px;white-space:nowrap}#b57 .jg div{flex:1;height:10px;border-radius:99px;background:#c9b037;overflow:hidden}#b57 .jg i{display:block;height:100%;width:50%;background:#ff2a85;transition:width .4s}
+#b57 .os button{background:#ffffff12;border:1px solid #ffffff33;font-size:15px;line-height:1.25;color:#fff}#b57 .os button:disabled{opacity:.45}#b57 .os button.sel{opacity:1;border:2px solid #ffd166}#b57 .os button.ok{opacity:1;background:#16803f}#b57 .os button.ko{background:#a3162b}#b57 .re{min-height:44px;margin:12px 0 0;font:800 15px/1.35 Inter,system-ui;color:#ffd166}
 #b57 .j{font-size:12px;opacity:.75;margin-top:10px}
 #tab-qg .vzLoad>*:not(.gzt){display:none!important}
 #tab-qg .vzLoad{margin-bottom:0!important}
@@ -192,11 +194,12 @@ const PAT={
  equipe:['Tout le monde boit. Sauf le marié, il regarde.','Por la familia… et pour Thomas !'],
  lent:['Lent comme une tortue après la sangria.','Thomas, tu dors ou tu réfléchis ?'],
  rapide:['Rapide ! Ambre va être fière.','Des réflexes de torero, señor.'],
- triche:['Tricheur ! On ne touche pas avant le vert.']
+ triche:['Tricheur ! On ne touche pas avant le vert.'],
+ federer:['Thomas, tu as invité Federer au mariage ? Non. Il coûte trop cher.','Ambre a dit oui. Federer, lui, n’a jamais répondu.','Vingt Grands Chelems pour Roger. Zéro pour Thomas. Et zéro invitation.','Thomas pleure deux fois par an. À Noël, et devant la finale de Wimbledon 2019.','Attention, Thomas. Djokovic vient de réserver une table au Tubo.','Federer m’a appelé. Il voulait savoir qui est Thomas. J’ai dit : personne.','Moi, El Patrón, j’achète tout dans cette ville. Sauf Federer. Trop cher.','Un revers à une main, un marié à deux verres. Olé, Thomas.','Roger a pris sa retraite. Thomas, prends la tienne.','Ambre, si tu m’écoutes : cache les raquettes.','Le revers de Federer, c’est de l’art. Le revers de Thomas, c’est un accident.']
 };
 let patOn=true,patBusy=false;try{patOn=localStorage.getItem('t58_pat')!=='0'}catch(e){}
 async function patron(kind){
-  if(!patOn||patBusy)return;const list=PAT[kind];if(!list)return;const text=R(list);patBusy=true;
+  if(!patOn||patBusy)return;if(!/^(_one|federer|hola)$/.test(kind)&&Math.random()<.25)kind='federer';const list=PAT[kind];if(!list)return;const text=R(list);patBusy=true;
   try{
     const key=new Request('/__patron-cache/'+encodeURIComponent(text));let res=null,cache=null;
     try{cache=await caches.open('evg-patron-v1');res=await cache.match(key)}catch(e){}
@@ -207,6 +210,66 @@ async function patron(kind){
 }
 window.evgPatronReact=patron;
 
+/* ---- V77 : « Ambre ou Roger ? », le test de fidélité du fan absolu de Federer ---- */
+/* Dilemme : [question, [[réponse, points Ambre, points Roger, réaction, 'djoko'?], …]] */
+const RG_D=[
+ ['Ambre porte une robe blanche. Ta première pensée ?',[['Elle est magnifique',2,0,'Voilà. C’était facile.'],['Tenue réglementaire à Wimbledon',0,2,'Elle a entendu. Tout le domaine a entendu.'],['Je pleure sans réfléchir',2,0,'Comme en 2019, mais de joie.']]],
+ ['El Patrón te propose Federer au mariage. Prix : ton pick-up.',[['Jamais, il me faut le pick-up pour Hawaï',1,0,'Hawaï est une île, Thomas.'],['Où je signe ?',0,2,'Tu as signé avant la fin de la phrase.'],['Non, Ambre me suffit',2,0,'El Patrón essuie une larme.']]],
+ ['Ambre a appelé le chien Aïoli. Toi, tu voulais quoi ?',[['Aïoli, c’est parfait',2,0,'Aïoli confirme.'],['Rodgeur',0,2,'Un chien qui rapporte les balles et qui ne répond jamais. Comme l’original.'],['Djoko, pour pouvoir lui crier dessus',1,0,'Malin. Aïoli demande un avocat.']]],
+ ['Tu as invité Federer à ton mariage ?',[['Non, il coûte trop cher',1,1,'Donc tu as demandé le prix.'],['Oui, il n’a pas répondu',0,2,'Trois relances et un faire-part en suisse allemand. On sait.'],['Non, c’est le jour d’Ambre',2,0,'Belle réponse. Personne n’y croit, mais belle réponse.']]],
+ ['Le 13 mars à 15 h 30, Federer joue une exhibition à Perpignan.',[['Je me marie, évidemment',2,0,'Ta main tremble, Thomas.'],['On décale à 18 h',0,2,'Théo a déjà raccourci son discours. Pour rien.'],['Ambre viendra avec moi, en robe',1,1,'Romantique. Elle va te quitter au deuxième set.']]],
+ ['Djokovic propose de payer tout le mariage.',[['Jamais. Plutôt manger des chips.',1,2,'Ambre avait déjà dit oui au traiteur.'],['J’accepte, pour Ambre',2,0,'Tu viens de perdre Roger. À vie.'],['Il est sympa, en fait',0,0,'SÉCURITÉ ! On a un traître !','djoko']]],
+ ['La maison brûle. Tu sauves quoi en premier ?',[['Ambre',2,0,'Elle a dû te le souffler.'],['Aïoli',1,0,'Ambre comprendra. Aïoli aussi.'],['La raquette dédicacée',0,2,'Elle n’est même pas dédicacée. Tu as signé toi-même.']]],
+ ['Prénom du premier enfant ?',[['On choisira ensemble',2,0,'Diplomate. Suisse, presque.'],['Roger',0,2,'Et si c’est une fille ? « Rogère », c’est ça ?'],['Novak',0,0,'Tu viens de faire pleurer ta mère, Ambre et la Suisse.','djoko']]],
+ ['Federer t’envoie un message pendant les vœux.',[['Mon téléphone est rangé',2,0,'Ambre a vérifié. Il vibre dans ta chaussette.'],['Je réponds juste « ❤️ »',0,2,'À Ambre, tu réponds « ok ».'],['Je le lis à voix haute à tout le monde',1,1,'C’était ton opérateur : ton forfait est épuisé.']]],
+ ['Quel poster au-dessus du lit conjugal ?',[['Notre photo de mariage',2,0,'Bien. Décroche l’autre, maintenant.'],['Roger, Wimbledon, en blanc',0,2,'Ambre dort dans le salon. Elle y est bien.'],['Les deux, côte à côte',1,1,'Un poster de Roger grandeur nature et une photo d’identité d’Ambre.']]],
+ ['Ambre te demande d’arrêter de parler de Federer pendant une semaine.',[['D’accord, mon amour',2,0,'Record actuel : 11 minutes.'],['Une semaine de Grand Chelem ou normale ?',0,2,'La question était un piège. Tu as sauté dedans.'],['Qui ça ?',1,0,'Même Aïoli a levé un sourcil.']]],
+ ['La lune de miel ?',[['Hawaï avec Ambre',2,0,'Sage. Il n’y a pas de musée Federer à Hawaï. Tu as vérifié.'],['Bâle, visite de sa ville natale',0,2,'Ambre rêve de plages. Pas d’un court couvert.'],['Hawaï, mais avec ma raquette',1,1,'Tu vas jouer contre un cocotier. Et perdre.']]],
+ ['Ambre bat Federer au tennis. Tu fais quoi ?',[['Je la porte en triomphe',2,0,'Petit mais costaud. Respect.'],['Je demande la vidéo',1,1,'Tu contestes ta propre femme.'],['Je console Roger',0,2,'Il ne sait toujours pas qui tu es.']]]
+];
+/* Quiz : [question, bonnes réponses d'abord, réaction si juste, réaction si faux] */
+const RG_Q=[
+ ['Combien de Wimbledon pour Federer ?',['8','7','9'],'Juste, en 0,2 seconde. Et la pointure d’Ambre ?','Faux ! C’est 8. Rends ton bandeau « RF ».'],
+ ['Combien de Grands Chelems pour Federer ?',['20','19','22'],'20, exact. Et Djokovic ? Plus. Voilà, c’est dit.','Faux, c’est 20. Djokovic en a plus, au passage.'],
+ ['Finale de Wimbledon 2019 : combien de balles de match pour Federer ?',['2','1','3'],'Deux. Sur son service. Respire, Thomas. Respire.','Faux : deux. Sur son service. Contre Djokovic. Voilà, tu pleures.'],
+ ['Comment s’appelle la femme de Federer ?',['Mirka','Martina','Heidi'],'Mirka, sans hésiter. Et la date d’anniversaire de TA femme ?','C’est Mirka ! Elle aussi, elle a oublié ton nom.'],
+ ['Combien d’enfants a Federer ?',['4','2','3'],'Quatre, dont deux fois des jumeaux. Ambre vient de pâlir.','Faux : quatre, deux fois des jumeaux.'],
+ ['Où est né Federer ?',['Bâle','Zurich','Genève'],'Bâle. Et Ambre, elle est née où ? … Voilà.','Faux, c’est Bâle. Tu n’es même plus un vrai fan.'],
+ ['Avec qui Federer joue-t-il son dernier match, en 2022 ?',['Nadal','Djokovic','Wawrinka'],'En double avec Nadal, à Londres. Tout le monde pleurait. Surtout toi.','C’était Nadal, en double. Ils se tenaient la main. Toi, tu tenais un kebab.']
+];
+function rogerGame(){
+  if(document.getElementById('b57'))return;
+  const m=document.createElement('div');m.id='b57';m.className='rg77';document.querySelectorAll('body>.pj71').forEach(x=>x.remove());
+  m.innerHTML='<div class="c"><h3>AMBRE OU ROGER ?</h3><div class="k"></div><div class="jg"><span>💍 Ambre</span><div><i></i></div><span>Roger 🎾</span></div><div class="t"></div><div class="os"></div><p class="re" aria-live="polite"></p><button type="button" class="nx" hidden>Question suivante</button><button type="button" class="x">Fermer</button><div class="j">🥤 Une gorgée = ce que tu veux, avec ou sans alcool.</div></div>';
+  document.body.appendChild(m);
+  const q=s=>m.querySelector(s),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  let L,i,am,ro,sip;
+  const pct=()=>am+ro?Math.round(am/(am+ro)*100):50;
+  const bar=()=>{q('.jg i').style.width=pct()+'%'};
+  function start(){const d=mix(RG_D).slice(0,5).map(x=>({d:x})),z=mix(RG_Q).slice(0,3).map(x=>({z:x}));L=[d[0],z[0],d[1],d[2],z[1],d[3],z[2],d[4]];i=0;am=ro=sip=0;bar();ask()}
+  function ask(){const e=L[i];q('.k').textContent='QUESTION '+(i+1)+' / '+L.length+(e.z?' · QUIZ':' · DILEMME');q('.t').textContent=(e.d||e.z)[0];q('.re').textContent='';q('.nx').hidden=true;
+    const os=q('.os');os.innerHTML='';
+    mix(e.d?e.d[1]:e.z[1].map((a,k)=>[a,k])).forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o[0];b.addEventListener('click',()=>pick(e,o,b));os.appendChild(b)})}
+  function pick(e,o,b){
+    q('.os').querySelectorAll('button').forEach(x=>{x.disabled=true;if(e.z&&x.textContent===e.z[1][0])x.classList.add('ok')});b.classList.add('sel');q('.os').querySelectorAll('button:not(.sel):not(.ok)').forEach(x=>x.remove());buzz(25);
+    let r;if(e.d){am+=o[1];ro+=o[2];r=o[3];if(o[4]){sip+=2;r+=' 2 gorgées !';stat('djoko');fx('djoko',0)}}
+    else if(o[1]===0){ro+=1;r=e.z[2];patOn&&window.evgPassed&&evgPassed()}else{sip++;r=e.z[3]+' 1 gorgée.';b.classList.add('ko')}
+    q('.re').textContent=r;bar();const n=q('.nx');n.hidden=false;n.textContent=i+1<L.length?'Question suivante':'Voir le verdict'}
+  function end(){const p=pct();
+    const v=p>=60?['💍','BON POUR LE MARIAGE','Ambre passe devant Federer. De peu, mais elle passe.']:p>=45?['⚖️','ÉGALITÉ, BALLE DE MATCH','Ambre et Roger sont à égalité. Thomas a 24 h pour envoyer des fleurs. À Ambre.']:['🎾','MARIÉ À ROGER','C’est Federer que tu épouses le 13 mars. Dommage, il coûte trop cher.'];
+    q('.k').textContent='VERDICT';q('.t').innerHTML='<div><div class="e"></div><b></b><small></small></div>';q('.t .e').textContent=v[0];q('.t b').textContent=v[1];q('.t small').textContent=v[2];
+    q('.os').innerHTML='';q('.re').textContent='Ambre '+p+' % · Roger '+(100-p)+' %'+(sip?' · '+sip+' gorgée'+(sip>1?'s':'')+' à boire':' · aucune gorgée, suspect');
+    const n=q('.nx');n.hidden=false;n.textContent='Rejouer';stat('ambre',Math.max(ST.ambre||0,p));stat('roger');fxLast=0;lastPat=0;p>=60&&patOn&&window.evgPassed?evgPassed():fx('roger',1)}
+  q('.nx').addEventListener('click',()=>{if(i>=L.length){start();return}i++;i<L.length?ask():end()});
+  q('.x').addEventListener('click',()=>m.remove());
+  start();
+}
+window.evgRoger=rogerGame;
+/* Quand c'est Thomas qui ouvre l'appli : Señor Roger l'accueille, une fois par jour. */
+(()=>{const w=()=>{if(!/^Thomas/.test(me())||TVMODE)return;const d=new Date().toDateString();try{if(localStorage.getItem('evg_roger_jour')===d)return}catch(e){}
+  if(!window.__introDone||document.hidden||document.querySelector('dialog[open]')){setTimeout(w,3000);return}
+  try{localStorage.setItem('evg_roger_jour',d)}catch(e){}setTimeout(()=>{if(!document.getElementById('b57'))pjSay(Object.assign({},PJ.find(x=>x.id==='roger'),{snd:null,l:['Invité à ton mariage ? Je coûte trop cher, Thomas.','Bonjour Thomas. Toujours fan ? Ambre est au courant ?','Thomas ! Désolé, le 13 mars, j’ai piscine.']}),null,1)},6000)};setTimeout(w,5000)})();
+
 /* ---- Test de réflexes de Thomas ---- */
 function reflex(){
   if(document.getElementById('b57'))return;
@@ -216,9 +279,9 @@ function reflex(){
   const z=m.querySelector('.rz'),t=m.querySelector('.t');let st='idle',t0=0,to=0;
   z.addEventListener('click',()=>{
     if(st==='idle'||st==='done'){st='wait';z.style.background='#a3162b';z.textContent='Attends le vert…';t.textContent='';to=setTimeout(()=>{st='go';t0=performance.now();z.style.background='#16c172';z.textContent='MAINTENANT !'},1200+Math.random()*2600)}
-    else if(st==='wait'){clearTimeout(to);st='done';z.style.background='#333';z.textContent='Rejouer';t.textContent='Trop tôt ! 1 gorgée pour le tricheur.';fx('triche')}
+    else if(st==='wait'){clearTimeout(to);st='done';z.style.background='#333';z.textContent='Rejouer';t.textContent='Faute de pied ! 1 gorgée pour le tricheur, ou un verre d’eau.';fx('triche')}
     else if(st==='go'){const ms=Math.round(performance.now()-t0);st='done';z.style.background='#333';z.textContent='Rejouer';
-      const v=ms<250?'Réflexes de pilote de karting 🏁':ms<400?'Encore frais 😎':ms<600?'Ça commence à tanguer 🥴':'Thomas, il est temps de boire de l’eau 💧';
+      const v=ms<250?'Réflexes de Federer à la volée 🎾':ms<400?'Encore frais 😎 Djokovic l’aurait eue quand même.':ms<600?'Ça commence à tanguer 🥴 Roger détourne le regard.':'Thomas, il est temps de boire de l’eau 💧';
       t.textContent=ms+' ms : '+v;if(ms>=600){bb();t.textContent+=' Bleu bite +1 🔵'}fx(ms<400?'rapide':'lent')}
   });
   m.querySelector('.x').addEventListener('click',()=>{clearTimeout(to);m.remove()});
@@ -247,6 +310,7 @@ function build(){
   card(g1,'😈','Gages de Thomas','Ce qu’il doit faire ce soir',G('#e63946,#7a0b2e'),chip('Gages de Thomas'));
   // 3. Mini-jeux
   const g2=sec('🕹️ TESTE THOMAS');
+  card(g2,'🎾','Ambre ou Roger ?','Qui aime-t-il vraiment ? 8 questions pour le savoir',G('#1f7a3d,#c9b037'),rogerGame,'t55wide');
   card(g2,'⚡','Réflexes de Thomas','Appuie dès que c’est vert',G('#16c172,#0b5e45'),reflex);
   card(g2,'🧪','Test de sobriété','Peut-il encore marcher droit ?',G('#58fff2,#2a6bff'),chip('Test de sobriété'));
   card(g2,'🔎','Où est Thomas ?','Retrouve-le sur la photo',G('#2a6bff,#8b3dff'),chip('Où est Thomas ?'));
@@ -257,6 +321,7 @@ function build(){
   card(g2,'🌆','Vice Zaragoza','Il est recherché en ville',G('#ff2a85,#7b2ff7'),chip('Vice Zaragoza'));
   const g4=sec('🔊 AMBIANCE');
   card(g4,'🎛️','Table de mixage','Les '+SB.length+' sons de l’appli + les répliques d’El Patrón',G('#ffd166,#ff2a85'),mixer,'t55wide');
+  card(g4,'🎙️','El Patrón parle de Federer','Appuie, il a un avis sur la question',G('#1f7a3d,#5b2a9e'),()=>{patOn?(patBusy=false,window.__patA&&__patA.pause(),patron('federer'),cameo('roger',1)):cameo('roger',1)},'t55wide');
   // 4. Son univers
   const g3=sec('📂 SON UNIVERS');
   const ph=card(g3,'📱','Son téléphone','Réponds à Ambre à sa place',G('#43ffbe,#0f8f6e'),()=>{window.openPhone&&openPhone()});
@@ -304,6 +369,15 @@ const CARTES=[
  ['🔵','BLEU BITE',()=>{bb();return 'Bleu bite collectif : tout le monde crie « BLEU BITE » et Thomas boit.'}],
  ['🔵','BLEU BITE',()=>'Le dernier qui a dit une bêtise devient bleu bite : 2 gorgées, ou il fait boire Thomas.'],
  ['🫵','DÉSIGNÉ',()=>R(POTES)+' boit 1 gorgée et raconte une anecdote sur Thomas.'],
+ ['🎾','ROGER',()=>'Thomas, as-tu invité Federer à ton mariage ? « Non, il coûte trop cher » = 1 gorgée. « Il n’a pas répondu » = 2 gorgées.'],
+ ['🎾','ROGER',()=>'Thomas mime le revers de Federer au ralenti. Le groupe note sur 10. Moins de 7 : 2 gorgées.'],
+ ['🎾','ROGER',()=>'Thomas dit trois qualités d’Ambre sans en donner une seule de Federer. S’il craque : 2 gorgées.'],
+ ['😱','DJOKOVIC',()=>'Thomas dit une phrase gentille sur Djokovic, en le regardant dans les yeux ('+R(POTES)+' joue Djokovic). Refus : 3 gorgées.'],
+ ['🥤','SANS ALCOOL',()=>'Pause Wimbledon : tout le monde boit un verre d’eau en silence, comme au changement de côté.'],
+ ['🥤','SANS ALCOOL',()=>R(POTES)+' annonce le score « jeu, set et match » avec l’accent suisse. Raté : il sert de l’eau à tout le monde.'],
+ ['🎾','ROGER',()=>'Thomas a 10 secondes : la couleur des yeux d’Ambre, puis l’année du premier Wimbledon de Federer (2003). S’il hésite sur Ambre : 3 gorgées.'],
+ ['😱','DJOKOVIC',()=>'Le premier qui crie « Allez Djoko ! » fait boire 2 gorgées à Thomas.'],
+ ['🎾','JEU DÉCISIF',()=>'Thomas contre '+R(POTES)+' : citez chacun un joueur de tennis, à tour de rôle. Le premier à sécher boit 2 gorgées.'],
 ];
 let lastC=-1;
 function bb(){blueN();bLoc++;try{(call('triggerBleuBite')||(()=>{}))()}catch(e){}stat('bleu');setTimeout(bleuUp,300)}
@@ -313,14 +387,14 @@ function drink(){
   m.innerHTML='<div class="c"><h3>THOMAS BOIT OU FAIT BOIRE</h3><div class="k">TIRE UNE CARTE</div><div class="e">🍻</div><div class="t">Prêts ? Appuie sur « Tirer ».</div><button type="button" class="go">🎲 Tirer une carte</button><button type="button" class="x">Fermer</button><div class="j">🥤 Chaque gorgée peut se remplacer par un joker sans alcool : eau, soda ou gorgée de jus. Ça reste drôle pour tout le monde.</div></div>';
   document.body.appendChild(m);
   const t=m.querySelector('.t'),k=m.querySelector('.k'),e=m.querySelector('.e');
-  m.querySelector('.go').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*CARTES.length)}while(i===lastC);lastC=i;const c=CARTES[i];fx(/ÉQUIPE/.test(c[1])?'equipe':/DUEL/.test(c[1])?'duel':/QUIZ/.test(c[1])?'quiz':/JOKER/.test(c[1])?'joker':/GAGE/.test(c[1])?'gage':/BLEU/.test(c[1])?'bleu':'boit');e.textContent=c[0];k.textContent=c[1];t.textContent=c[2]();if(navigator.vibrate)try{navigator.vibrate(40)}catch(_){} });
+  m.querySelector('.go').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*CARTES.length)}while(i===lastC);lastC=i;const c=CARTES[i];fx(/ÉQUIPE/.test(c[1])?'equipe':/DUEL/.test(c[1])?'duel':/QUIZ/.test(c[1])?'quiz':/JOKER/.test(c[1])?'joker':/GAGE/.test(c[1])?'gage':/BLEU/.test(c[1])?'bleu':/ROGER|DJOKO|DÉCISIF/.test(c[1])?'roger':'boit');e.textContent=c[0];k.textContent=c[1];t.textContent=c[2]();if(navigator.vibrate)try{navigator.vibrate(40)}catch(_){} });
   m.querySelector('.x').addEventListener('click',()=>m.remove());
   m.addEventListener('click',ev=>{if(ev.target===m)m.remove()});
 }
 
 
 /* ---- Table de mixage : tous les sons de l'appli + El Patrón ---- */
-const SB=[{"id":"aqua","label":"Aquapute","file":"aquapute.mp3","cat":"culte"},{"id":"monsieur","label":"C’est moi, je suis un monsieur","file":"cest-moi-je-suis-un-monsieur.mp3","cat":"culte"},{"id":"melange","label":"Et je mélange · Kaaris","file":"et-je-melange-kaaris.mp3","cat":"culte"},{"id":"pasbien","label":"Pas bien, Monsieur · Damiens","file":"francois-damiens-pas-bien-mr.mp3","cat":"culte"},{"id":"hydro","label":"Hydropute","file":"hydropute.mp3","cat":"culte"},{"id":"casse","label":"Il nous casse les couilles","file":"il-nous-casse-les-couilles.mp3","cat":"culte"},{"id":"octoalk","label":"Octopute · Alkpote","file":"octopute-alkpote.mp3","cat":"culte"},{"id":"octo","label":"Octopute","file":"octopute.mp3","cat":"culte"},{"id":"presente","label":"Présentez-vous !","file":"presentez-vous.mp3","cat":"culte"},{"id":"vald","label":"Pute pute · Vald & Alkpote","file":"pute-pute-vald-alkapote.mp3","cat":"culte"},{"id":"refgitan","label":"Réf gitan","file":"ref-gitan.mp3","cat":"culte"},{"id":"malentendu","label":"Sur un malentendu, ça peut marcher","file":"sur-un-malentendu-ca-peut-marcher.mp3","cat":"culte"},{"id":"dalle","label":"T’as la dalle et t’as envie de ken","file":"ta-la-dalle-et-ta-envie-de-ken.mp3","cat":"culte"},{"id":"tchoin","label":"Tchoin tchoin tchoin","file":"tchoin-tchoin-tchoin.mp3","cat":"culte"},{"id":"bleubite","label":"Bleu Métal, Bleu Bite","cat":"alcool","file":"bleu-bite.mp3","freq":520},{"id":"alcoolcool","label":"Mot Cool dans Alcool","cat":"alcool","file":"lalcool-cest-pas-cool.mp3","freq":440},{"id":"sardines","label":"Les Sardines","cat":"alcool","file":"les-sardines.mp3","freq":587},{"id":"vendredibleu","label":"Vendredi Bleu Chicandier","cat":"alcool","file":"vendredi-apres-midi-bleu-chicandier.mp3","freq":494},{"id":"couscous","label":"Couscous Merguez","cat":"alcool","file":"couscous-merguez.mp3","freq":392},{"id":"branlette","label":"Branlette Collective","cat":"alcool","file":"je-propose-une-branlette-collective.mp3","freq":349},{"id":"fumer","label":"Mais Vous Fumez Monsieur","cat":"alcool","file":"mais-vous-fumez-monsieur.mp3","freq":415},{"id":"gtasan","label":"GTA San Andreas Intro","cat":"gta","file":"gta-san-andreas-abertura-oficial.mp3","freq":330},{"id":"gta6wasted","label":"GTA VI Wasted","cat":"gta","file":"gta-6-wasted-sound.mp3","freq":196},{"id":"gtavdeath","label":"GTA V Death","cat":"gta","file":"gta-v-death-sound-effect-102.mp3","freq":165},{"id":"policia","label":"Sirène Policía","cat":"gta","file":"sirene-da-policia-militar.mp3","freq":680},{"id":"ahshit","label":"Ah Shit Here We Go Again","cat":"gta","file":"y2mate_OQnyD9i.mp3","freq":293},{"id":"mission","label":"Mission Passed Respect+","cat":"gta","file":"mission-passed.mp3","freq":659},{"id":"perpignan","label":"Perpignan Saint-Germain","cat":"sport","file":"perpignan-saint-germain.mp3","freq":523},{"id":"messi","label":"Encara Messi Gol","cat":"sport","file":"gol-messi-vs-getafe-narrat-per-puyal-full-hd-1080p-audiotrimmer.mp3","freq":698},{"id":"mbappe","label":"Mbappé Football Changé","cat":"sport","file":"mbappe-le-football-il-a-change.mp3","freq":466},{"id":"nulgermin","label":"Nul Nul Germain","cat":"sport","file":"nul-nul-germain.mp3","freq":247},{"id":"paszinedine","label":"Pas Ça Zinédine","cat":"sport","file":"pas_ca_zinedine_ok.mp3","freq":311},{"id":"siuuuu","label":"Siuuuuu !","cat":"sport","file":"suuuuuuuuuuuuu.mp3","freq":784},{"id":"outusors","label":"Où Tu Sors ou Je Te Sors","cat":"culte","file":"francois-damiens-ou-tu-sors-ou-je-te-sors.mp3","freq":370},{"id":"riredamiens","label":"Rire François Damiens","cat":"culte","file":"francois-damiens-rire-real.mp3","freq":622},{"id":"terminebonsoir","label":"Terminé Bonsoir Damiens","cat":"culte","file":"termine-bonsoir-francois-damiens.mp3","freq":277},{"id":"jacquouille","label":"Jacquouille La Fripouille","cat":"culte","file":"jacquouille-la-fripouille.mp3","freq":440},{"id":"poulardes","label":"Où Sont Les Poulardes","cat":"culte","file":"les-visiteurs-ou-sont-les-poulardes.mp3","freq":493},{"id":"merdasse","label":"C’est De La Merdasse","cat":"culte","file":"les-visiteurs-la-merdasse.mp3","freq":220},{"id":"toctoc","label":"Toc Toc Qui Frappe","cat":"culte","file":"toc-toc-on-frappe-a-ma-porte.mp3","freq":554},{"id":"zizi","label":"Tu Veux Mon Zizi","cat":"culte","file":"tu-veux-mon-zizi_jwdSTZd.mp3","freq":659},{"id":"patrick","label":"Patrick Sébastien Échangistes","cat":"culte","file":"sans-titre_rXyNcXc.mp3","freq":392},{"id":"leboeuf","label":"Franck Leboeuf Voiture","cat":"culte","file":"salut-cest-frank-leboeuf-complet.mp3","freq":330},{"id":"bismillah","label":"Bismillah Le Soir","cat":"culte","file":"bismillah-le-soir.mp3","freq":261},{"id":"prejent","label":"Préjent !","cat":"culte","file":"mathieu-mateya-prejent.mp3","freq":587},{"id":"maladetoi","label":"T’es Malade Toi","cat":"culte","file":"tes_malade_toi.mp3","freq":349},{"id":"courir","label":"Je Vais Te Faire Courir","cat":"culte","file":"je-vais-te-faire-courrir-pd.mp3","freq":415},{"id":"benvoyons","label":"Ben Voyons Zemmour","cat":"clash","file":"_ben-voyons_-eric-zemmour.mp3","freq":311},{"id":"ohbizarre","label":"Oh Comme C’est Bizarre","cat":"clash","file":"zemmour-oh-comme-cest-bizarre.mp3","freq":466},{"id":"cestbizarre","label":"C’est Bizarre","cat":"clash","file":"zemmour-cest-bizzare.mp3","freq":440},{"id":"macron","label":"For Sure Macron","cat":"clash","file":"for-sure-macron.mp3","freq":370},{"id":"fermephys","label":"Ferme-La Physiquement","cat":"clash","file":"ferme-la-physiquement.mp3","freq":233},{"id":"fermegitan","label":"Ferme Ta Gueule Gitan","cat":"clash","file":"ferme-ta-geule-gitan.mp3","freq":207},{"id":"tagueule","label":"Ta Gueule !","cat":"clash","file":"ta-gueule_6iavH8Q.mp3","freq":196},{"id":"henninul","label":"Henni T’es Nul","cat":"clash","file":"henni-tes-nul_jb1Jn8Z.mp3","freq":261},{"id":"romanos","label":"Dehors Les Romanos","cat":"clash","file":"dehors-les-romanos.mp3","freq":293},{"id":"moigitan","label":"Moi Gitan","cat":"clash","file":"moi-gitantech_c0eRdQf.mp3","freq":493},{"id":"germany","label":"Germany March","cat":"clash","file":"germany-march.mp3","freq":220},{"id":"kaaris","label":"Kaaris","cat":"clash","file":"kaaris-je-vais-tenculer.mp3","freq":180},{"id":"risitas","label":"El Risitas (le rire)","cat":"culte","file":"el-risitas-funniest-laugh.mp3","freq":330},{"id":"eddy","label":"Eddy Malou","cat":"culte","file":"eddy-malou-final.mp3","freq":260},{"id":"republique","label":"La République, c’est moi","cat":"clash","file":"la-republique-cest-moi-jlmelenchon.mp3","freq":240},{"id":"zemmour","label":"Avec mes abonnés","cat":"clash","file":"la-chui-avec-mes-abonnes-zemmour.mp3","freq":200},{"id":"finkielkraut","label":"Taisez-vous","cat":"clash","file":"finkielkraut-taisez-vous.mp3","freq":210},{"id":"un-deux-trois","label":"Le 123","cat":"culte","file":"123.mp3","freq":300},{"id":"papacito","label":"Papacito : Daronne","cat":"clash","file":"papacito-daronne.mp3","freq":190}];
+const SB=[{"id":"bambino","label":"OSS 117 : Bambino","file":"oss117-bambino.mp3","cat":"culte"},{"id":"empire","label":"OSS 117 : À notre empire colonial","file":"oss117-empire-colonial.mp3","cat":"culte"},{"id":"fermerossa","label":"OSS 117 : Mais il va la fermer","file":"oss117-fermer-sa-gueule.mp3","cat":"clash"},{"id":"tonpasse","label":"Tenue de soirée : On l’connaît ton passé","file":"tenue-de-soiree-ton-passe.mp3","cat":"clash"},{"id":"tenuejvais","label":"Tenue de soirée : J’vais t’…","file":"tenue-de-soiree-jvais.mp3","cat":"clash"},{"id":"menfin","label":"Tenue de soirée : M’enfin","file":"tenue-de-soiree-menfin.mp3","cat":"culte"},{"id":"viensboire","label":"Viens boire un p’tit coup","file":"viens-boire-un-ptit-coup.mp3","cat":"alcool"},{"id":"jaimeboire","label":"J’aime bien boire","file":"jaime-bien-boire.mp3","cat":"alcool"},{"id":"aqua","label":"Aquapute","file":"aquapute.mp3","cat":"culte"},{"id":"monsieur","label":"C’est moi, je suis un monsieur","file":"cest-moi-je-suis-un-monsieur.mp3","cat":"culte"},{"id":"melange","label":"Et je mélange · Kaaris","file":"et-je-melange-kaaris.mp3","cat":"culte"},{"id":"pasbien","label":"Pas bien, Monsieur · Damiens","file":"francois-damiens-pas-bien-mr.mp3","cat":"culte"},{"id":"hydro","label":"Hydropute","file":"hydropute.mp3","cat":"culte"},{"id":"casse","label":"Il nous casse les couilles","file":"il-nous-casse-les-couilles.mp3","cat":"culte"},{"id":"octoalk","label":"Octopute · Alkpote","file":"octopute-alkpote.mp3","cat":"culte"},{"id":"octo","label":"Octopute","file":"octopute.mp3","cat":"culte"},{"id":"presente","label":"Présentez-vous !","file":"presentez-vous.mp3","cat":"culte"},{"id":"vald","label":"Pute pute · Vald & Alkpote","file":"pute-pute-vald-alkapote.mp3","cat":"culte"},{"id":"refgitan","label":"Réf gitan","file":"ref-gitan.mp3","cat":"culte"},{"id":"malentendu","label":"Sur un malentendu, ça peut marcher","file":"sur-un-malentendu-ca-peut-marcher.mp3","cat":"culte"},{"id":"dalle","label":"T’as la dalle et t’as envie de ken","file":"ta-la-dalle-et-ta-envie-de-ken.mp3","cat":"culte"},{"id":"tchoin","label":"Tchoin tchoin tchoin","file":"tchoin-tchoin-tchoin.mp3","cat":"culte"},{"id":"bleubite","label":"Bleu Métal, Bleu Bite","cat":"alcool","file":"bleu-bite.mp3","freq":520},{"id":"alcoolcool","label":"Mot Cool dans Alcool","cat":"alcool","file":"lalcool-cest-pas-cool.mp3","freq":440},{"id":"sardines","label":"Les Sardines","cat":"alcool","file":"les-sardines.mp3","freq":587},{"id":"vendredibleu","label":"Vendredi Bleu Chicandier","cat":"alcool","file":"vendredi-apres-midi-bleu-chicandier.mp3","freq":494},{"id":"couscous","label":"Couscous Merguez","cat":"alcool","file":"couscous-merguez.mp3","freq":392},{"id":"branlette","label":"Branlette Collective","cat":"alcool","file":"je-propose-une-branlette-collective.mp3","freq":349},{"id":"fumer","label":"Mais Vous Fumez Monsieur","cat":"alcool","file":"mais-vous-fumez-monsieur.mp3","freq":415},{"id":"gtasan","label":"GTA San Andreas Intro","cat":"gta","file":"gta-san-andreas-abertura-oficial.mp3","freq":330},{"id":"gta6wasted","label":"GTA VI Wasted","cat":"gta","file":"gta-6-wasted-sound.mp3","freq":196},{"id":"gtavdeath","label":"GTA V Death","cat":"gta","file":"gta-v-death-sound-effect-102.mp3","freq":165},{"id":"policia","label":"Sirène Policía","cat":"gta","file":"sirene-da-policia-militar.mp3","freq":680},{"id":"ahshit","label":"Ah Shit Here We Go Again","cat":"gta","file":"y2mate_OQnyD9i.mp3","freq":293},{"id":"mission","label":"Mission Passed Respect+","cat":"gta","file":"mission-passed.mp3","freq":659},{"id":"perpignan","label":"Perpignan Saint-Germain","cat":"sport","file":"perpignan-saint-germain.mp3","freq":523},{"id":"messi","label":"Encara Messi Gol","cat":"sport","file":"gol-messi-vs-getafe-narrat-per-puyal-full-hd-1080p-audiotrimmer.mp3","freq":698},{"id":"mbappe","label":"Mbappé Football Changé","cat":"sport","file":"mbappe-le-football-il-a-change.mp3","freq":466},{"id":"nulgermin","label":"Nul Nul Germain","cat":"sport","file":"nul-nul-germain.mp3","freq":247},{"id":"paszinedine","label":"Pas Ça Zinédine","cat":"sport","file":"pas_ca_zinedine_ok.mp3","freq":311},{"id":"siuuuu","label":"Siuuuuu !","cat":"sport","file":"suuuuuuuuuuuuu.mp3","freq":784},{"id":"outusors","label":"Où Tu Sors ou Je Te Sors","cat":"culte","file":"francois-damiens-ou-tu-sors-ou-je-te-sors.mp3","freq":370},{"id":"riredamiens","label":"Rire François Damiens","cat":"culte","file":"francois-damiens-rire-real.mp3","freq":622},{"id":"terminebonsoir","label":"Terminé Bonsoir Damiens","cat":"culte","file":"termine-bonsoir-francois-damiens.mp3","freq":277},{"id":"jacquouille","label":"Jacquouille La Fripouille","cat":"culte","file":"jacquouille-la-fripouille.mp3","freq":440},{"id":"poulardes","label":"Où Sont Les Poulardes","cat":"culte","file":"les-visiteurs-ou-sont-les-poulardes.mp3","freq":493},{"id":"merdasse","label":"C’est De La Merdasse","cat":"culte","file":"les-visiteurs-la-merdasse.mp3","freq":220},{"id":"toctoc","label":"Toc Toc Qui Frappe","cat":"culte","file":"toc-toc-on-frappe-a-ma-porte.mp3","freq":554},{"id":"zizi","label":"Tu Veux Mon Zizi","cat":"culte","file":"tu-veux-mon-zizi_jwdSTZd.mp3","freq":659},{"id":"patrick","label":"Patrick Sébastien Échangistes","cat":"culte","file":"sans-titre_rXyNcXc.mp3","freq":392},{"id":"leboeuf","label":"Franck Leboeuf Voiture","cat":"culte","file":"salut-cest-frank-leboeuf-complet.mp3","freq":330},{"id":"bismillah","label":"Bismillah Le Soir","cat":"culte","file":"bismillah-le-soir.mp3","freq":261},{"id":"prejent","label":"Préjent !","cat":"culte","file":"mathieu-mateya-prejent.mp3","freq":587},{"id":"maladetoi","label":"T’es Malade Toi","cat":"culte","file":"tes_malade_toi.mp3","freq":349},{"id":"courir","label":"Je Vais Te Faire Courir","cat":"culte","file":"je-vais-te-faire-courrir-pd.mp3","freq":415},{"id":"benvoyons","label":"Ben Voyons Zemmour","cat":"clash","file":"_ben-voyons_-eric-zemmour.mp3","freq":311},{"id":"ohbizarre","label":"Oh Comme C’est Bizarre","cat":"clash","file":"zemmour-oh-comme-cest-bizarre.mp3","freq":466},{"id":"cestbizarre","label":"C’est Bizarre","cat":"clash","file":"zemmour-cest-bizzare.mp3","freq":440},{"id":"macron","label":"For Sure Macron","cat":"clash","file":"for-sure-macron.mp3","freq":370},{"id":"fermephys","label":"Ferme-La Physiquement","cat":"clash","file":"ferme-la-physiquement.mp3","freq":233},{"id":"fermegitan","label":"Ferme Ta Gueule Gitan","cat":"clash","file":"ferme-ta-geule-gitan.mp3","freq":207},{"id":"tagueule","label":"Ta Gueule !","cat":"clash","file":"ta-gueule_6iavH8Q.mp3","freq":196},{"id":"henninul","label":"Henni T’es Nul","cat":"clash","file":"henni-tes-nul_jb1Jn8Z.mp3","freq":261},{"id":"romanos","label":"Dehors Les Romanos","cat":"clash","file":"dehors-les-romanos.mp3","freq":293},{"id":"moigitan","label":"Moi Gitan","cat":"clash","file":"moi-gitantech_c0eRdQf.mp3","freq":493},{"id":"germany","label":"Germany March","cat":"clash","file":"germany-march.mp3","freq":220},{"id":"kaaris","label":"Kaaris","cat":"clash","file":"03078ec69b38dbbf83fe.mp3","freq":180},{"id":"risitas","label":"El Risitas (le rire)","cat":"culte","file":"2df5e526f11b9c7eaea9.mp3","freq":330},{"id":"eddy","label":"Eddy Malou","cat":"culte","file":"7ba6aa4cf3330d4a1d6c.mp3","freq":260},{"id":"republique","label":"La République, c’est moi","cat":"clash","file":"aabe0962b17f7da392a7.mp3","freq":240},{"id":"zemmour","label":"Avec mes abonnés","cat":"clash","file":"0c388593af0a919a2b50.mp3","freq":200},{"id":"finkielkraut","label":"Taisez-vous","cat":"clash","file":"38ac7a597afe93e6fc81.mp3","freq":210},{"id":"un-deux-trois","label":"Le 123","cat":"culte","file":"83d2e7bf820428591c22.mp3","freq":300},{"id":"papacito","label":"Papacito : Daronne","cat":"clash","file":"ceed2a2d219e34794f4c.mp3","freq":190}];
 Object.assign(PAT,{
  bravo:['Mission réussie. Respect, amigos.','Ça, c’est du travail de professionnel.'],
  rate:['Wasted… comme Thomas samedi soir.','Raté. On recommence, et on boit.'],
@@ -330,7 +404,8 @@ Object.assign(PAT,{
 });
 const CATS=[['patron','🎙️','El Patrón','#c9a6ff,#5b2a9e'],['alcool','🍻','Apéro','#ffb703,#e63946'],['gta','🚨','GTA','#ff2a85,#2a6bff'],['sport','⚽','Foot','#16c172,#0b5e45'],['culte','🎬','Culte','#ff8a3d,#ff2a85'],['clash','🥊','Clash','#8b3dff,#2a0b5e']];
 let sbA=null;
-function sbPlay(file){try{if(window.__patA&&!window.__patA.paused)return;if(sbA){sbA.pause()}sbA=new Audio('assets/'+file);sbA.play().catch(()=>{})}catch(e){}}
+const SB_ALT={'bleu-bite.mp3':['bleubite','vendredi-apres-midi-bleu-chicandier.mp3']};
+function sbPlay(file){const alt=SB_ALT[file];if(alt){try{const al=call('audioLinks'),pv=call('playViceSound');if(al&&pv&&al.has(alt[0])){if(sbA)sbA.pause();sbA=null;pv(alt[0]);return}}catch(e){}file=alt[1]}try{if(window.__patA&&!window.__patA.paused)return;if(sbA){sbA.pause()}sbA=new Audio('assets/'+file);sbA.play().catch(()=>{})}catch(e){}}
 function patSay(text){const k=Object.keys(PAT).find(k=>PAT[k].includes(text));const old=PAT._one;PAT._one=[text];patron('_one');}
 function mixer(){
   if(document.getElementById('mx59'))return;
@@ -339,7 +414,7 @@ function mixer(){
   document.body.appendChild(m);
   const tabs=m.querySelector('.mxtabs'),g=m.querySelector('.mxg');
   function showCat(c){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c[0]));g.innerHTML='';
-    const list=c[0]==='patron'?[].concat(...['hola','bleu','boit','bravo','rate','verdict','chaos','money','food','crew','rire','plan','nuit','thomas'].map(k=>PAT[k]||[])).map(t=>({label:t,patron:1})):SB.filter(x=>x.cat===c[0]);
+    const list=c[0]==='patron'?[].concat(...['hola','bleu','boit','bravo','rate','verdict','chaos','money','food','crew','rire','plan','nuit','thomas','federer'].map(k=>PAT[k]||[])).map(t=>({label:t,patron:1})):SB.filter(x=>x.cat===c[0]);
     list.forEach(x=>{const b=document.createElement('button');b.type='button';b.style.background='linear-gradient(135deg,'+c[3]+')';b.innerHTML='<i>'+c[1]+'</i><span></span>';b.querySelector('span').textContent=x.label;
       b.addEventListener('click',()=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),200);if(x.patron){if(sbA)sbA.pause();patSay(x.label)}else sbPlay(x.file)});g.appendChild(b)})}
   CATS.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.c=c[0];b.textContent=c[1]+' '+c[2];b.addEventListener('click',()=>showCat(c));tabs.appendChild(b)});
@@ -401,9 +476,12 @@ const BADGES=[
  ['thomas','⭐','Fan de Thomas','Ouvrir l’onglet Thomas 5 fois',s=>(s.tho||0)>=5],
  ['nuit','🌙','A survécu à la nuit','Utiliser l’appli entre 2 h et 5 h',s=>!!s.nuit],
  ['matin','☕','Debout malgré tout','Utiliser l’appli avant 9 h le week-end',s=>!!s.matin],
- ['tubo','🍢','A survécu au Tubo','Ouvrir l’appli le samedi 27 février',s=>!!s.sam]
+ ['tubo','🍢','A survécu au Tubo','Ouvrir l’appli le samedi 27 février',s=>!!s.sam],
+ ['roger','🎾','Groupie de Roger','Finir une partie d’« Ambre ou Roger ? »',s=>(s.roger||0)>=1],
+ ['fidele','💍','Bon pour le mariage','60 % Ambre ou plus à « Ambre ou Roger ? »',s=>(s.ambre||0)>=60],
+ ['traitre','😱','Traître à la nation','Choisir Djokovic. Sérieusement.',s=>(s.djoko||0)>=1]
 ];
-function toast(b){setTimeout(()=>fx(b[0]==='lv'?'niveau':'badge',.6),50);const t=document.createElement('div');t.className='bd61t';t.innerHTML='<i>'+b[1]+'</i><div><small>BADGE DÉBLOQUÉ</small><b></b></div>';t.querySelector('b').textContent=b[2];document.body.appendChild(t);buzz([30,60,30,60,80]);setTimeout(()=>t.classList.add('on'),20);setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),400)},3200)}
+function toast(b){setTimeout(()=>b[0]==='lv'?fx('niveau',.6):patOn&&window.evgPassed&&evgPassed(),50);const t=document.createElement('div');t.className='bd61t';t.innerHTML='<i>'+b[1]+'</i><div><small>BADGE DÉBLOQUÉ</small><b></b></div>';t.querySelector('b').textContent=b[2];document.body.appendChild(t);buzz([30,60,30,60,80]);setTimeout(()=>t.classList.add('on'),20);setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),400)},3200)}
 function stat(k,v){if(v===undefined)ST[k]=(ST[k]||0)+1;else ST[k]=v;ST.got=ST.got||{};BADGES.forEach(b=>{if(!ST.got[b[0]]&&b[4](ST)){ST.got[b[0]]=1;toast(b)}});try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}}
 (()=>{const d=new Date(),h=d.getHours(),ds=d.toISOString().slice(0,10);if(h>=2&&h<5)ST.nuit=1;if(h<9&&(d.getDay()===6||d.getDay()===0))ST.matin=1;if(ds==='2027-02-27')ST.sam=1;setTimeout(()=>stat('_open'),4000)})();
 /* -- Profil -- */
@@ -435,6 +513,7 @@ function soiree(){
   B('🔵','Bleu Bite !','#1e6bff,#00c2ff',()=>{bb();fx('bleu');setTimeout(upTp,400)});
   B('🎙️','Gage pour Thomas','#ff2a85,#7b2ff7',()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()});
   B('⚡','Réflexes','#16c172,#0b5e45',reflex);
+  B('🎾','Ambre ou Roger ?','#1f7a3d,#c9b037',rogerGame,1);
   B('🎲','Son au hasard','#ffd166,#c77d00',()=>{sbPlay(R(SB).file);stat('son')});
   B('🎛️','Table de mixage','#8b3dff,#2a0b5e',mixer);
   B('💰','Paris & comptes','#43ffbe,#0f6e8f',()=>{const b=fnc()&&[...fnc().querySelectorAll('.fn-grid button')].find(x=>/Paris/.test(x.textContent));b&&b.click()});
@@ -442,11 +521,11 @@ function soiree(){
   B('🏆','Récap','#c9a6ff,#5b2a9e',()=>{const b=fnc()&&[...fnc().querySelectorAll('.fn-grid button')].find(x=>/R.cap/.test(x.textContent));b&&b.click()});
   const L=blueLvl();const tp=document.createElement('div');tp.className='tp';tp.innerHTML='<div class="hd63"><img alt="" src="assets/thomas-tete-v63.webp"><img class="bl" alt="" src="assets/thomas-tete-v63.webp"></div><div><b></b><small></small></div>';
   const upTp=()=>{const l=blueLvl();tp.querySelector('.bl').style.opacity=l.o;tp.querySelector('b').textContent='Thomas : '+l.t.toLowerCase();tp.querySelector('small').textContent='Bleu Bite : '+l.c+' 🔵 · '+(ST.carte||0)+' cartes tirées'};upTp();
-  const PL=['Règle n°1 : Thomas ne paie jamais.','Règle n°2 : celui qui regarde son téléphone boit.','Règle n°3 : on ne dit pas « mariage », on dit « fin de carrière ».','Règle n°4 : Thomas doit trinquer avec tout le monde.','Règle n°5 : interdit de dire « je rentre ».','Règle n°6 : la policía a toujours raison.'];
+  const PL=['Règle n°1 : Thomas ne paie jamais.','Règle n°2 : celui qui regarde son téléphone boit.','Règle n°3 : on ne dit pas « mariage », on dit « fin de carrière ».','Règle n°4 : Thomas doit trinquer avec tout le monde.','Règle n°5 : interdit de dire « je rentre ».','Règle n°6 : la policía a toujours raison.','Règle n°7 : dire « Djokovic » devant Thomas coûte une gorgée. À Thomas.','Règle n°8 : non, Federer ne viendra pas. Il coûte trop cher.','Règle n°9 : Thomas a le droit de parler de Federer 30 secondes par heure.'];
   const pl=document.createElement('p');pl.className='pl';pl.textContent=R(PL);
   m.insertBefore(pl,g);m.insertBefore(tp,pl);
   const plT=setInterval(()=>{if(!m.isConnected)return clearInterval(plT);pl.textContent=R(PL);upTp()},9000);
-  B('🎁','Surprise !','#58fff2,#8b3dff',()=>{fx('surprise',.3);const f=R([drink,reflex,()=>{bb();upTp()},()=>{sbPlay(R(SB).file)},()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()}]);f()},1);
+  B('🎁','Surprise !','#58fff2,#8b3dff',()=>{fx('surprise',.3);const f=R([drink,reflex,rogerGame,()=>{bb();upTp()},()=>{sbPlay(R(SB).file)},()=>{const b=fnc()&&fnc().querySelector('.fn-big');b&&b.click()}]);f()},1);
   document.body.appendChild(m);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}catch(e){}
   setTimeout(()=>fx('soiree',.8),400);
@@ -601,7 +680,7 @@ function tvScreen(){
   m.innerHTML='<div class="l"><img class="ps" alt="" src="assets/gzt-home-v56.webp"></div><div class="r"><div class="cd"><small>DÉPART DANS</small><b></b></div><div class="th"><div class="hd63"><img alt="" src="assets/thomas-tete-v63.webp"><img class="bl" alt="" src="assets/thomas-tete-v63.webp"></div><div><b class="lv"></b><span class="bc"></span></div></div><h4>★ MOST WANTED</h4><ol class="mw"></ol><h4>📍 DERNIERS SIGNALEMENTS</h4><ul class="sg"></ul><p class="rg"></p></div><button type="button" class="fs">Plein écran</button>';
   document.body.appendChild(m);document.body.style.overflow='hidden';
   m.querySelector('.fs').addEventListener('click',()=>{try{document.documentElement.requestFullscreen()}catch(e){}});
-  const PL=['Règle n°1 : Thomas ne paie jamais.','Celui qui regarde son téléphone boit.','On ne dit pas « mariage », on dit « fin de carrière ».','Interdit de dire « je rentre ».','La policía a toujours raison.','Bleu Bite : on appuie, Thomas bleuit.'];
+  const PL=['Règle n°1 : Thomas ne paie jamais.','Celui qui regarde son téléphone boit.','On ne dit pas « mariage », on dit « fin de carrière ».','Interdit de dire « je rentre ».','La policía a toujours raison.','Bleu Bite : on appuie, Thomas bleuit.','Federer au mariage ? Non, il coûte trop cher.','Dire « Djokovic » : une gorgée pour Thomas.'];
   let k=0;
   function tick(){
     const T=Date.parse('2027-02-26T15:00:00+01:00')-Date.now();const cd=m.querySelector('.cd b');
@@ -632,15 +711,15 @@ function castShare(){
 /* ---- V68 : réalisateur sonore : un son de la banque à chaque action, puis parfois El Patrón ---- */
 const FX={
  bleu:[['bleubite','bleu'],['vendredibleu','bleu']],
- boit:[['alcoolcool','boit'],['sardines','boit'],['couscous','boit']],
- equipe:[['sardines','equipe'],['tchoin','equipe'],['bismillah','nuit']],
- duel:[['courir','chaos'],['outusors','chaos']],
+ boit:[['viensboire','boit'],['jaimeboire','boit'],['alcoolcool','boit'],['sardines','boit'],['couscous','boit']],
+ equipe:[['sardines','equipe'],['tchoin','equipe'],['bambino','equipe'],['viensboire','equipe'],['bismillah','nuit']],
+ duel:[['courir','chaos'],['outusors','chaos'],['fermerossa','chaos']],
  quiz:[['cestbizarre','verdict'],['ohbizarre','verdict']],
  joker:[['malentendu','oui']],gage:[['presente','rire'],['jacquouille','rire']],
- rapide:[['siuuuu','rapide'],['mission','bravo']],lent:[['gta6wasted','lent'],['merdasse','lent'],['gtavdeath','rate']],
- triche:[['tagueule','triche'],['pasbien','triche']],
- badge:[['mission','bravo']],niveau:[['policia','bleu']],soiree:[['gtasan','nuit'],['tchoin','nuit']],
- thomas:[['toctoc','thomas'],['policia','thomas']],reset:[['terminebonsoir',null]],surprise:[['risitas','rire'],['riredamiens','rire'],['un-deux-trois','jeux']]
+ rapide:[['mission','bravo']],lent:[['gta6wasted','lent'],['merdasse','lent'],['gtavdeath','rate']],
+ triche:[['tagueule','triche'],['pasbien','triche'],['fermerossa','triche'],['menfin','triche']],
+ badge:[['mission','bravo']],niveau:[['policia','bleu']],soiree:[['gtasan','nuit'],['tchoin','nuit'],['bambino','nuit']],
+ thomas:[['tonpasse','thomas'],['toctoc','thomas'],['policia','thomas']],reset:[['terminebonsoir',null]],surprise:[['empire','rire'],['risitas','rire'],['riredamiens','rire'],['un-deux-trois','jeux']]
 };
 let fxLast=0;
 function fx(kind,patP){
@@ -655,10 +734,10 @@ window.evgFx=fx;
 /* ---- V69 : déclencheurs sonores dans toute l'appli ---- */
 Object.assign(FX,{
  accueil:[['gtasan','hola'],['ahshit','hola']],plan:[['toctoc','plan'],['malentendu','plan']],jeux:[['un-deux-trois','jeux'],['melange','jeux']],
- tel:[['toctoc','tel'],['presente','tel']],money:[['zembenvoyons','money'],['benvoyons','money'],['ohbizarre','money']],
+ tel:[['toctoc','tel'],['presente','tel']],roger:[['siuuuu','federer'],['ohbizarre','federer'],['malentendu','federer']],djoko:[['tagueule','federer'],['pasbien','federer'],['fermerossa','federer']],money:[['benvoyons','money'],['ohbizarre','money'],['menfin','money']],
  vote:[['macron','oui'],['prejent','oui']],photo:[['monsieur','rire'],['riredamiens','rire']],roue:[['melange','jeux']],
- recap:[['mission','bravo'],['perpignan','bravo']],sortir:[['tchoin','nuit'],['bismillah','nuit']],wanted:[['policia','thomas'],['jacquouille','thomas']],
- ferme:[['terminebonsoir',null]],rire:[['risitas','rire'],['riredamiens','rire']]
+ recap:[['mission','bravo'],['perpignan','bravo']],sortir:[['tchoin','nuit'],['bismillah','nuit'],['bambino','nuit'],['viensboire','nuit']],wanted:[['policia','thomas'],['jacquouille','thomas']],
+ ferme:[['terminebonsoir',null]],rire:[['empire','rire'],['menfin','rire'],['risitas','rire'],['riredamiens','rire']]
 });
 function fxFor(b){
   if(b.closest('#b57,#mx59,#sr61,#ad64,#pf61,#cs62,#evgTeaserVid')||b.id==='t55Blue')return null;
@@ -688,7 +767,7 @@ const PJ=[
  {id:'policia',n:'La Policía',img:'assets/pj-policia-v71.webp',snd:'policia',l:['Contrôle d’alcoolémie, señor !','Thomas, souffle dans le ballon.','Papiers, et une gorgée.']},
  {id:'fumadora',n:'La Fumadora',img:'assets/pj-fumadora-v71.webp',snd:'fumer',l:['Encore bleu ? J’adore.','Mmh… un homme bleu, c’est mon style.','Tu fumes, Thomas ? Non, tu bleuis.']},
  {id:'toro',n:'El Toro',img:'assets/pj-toro-v71.webp',snd:'courir',l:['Olé ! Le taureau a vu bleu.','Je charge, ou tu bois ?','Même dans l’arène, personne n’est aussi bleu.']},
- {id:'roger',n:'Señor Roger',img:'assets/pj-roger-v71.webp',snd:'mission',l:['Jeu, set et bleu bite.','Service gagnant : une gorgée pour Thomas.','Même à Wimbledon, jamais vu ce bleu.']},
+ {id:'roger',n:'Señor Roger',img:'assets/pj-roger-v71.webp',snd:'mission',l:['Jeu, set et bleu bite.','Service gagnant : une gorgée pour Thomas.','Même à Wimbledon, jamais vu ce bleu.','Ton mariage ? Désolé Thomas, j’ai piscine.','L’invitation ? Mon agent a bien ri du budget.','Tu m’aimes plus qu’Ambre ? Entre nous, elle a un doute.','Vingt Grands Chelems, et je finis à te regarder boire.']},
  {id:'patron',n:'El Patrón',img:'assets/pj-patron-v71.webp',snd:null,l:null}
 ];
 window.EVG_PJ=PJ;
@@ -730,22 +809,23 @@ window.evgBleu=bleuScreen;
 
 /* ---- V72 : la bande débarque partout ---- */
 const CAM={
- accueil:[['policia','Bienvenue au QG. Personne ne sort sans Thomas.'],['patron','Hola amigos. Thomas est toujours recherché.']],
- plan:[['roger','Un bon plan, c’est comme un revers : il faut de la préparation.'],['policia','Le programme ? On le respecte… à peu près.']],
- jeux:[['toro','On joue ? Le perdant boit, olé !'],['roger','Nouvelle partie, nouveau set.']],
- thomas:[['fumadora','Ah, l’onglet de mon futur marié préféré.'],['policia','Dossier Thomas : très chargé.']],
+ accueil:[['policia','Bienvenue au QG. Personne ne sort sans Thomas.'],['patron','Hola amigos. Thomas est toujours recherché.'],['roger','Je passais. Non, je ne reste pas pour le mariage.']],
+ plan:[['roger','Un bon plan, c’est comme un revers : il faut de la préparation.'],['roger','Le 13 mars ? Ah non, ce jour-là je lave ma raquette.'],['policia','Le programme ? On le respecte… à peu près.']],
+ jeux:[['toro','On joue ? Le perdant boit, olé !'],['roger','Nouvelle partie, nouveau set.'],['roger','Concentre-toi, Thomas. Djokovic, lui, ne lâche jamais.']],
+ thomas:[['fumadora','Ah, l’onglet de mon futur marié préféré.'],['policia','Dossier Thomas : très chargé.'],['roger','Encore toi ? Range ce poster, Ambre arrive.'],['policia','On a trouvé 14 posters de Federer. Et une photo d’Ambre. Petite.']],
  boit:[['toro','Bebe, bebe, bebe !'],['fumadora','Une gorgée pour moi aussi, chéri.'],['patron',null]],
  equipe:[['roger','Tout le monde lève son verre. Fair-play.'],['toro','La manada boit ensemble !']],
  duel:[['toro','Duel ! Que gagne le plus fort.'],['roger','Balle de match.']],
- money:[['patron',null],['fumadora','L’argent ? Thomas ne paie jamais, chéri.']],
- vote:[['roger','Vote serré. Comme une finale.'],['policia','Le vote est enregistré. Pas de triche.']],
+ money:[['patron',null],['fumadora','L’argent ? Thomas ne paie jamais, chéri.'],['roger','Mon cachet pour le mariage ? Vends le pick-up. Et la maison.']],
+ vote:[['roger','Vote serré. Comme une finale.'],['roger','Ce vote se joue à deux balles de match. Ça ne te rappelle rien ?'],['policia','Le vote est enregistré. Pas de triche.']],
  wanted:[['policia','On l’a repéré ! Toutes les unités !'],['fumadora','Je l’ai vu passer… il était très bleu.']],
  sortir:[['fumadora','Ce bar ? Je connais le patron.'],['toro','On sort ! L’arène nous attend.']],
  recap:[['roger','Classement final : très beau tournoi.'],['patron',null]],
- rapide:[['roger','Réflexes de champion.']],lent:[['toro','Même un taureau endormi est plus rapide.'],['policia','Réflexes : suspects. Souffle là-dedans.']],
+ rapide:[['roger','Réflexes de champion.'],['roger','Belle volée. Presque digne de moi. Presque.']],lent:[['toro','Même un taureau endormi est plus rapide.'],['roger','Djokovic l’aurait eue, celle-là.'],['policia','Réflexes : suspects. Souffle là-dedans.']],
  triche:[['policia','Tricheur ! Au poste !']],badge:[['roger','Bravo, trophée mérité.'],['patron',null]],
  soiree:[['fumadora','La nuit commence, mes chéris.'],['toro','Fiesta ! Olé !']],gage:[['fumadora','Un gage ? J’adore regarder.'],['toro','Gage ! Pas de pitié.']],
- photo:[['fumadora','Prends-moi en photo aussi.']],quiz:[['policia','Interrogatoire. Réponds vite.']],joker:[['roger','Joker joué. Élégant.']]
+ photo:[['fumadora','Prends-moi en photo aussi.'],['roger','Un selfie ? Pour toi, Thomas, ce sera le tarif fan.']],quiz:[['policia','Interrogatoire. Réponds vite.']],joker:[['roger','Joker joué. Élégant.']],
+ roger:[['roger','Invité au mariage ? Je coûte trop cher, Thomas.'],['roger','Tu connais mon palmarès par cœur. Et la date d’anniversaire d’Ambre ?'],['fumadora','Federer ? Joli revers. Mais il ne m’a jamais rappelée non plus.'],['policia','Fan de Federer au dernier degré. Aucun traitement connu.'],['toro','Moi je suis pour Djokovic. Olé !']]
 };
 let camLast=0;
 function cameo(kind,force){
@@ -759,7 +839,7 @@ function cameo(kind,force){
   if(id==='patron'){lastPat=0;patAuto(kind==='money'?'money':kind==='recap'||kind==='badge'?'bravo':'boit',1,200)}
 }
 window.evgCameo=cameo;
-setInterval(()=>{if(document.hidden)return;if(Math.random()<.5)cameo(R(['accueil','thomas','boit','wanted','sortir']))},200000);
+setInterval(()=>{if(document.hidden)return;if(Math.random()<.5)cameo(R(['accueil','thomas','boit','wanted','sortir','roger','roger']))},200000);
 
 /* ---- V75 : toutes les entrées « Dossier Thomas » mènent à l'onglet Thomas ---- */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a,[role=button]');if(!b||b.closest('#t55'))return;

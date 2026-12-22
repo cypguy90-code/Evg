@@ -32,8 +32,8 @@ arena.addEventListener('pointerdown',()=>{if(sOn)sMiss++});
 sTally();
 
 /* ---------- Machine à gages ---------- */
-const ACTS=['offre un shot à','fait un câlin de 10 secondes à','porte sur son dos','chante une sérénade à','échange son t-shirt avec','déclare sa flamme à','devient le garde du corps de','demande en mariage','imite pendant une minute','paie la prochaine caña de','masse les épaules de','écrit un poème pour'];
-const EXTRA=['le barman','un inconnu','le vigile','la table d’à côté','le chauffeur de taxi'];
+const ACTS=['offre un shot à','fait un câlin de 10 secondes à','porte sur son dos','chante une sérénade à','échange son t-shirt avec','déclare sa flamme à','devient le garde du corps de','demande en mariage','imite pendant une minute','paie la prochaine caña de','masse les épaules de','écrit un poème pour','sert un ace imaginaire à','réclame un autographe de Federer à'];
+const EXTRA=['le barman','un inconnu','le vigile','la table d’à côté','le chauffeur de taxi','le poster de Federer'];
 let slotBusy=false;
 const glue=(act,t)=>/ à$/.test(act)&&t.startsWith('le ')?act.slice(0,-1)+'au '+t.slice(3):/ de$/.test(act)&&t.startsWith('le ')?act.slice(0,-2)+'du '+t.slice(3):/ de$/.test(act)&&t.startsWith('un ')?act.slice(0,-2)+'d’'+t:act+' '+t;
 $('dxSlotGo').onclick=()=>{if(slotBusy)return;slotBusy=true;$('dxSlotGo').disabled=true;
@@ -45,9 +45,9 @@ $('dxSlotGo').onclick=()=>{if(slotBusy)return;slotBusy=true;$('dxSlotGo').disabl
     setTimeout(()=>{clearInterval(iv);r.textContent=final[i];r.classList.remove('spin');buzz(15);if(i===2)done()},800+i*600)})};
 
 /* ---------- Tribunal ---------- */
-const CHARGES=['d’avoir commandé un Coca sans rien dedans','d’avoir regardé son téléphone 14 fois en une heure','d’avoir dit « je rentre tôt ce soir »','d’avoir dansé comme un tonton de mariage','d’avoir perdu le groupe pendant 20 minutes','d’avoir prononcé « cerveza » avec l’accent de Béziers','d’avoir refusé un shot offert','d’avoir parlé boulot en pleine soirée','d’avoir pris un selfie tout seul','d’avoir bâillé avant minuit'];
-const GUILTY=['Coupable ! Un shot d’amende, payable immédiatement.','Coupable ! Travaux d’intérêt général : il porte les verres du groupe.','Coupable ! Il présente ses excuses au groupe, à genoux.','Coupable ! Il commande la prochaine tournée en espagnol.'];
-const FREE=['Acquitté. L’accusateur boit à sa place.','Innocent. La cour s’excuse et trinque avec lui.','Relaxé au bénéfice du doute. Tournée générale d’eau.'];
+const CHARGES=['d’avoir commandé un Coca sans rien dedans','d’avoir regardé son téléphone 14 fois en une heure','d’avoir dit « je rentre tôt ce soir »','d’avoir dansé comme un tonton de mariage','d’avoir perdu le groupe pendant 20 minutes','d’avoir prononcé « cerveza » avec l’accent de Béziers','d’avoir refusé un shot offert','d’avoir parlé boulot en pleine soirée','d’avoir pris un selfie tout seul','d’avoir bâillé avant minuit','d’avoir réservé une place à Federer sur le plan de table','d’avoir dit du bien de Djokovic','d’avoir appelé Ambre « Roger » dans son sommeil'];
+const GUILTY=['Coupable ! Un shot d’amende, payable immédiatement.','Coupable ! Travaux d’intérêt général : il porte les verres du groupe.','Coupable ! Il présente ses excuses au groupe, à genoux.','Coupable ! Il commande la prochaine tournée en espagnol.','Coupable ! Il regarde Wimbledon 2019 en entier. Sans mouchoir.'];
+const FREE=['Acquitté. L’accusateur boit à sa place.','Innocent. La cour s’excuse et trinque avec lui.','Relaxé au bénéfice du doute. Tournée générale d’eau.','Innocent. Le Hawk-Eye est formel : la balle était bonne.'];
 let cYes=0,cNo=0,cOpen=false,cName='';
 fill($('dxCWho'),'Thomas');
 function cDraw(){$('dxCYes').textContent='Coupable · '+cYes;$('dxCNo').textContent='Innocent · '+cNo;['dxCYes','dxCNo','dxCEnd'].forEach(id=>$(id).disabled=!cOpen)}

@@ -27,6 +27,10 @@ const N=[
  ['y','Yohann','💃','evg','Costume de flamenco taille Thomas : trouvé. 💃'],
  ['cy','Cyprien','🗺️','evg','Itinéraire validé : 14 bars, 0 Ferrari.'],
  ['ax','Axel','🏎️','evg','C’est moi qui conduis. Toi, tu fais « box, box, box » en silence.'],
+ ['a','Ambre','assets/bride11.webp','roger','Pourquoi il y a une assiette « Roger F. » sur le plan de table ?'],
+ ['mm','Maman','🏡','roger','Mon chéri, ton Federer, il mange de tout ? C’est pour le traiteur.'],
+ ['c','Clément','assets/clem12.webp','roger','J’ai demandé le tarif de Federer. On peut avoir son cousin. Ou son sac.'],
+ ['th','Théo','🎙️','djoko','J’ai mis une blague sur Djokovic dans le discours. Une petite. De quatre minutes.'],
 ];
 let shown=0,closed=0,timer=0,last=-1;
 const el=document.createElement('button');el.type='button';el.id='vzNotif';el.setAttribute('aria-live','polite');
