@@ -6,7 +6,7 @@
 if(window.EVG_VOIX)return;
 var TTS='/api/fish-tts',KEY='evg_voix_choix',SECRET=Date.parse('2027-02-26T10:00:00+01:00');
 var GAP=75000,GAP_RESULTAT=30000,GAP_JEU=20000,ATTENTE=15000,MAXFILE=3;
-var mods={},ordre=['patron','tecnico','debilo'],file=[],encours=null,dernier=0,derniereVoix='',lus={},dlg=null,bulle=null,onglet='tecnico';
+var mods={},ordre=['patron','tecnico','debilo'],file=[],encours=null,dernier=0,derniereVoix='',lus={},dlg=null,bulle=null,onglet='patron';
 /* Moments déjà commentés par El Patrón (v55) → moments des trois voix. Le reste lui est laissé. */
 var KIND={hola:'accueil',matin:'accueil',plan:'accueil',thomas:'accueil',crew:'accueil',jeux:'defi',gage:'defi',duel:'defi',bravo:'reussite',rate:'echec',boit:'apero',equipe:'apero',food:'apero',nuit:'sortie',tel:'notif',federer:'federer'};
 function g(n){try{return new Function('return typeof '+n+'!=="undefined"?'+n+':undefined')()}catch(e){}}
@@ -54,7 +54,7 @@ function erreur(s,m){
 /* Récupère la voix : cache du téléphone d'abord, serveur ensuite. */
 async function obtenir(m,text){
   var cache=null,res=null,k=new Request('/__voix/'+m.id+'/'+encodeURIComponent(text));
-  try{cache=await caches.open('evg-'+m.id+(m.id==='patron'?'-v1':'-voix-v1'));res=await cache.match(k)}catch(e){}
+  try{cache=await caches.open('evg-'+m.id+(m.id==='patron'?'-v1':'-voix-v1'));res=await cache.match(k);if(!res&&m.id==='patron')res=await cache.match('/__patron-cache/'+encodeURIComponent(text))}catch(e){}
   if(!res){
     if(!navigator.onLine)throw 'reseau';
     var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},45000);
@@ -97,7 +97,9 @@ async function suivant(){
       if(occupe()||ecranPris()||muet()||choix()==='off')return fini(x);
       if(x.r.jeu&&Date.now()-x.t>14000)return fini(x); /* trop tard pour commenter l'action, mais la phrase est en cache */
     }
-    x.url=URL.createObjectURL(blob);au.src=x.url;
+    x.url=URL.createObjectURL(blob);
+    if(x.r.libre&&!x.r.url)x.r.url=URL.createObjectURL(blob); /* gardé pour « Télécharger » */
+    au.src=x.url;
     au.onended=function(){fini(x)};
     au.onerror=function(){fini(x)};
     /* Coupé par un autre son (Mission Passed, bouton…) : on n'insiste pas. */
@@ -196,7 +198,7 @@ function carte(){
   if(carteEl)return placer();
   var c=el('section');c.id='voixCarte';c.setAttribute('aria-label','Les trois voix');
   var h=el('div','vh');h.append(el('b',null,'Les 3 voix'));
-  var tout=el('button','vt','Toutes les répliques');tout.type='button';tout.onclick=function(){ouvrir()};h.append(tout);
+  var tout=el('button','vt','Ouvrir le menu');tout.type='button';tout.onclick=function(){ouvrir()};h.append(tout);
   var gr=el('div','vg');
   ordre.forEach(function(id){var m=mods[id];if(!m)return;
     var b=el('button','vb');b.type='button';b.dataset.voix=id;couleurs(b,m);b.append(el('i',null,m.icone),el('b',null,m.nom),el('small',null,'Écouter'));
@@ -213,40 +215,101 @@ function auHasard(m){
   ajouter(m,hasard(L.filter(function(r){return (lus[m.id+r.t]||0)===min})),true);
 }
 
-/* ---- Panneau : qui commente + toutes les répliques ---- */
+/* ---- Menu des voix : texte libre + répliques rangées par thèmes dépliables ---- */
+/* [clé, icône, nom, moments des modules, clés des répliques courtes d'origine d'El Patrón (PAT, v55)] */
+var THEMES=[
+  ['accueil','👋','Bienvenue et présentations','accueil','hola plan thomas crew'],
+  ['defi','🎯','Défis','defi','jeux'],
+  ['reussite','🏆','Victoire','reussite gagne','bravo rapide oui'],
+  ['echec','💀','Défaite','echec perd','rate lent triche verdict non'],
+  ['apero','🍻','Apéro','apero','bleu boit equipe food'],
+  ['sortie','🌙','Soirée et sorties','sortie','nuit chaos'],
+  ['pause','😴','Temps mort','pause','rire'],
+  ['notif','📣','Annonces et ragots','notif','tel money'],
+  ['federer','🎾','Federer','federer','federer'],
+  ['lendemain','☕','Lendemain et retour','lendemain fin','matin'],
+  ['j','🎮','Les mini-jeux','j',''],
+  ['z','🌆','Vice Zaragoza','z',''],
+  ['f','🚗','La Fuga 3D','f','']
+];
+/* Phrases à toucher pour remplir le champ. Celles d'El Patrón viennent de son écran d'origine. */
+var IDEES={
+  tecnico:['¡Atención! Thomas entre sur le terrain, et il a déjà soif !','¡Goool de Thomas! Le bar est en délire !','Carton rouge pour celui qui boit de l’eau !','Mi-temps ! Tout le monde au comptoir, ¡vamos!','La VAR confirme : c’est bien Thomas qui paie… ah non, jamais !','Federer s’échauffe ! Non, pardon, c’est le serveur !','Ambre regarde le match, attention à la prochaine passe !'],
+  debilo:['Wesh Thomas, c’est par où l’Espagne ?','J’ai commandé des tapas, y m’ont donné des petites assiettes, l’arnaque.','Moi j’suis pas bourré, c’est le sol qui bouge.','Federer, c’est celui qui fait du vélo, non ?','Qui a vu ma chaussure ? L’autre, pas celle-là.','Bleu bite ! J’sais pas pourquoi, mais ça m’fait rire.','Ambre, si t’entends ça, c’est pas moi.']
+};
+var ouverts={},textes={},libres={},patLignes=null,commente=null;
+function idees(m){return m.id==='patron'?[].map.call(document.querySelectorAll('#vpChips button'),function(b){return b.textContent}):IDEES[m.id]||[]}
+function theme(m,t){
+  var ev=t[3].split(' '),L=visibles(m).filter(function(r){return ev.indexOf(r.e.split(/[ :]/)[0])>=0});
+  if(m.id==='patron'&&t[4]&&window.evgPAT){
+    if(!patLignes)patLignes={};
+    if(!patLignes[t[0]])patLignes[t[0]]=[].concat.apply([],t[4].split(' ').map(function(k){return window.evgPAT[k]||[]})).map(function(x){return {t:x,e:''}});
+    L=patLignes[t[0]].concat(L);
+  }
+  return L;
+}
 function ouvrir(id){
   if(id&&mods[id])onglet=id;
   if(typeof window.dismissPanel==='function')try{window.dismissPanel()}catch(e){}
   if(!dlg){
-    dlg=el('dialog');dlg.id='voixPanneau';dlg.setAttribute('aria-label','Les voix de l\'EVG');
-    dlg.innerHTML='<div class="ph"><b>Les 3 voix</b><button type="button" class="px" aria-label="Fermer">✕</button></div><p class="pl">Qui commente pendant le jeu ?</p><div class="pc"></div><div class="po" role="tablist"></div><p class="pi" aria-live="polite"></p><div class="pr"></div>';
+    dlg=el('dialog');dlg.id='voixPanneau';dlg.setAttribute('aria-label','Les 3 voix');
+    dlg.innerHTML='<div class="ph"><b>Les 3 voix</b><button type="button" class="px" aria-label="Fermer">✕</button></div><div class="po" role="tablist"></div><p class="pi" aria-live="polite"></p><div class="pr"></div>';
     dlg.querySelector('.px').onclick=function(){dlg.close()};
     dlg.addEventListener('click',function(e){e.stopPropagation();if(e.target===dlg)dlg.close()});
     dlg.addEventListener('close',function(){if(encours&&encours.manuel){file=[];couper()}});
+    ordre.forEach(function(i){var b=el('button');b.append(el('i',null,mods[i].icone),el('span',null,mods[i].nom));b.type='button';b.dataset.o=i;b.setAttribute('role','tab');couleurs(b,mods[i]);b.onclick=function(){onglet=i;info('');liste();maj()};dlg.querySelector('.po').append(b)});
+    /* Réglage « qui commente », replié en bas du menu, commun aux trois voix. */
+    commente=el('details','pt pq');commente.append(resume('⚙️','Qui commente pendant le jeu ?',''),el('div','pc'));
     [['tous','🎲 Les trois']].concat(ordre.map(function(i){return [i,mods[i].icone+' '+mods[i].nom]}),[['off','🔇 Personne']]).forEach(function(c){
-      var b=el('button',null,c[1]);b.type='button';b.dataset.c=c[0];b.onclick=function(){ecrire(KEY,c[0]);if(c[0]==='off'){file=[];couper()}maj()};dlg.querySelector('.pc').append(b)});
-    ordre.forEach(function(i){var b=el('button',null,mods[i].icone+' '+mods[i].nom.replace('El ',''));b.type='button';b.dataset.o=i;b.setAttribute('role','tab');couleurs(b,mods[i]);b.onclick=function(){onglet=i;info('');liste();maj()};dlg.querySelector('.po').append(b)});
+      var b=el('button',null,c[1]);b.type='button';b.dataset.c=c[0];b.onclick=function(){ecrire(KEY,c[0]);if(c[0]==='off'){file=[];couper()}maj()};commente.lastChild.append(b)});
     document.body.appendChild(dlg);
   }
   info('');liste();if(!dlg.open)dlg.showModal();maj();
 }
 function info(t){if(dlg)dlg.querySelector('.pi').textContent=t||''}
+function resume(ic,nom,n){var s=el('summary');s.append(el('i',null,ic),el('b',null,nom),el('small',null,n));return s}
+function dire(m,r){if(entendu()&&encours.r===r){file=[];couper();return}info('');ajouter(m,r,true)}
+/* « Fais-le parler » : texte libre, phrases prêtes, réécouter, télécharger. */
+function parleur(m){
+  var f=el('div','pa'),l=el('label',null,'Écris, '+m.nom+' le dit'),t=el('textarea'),n=el('small'),go=el('button','pgo'),ch=el('div','ph2'),row=el('div','pw'),re=el('button',null,'↺ Réécouter'),dl=el('a',null,'⬇ Télécharger');
+  t.id='voixTexte';l.htmlFor=t.id;t.maxLength=300;t.rows=3;t.value=textes[m.id]||'';t.placeholder=idees(m)[0]||'';
+  go.type=re.type='button';
+  function compte(){textes[m.id]=t.value;n.textContent=t.value.length+' / 300';go.disabled=!t.value.trim()}
+  t.oninput=compte;
+  go.onclick=function(){
+    var x=t.value.trim();if(!x)return;var r=libres[m.id];
+    if(!r||r.t!==x)r=libres[m.id]={t:x,e:'',libre:1};
+    t.blur();dire(m,r);
+  };
+  re.onclick=function(){if(libres[m.id])dire(m,libres[m.id])};
+  dl.download='el-'+m.id+'.mp3';
+  idees(m).forEach(function(c){var b=el('button',null,insec(c));b.type='button';b.onclick=function(){t.value=c;compte()};ch.append(b)});
+  row.append(re,dl);f.append(l,t,n,ch,go,row);compte();return f;
+}
 function liste(){
   var m=mods[onglet],box=dlg.querySelector('.pr');box.textContent='';box.scrollTop=0;couleurs(box,m);
-  if(m.id==='patron'&&window.vzPatron){var e=el('button','pe','✍️ Lui faire dire ton propre texte');e.type='button';e.onclick=function(){dlg.close();window.vzPatron()};box.append(e)}
-  var titre=false;
-  visibles(m).forEach(function(r){
-    if(r.jeu&&!titre){titre=true;box.append(el('p','pg','Dans les jeux'))}
-    var b=el('button','pp');b.type='button';b._r=r;b.append(el('i',null,'▶'),el('span',null,insec(r.t)));
-    b.onclick=function(){if(entendu()&&encours.r===r){file=[];couper();return}info('');ajouter(m,r,true)};box.append(b)});
+  box.append(parleur(m),el('p','pg','Ses répliques'));
+  THEMES.forEach(function(t){
+    var L=theme(m,t);if(!L.length)return;
+    var d=el('details','pt'),k=m.id+t[0],c=el('div','pd');d.dataset.t=t[0];d.append(resume(t[1],t[2],String(L.length)),c);
+    L.forEach(function(r){
+      var b=el('button','pp');b.type='button';b._r=r;b.append(el('i',null,'▶'),el('span',null,insec(r.t)));
+      b.onclick=function(){dire(m,r)};c.append(b)});
+    d.open=!!ouverts[k];d.addEventListener('toggle',function(){ouverts[k]=d.open});box.append(d)});
+  box.append(commente);
 }
 function maj(){
   var c=carteEl;
   if(c)c.querySelectorAll('.vb').forEach(function(b){var on=!!encours&&encours.m.id===b.dataset.voix&&(encours.manuel||encours.joue);b.classList.toggle('on',on);b.querySelector('small').textContent=on?(encours.joue?'Couper':'Arrive…'):'Écouter'});
   if(!dlg)return;
-  dlg.querySelectorAll('.pc button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.c===choix()))});
+  dlg.querySelectorAll('.pc button').forEach(function(b){var on=b.dataset.c===choix();b.setAttribute('aria-pressed',String(on));if(on)commente.querySelector('summary small').textContent=b.textContent.replace(/^\S+ /,'')});
   dlg.querySelectorAll('.po button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.o===onglet))});
   dlg.querySelectorAll('.pp').forEach(function(b){var on=!!encours&&encours.r===b._r;b.classList.toggle('on',on);b.firstChild.textContent=on?(encours.joue?'■':'…'):'▶'});
+  var go=dlg.querySelector('.pgo'),r=libres[onglet],m=mods[onglet],en=!!encours&&encours.r===r&&!!r;
+  if(go){
+    go.textContent=en?(encours.joue?'■ Arrêter':'Il s’éclaircit la voix…'):'▶ Faire parler '+m.nom;go.classList.toggle('on',en);
+    var w=dlg.querySelector('.pw');w.hidden=!(r&&r.url);if(r&&r.url)w.lastChild.href=r.url;
+  }
 }
 
 /* ---- Mini-jeux du QG ---- */
@@ -371,15 +434,19 @@ var css='#voixCarte{margin:14px 0;padding:14px;border-radius:18px;background:#16
 '#voixPanneau{margin:auto;width:min(520px,100vw);max-width:100vw;height:min(92dvh,860px);max-height:92dvh;box-sizing:border-box;padding:0 14px 14px;border:1px solid #ffffff24;border-radius:22px;background:#120b20;color:#fff;font-family:Inter,system-ui}'+
 '#voixPanneau[open]{display:flex;flex-direction:column}#voixPanneau::backdrop{background:#07040dcc}'+
 '#voixPanneau .ph{display:flex;align-items:center;justify-content:space-between;padding-top:10px}#voixPanneau .ph b{font:400 30px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:1px}#voixPanneau .px{width:44px;height:44px;border:0;border-radius:50%;background:#ffffff14;color:#fff;font-size:18px}'+
-'#voixPanneau .pl{margin:8px 0;font:700 14px Inter,system-ui}#voixPanneau .pc{display:flex;flex-wrap:wrap;gap:6px}#voixPanneau .pc button{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #ffffff2e;background:#ffffff0d;color:#fff;font:700 13px Inter,system-ui}#voixPanneau .pc button[aria-pressed=true]{background:#fff;color:#140a20}'+
-'#voixPanneau .po{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px}#voixPanneau .po button{min-height:46px;padding:0 2px;border:0;border-bottom:3px solid #ffffff24;background:none;color:#fff;font:800 14px Inter,system-ui;opacity:.75}#voixPanneau .po button[aria-selected=true]{border-color:var(--c1);opacity:1}'+
-'#voixPanneau .pi{margin:0;font:700 13px Inter,system-ui;color:#ffb3c4}#voixPanneau .pi:not(:empty){margin:8px 0 0}#voixPanneau .pr{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:10px}'+
-'#voixPanneau .pp{display:flex;gap:12px;width:100%;margin:0 0 8px;padding:12px;border:1px solid #ffffff1c;border-radius:14px;background:#ffffff0a;color:#fff;text-align:left;font:500 14px/1.45 Inter,system-ui}#voixPanneau .pp i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c1);color:#140a20;font:900 13px/32px Inter,system-ui;text-align:center}#voixPanneau .pp.on{border-color:var(--c1);background:var(--c2)}'+
-'#voixPanneau .pe{width:100%;min-height:48px;margin:0 0 10px;border:1px dashed #ffd21f;border-radius:14px;background:none;color:#ffd21f;font:800 14px Inter,system-ui}'+
-'#voixPanneau .pg{margin:18px 0 10px;font:400 24px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:1px}'+
+'#voixPanneau .po{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}#voixPanneau .po button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:68px;padding:6px 2px;border:2px solid #ffffff24;border-radius:16px;background:#ffffff0a;color:#fff;font:800 13px/1.2 Inter,system-ui}#voixPanneau .po i{font-style:normal;font-size:24px;line-height:1.1}#voixPanneau .po button[aria-selected=true]{border-color:var(--c1);background:var(--c2)}'+
+'#voixPanneau .pi{margin:0;font:700 13px Inter,system-ui;color:#ffb3c4}#voixPanneau .pi:not(:empty){margin:8px 0 0}#voixPanneau .pr{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-top:14px}'+
+'#voixPanneau .pa{position:relative}#voixPanneau .pa label{display:block;margin-bottom:6px;font:800 14px Inter,system-ui}#voixPanneau .pa textarea{display:block;width:100%;box-sizing:border-box;padding:12px 12px 24px;border:1px solid #ffffff3d;border-radius:14px;background:#07040d;color:#fff;font:500 16px/1.4 Inter,system-ui;resize:none}#voixPanneau .pa textarea::placeholder{color:#a79fba}#voixPanneau .pa textarea:focus{outline:2px solid var(--c1);outline-offset:0}#voixPanneau .pa>small{display:block;margin:-22px 12px 0 0;position:relative;height:22px;text-align:right;font:600 12px Inter,system-ui;color:#c9c2d8;pointer-events:none}'+
+'#voixPanneau .ph2{display:flex;gap:8px;margin:10px 0 0;padding:0 0 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}#voixPanneau .ph2::-webkit-scrollbar{display:none}#voixPanneau .ph2 button{flex:none;max-width:230px;min-height:48px;padding:6px 12px;border:1px solid #ffffff2e;border-radius:12px;background:#ffffff0d;color:#fff;font:600 13px/1.3 Inter,system-ui;text-align:left}'+
+'#voixPanneau .pgo{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:14px;background:var(--c1);color:#140a20;font:900 16px Inter,system-ui}#voixPanneau .pgo:disabled{opacity:.45}#voixPanneau .pw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#voixPanneau .pw[hidden]{display:none}#voixPanneau .pw>*{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #ffffff2e;border-radius:12px;background:none;color:#fff;font:700 14px Inter,system-ui;text-decoration:none}'+
+'#voixPanneau .pg{margin:22px 0 10px;font:400 24px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:1px}'+
+'#voixPanneau .pt{margin:0 0 8px;border:1px solid #ffffff24;border-radius:14px;background:#ffffff0a}#voixPanneau .pt summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}#voixPanneau .pt summary::-webkit-details-marker{display:none}#voixPanneau .pt summary i{font-style:normal;font-size:20px}#voixPanneau .pt summary b{flex:1;min-width:0;font:800 15px/1.25 Inter,system-ui}#voixPanneau .pt summary small{font:700 13px Inter,system-ui;color:#c9c2d8}'+
+'#voixPanneau .pt summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 3px 0 4px;border:solid var(--c1);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}#voixPanneau .pt[open] summary::after{margin-top:5px;transform:rotate(225deg)}#voixPanneau .pt[open]{border-color:var(--c1)}'+
+'#voixPanneau .pd{padding:0 8px 2px}#voixPanneau .pq{margin-top:22px}#voixPanneau .pc{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 14px}#voixPanneau .pc button{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #ffffff2e;background:#ffffff0d;color:#fff;font:700 13px Inter,system-ui}#voixPanneau .pc button[aria-pressed=true]{background:#fff;color:#140a20}'+
+'#voixPanneau .pp{display:flex;gap:12px;width:100%;margin:0 0 8px;padding:12px;border:1px solid #ffffff1c;border-radius:12px;background:#07040d66;color:#fff;text-align:left;font:500 14px/1.45 Inter,system-ui}#voixPanneau .pp i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c1);color:#140a20;font:900 13px/32px Inter,system-ui;text-align:center}#voixPanneau .pp.on{border-color:var(--c1);background:var(--c2)}'+
 '.voix3d #voixBulle{top:calc(178px + env(safe-area-inset-top));bottom:auto;left:12px;right:auto;width:min(290px,64vw);margin:0;padding:6px 0 6px 10px;gap:8px;transform:translateX(-120%)}.voix3d #voixBulle.on{transform:none}.voix3d #voixBulle i{font-size:22px}.voix3d #voixBulle span{font-size:12px;-webkit-line-clamp:6}'+
 '@media (orientation:landscape){.voix3d #voixBulle{top:calc(46px + env(safe-area-inset-top));left:0;right:0;margin:0 auto;width:min(340px,42vw);transform:translateY(-300%)}}'+
-'@media (prefers-reduced-motion:reduce){#voixBulle{transition:none}}';
+'@media (prefers-reduced-motion:reduce){#voixBulle,#voixPanneau .pt summary::after{transition:none}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 /* Attendre que les trois modules soient chargés : sinon la carte se dessine sans ses boutons (réseau lent). */
 function demarrer(){if(JEU3D)return demarrer3D();[0,500,1500,3500].forEach(function(t){setTimeout(brancher,t)})}

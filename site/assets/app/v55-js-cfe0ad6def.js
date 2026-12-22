@@ -235,7 +235,7 @@ async function patron(kind){
   }catch(e){patBusy=false}
   setTimeout(()=>{patBusy=false},9000);
 }
-window.evgPatronReact=patron;
+window.evgPatronReact=patron;window.evgPAT=PAT;
 
 /* ---- V77 : « Ambre ou Roger ? », le test de fidélité du fan absolu de Federer ---- */
 /* Dilemme : [question, [[réponse, points Ambre, points Roger, réaction, 'djoko'?], …]] */
