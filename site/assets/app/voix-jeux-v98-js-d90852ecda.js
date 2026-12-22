@@ -106,6 +106,23 @@ perd:["C’est pas grave, perdre c’est gagner dans l’autre sens !","Aïe ! T
 'z:arrete':["Au poste ! Demande la chambre avec vue !"],
 'z:ko':["Il dort ! Chut, il dort ! Ah non, il s’est fait éclater !","Relève-toi frérot ! Le sol il est à personne, faut le rendre !"]
 };
+/* V98 : les phrases de commentateur de Cyprien et leurs variantes. Victoires des mini-jeux, de La Fuga 3D et de Vice Zaragoza. */
+T['gagne z:gagne f:gagne']=[
+"Il lui a laissé la carte de visite !",
+"Il lui a mis la carte de visite !",
+"Il a nettoyé la lunette !",
+"Il lui a nettoyé la lunette, messieurs dames !",
+"Il lui a mis le pyjama, messieurs dames !",
+"Il va venir lui faire l’amour sans préliminaires ! Laissez la carte de visite !",
+"Le toucher de velours… la caresse !",
+"Sortez les pyjamas et allez vous coucher !",
+"Oh là là ! La carte de visite, posée sur la table, avec le numéro et l’adresse !",
+"Il lui a mis le pyjama, les chaussons, et il a éteint la lumière ! ¡Buenas noches!",
+"La lunette est propre, messieurs dames ! On peut se voir dedans !",
+"Il a sonné, il est entré, il a laissé la carte de visite et il est reparti ! ¡Qué clase!",
+"Le pyjama est offert, la carte de visite est dans la poche ! ¡Golazo!"
+];
+T['j:duel']=T['j:duel'].concat(["Un des deux va rentrer en pyjama, messieurs dames !"]);
 function ajoute(m,o){Object.keys(o).forEach(function(k){o[k].forEach(function(t){m.repliques.push({e:k,jeu:1,t:t})})})}
 if(window.EVG_VOIX){ajoute(EVG_VOIX.modules.tecnico,T);ajoute(EVG_VOIX.modules.debilo,D)}
 })();
