@@ -1,11 +1,11 @@
-/* Teasers (V106 : conversations entre les trois voix) : quinze transmissions brouillées, programmées jusqu'à la veille de l'EVG : une par protagoniste, des sujets du groupe, puis tous ensemble.
+/* Teasers (V110 : conversations entre les trois voix) : quinze transmissions brouillées, programmées jusqu'à la veille de l'EVG : une par protagoniste, des sujets du groupe, puis tous ensemble.
    Jamais plein écran d'office : un bandeau « appel entrant », et la scène démarre au toucher (l'iPhone exige ce toucher pour la voix).
    Un seul bandeau, pour la plus récente non vue. Le profil Thomas ne voit rien. Rien n'est écrit dans Firebase. */
 (()=>{
 const VUS='evg_teasers_vus',RELANCES='evg_teasers_relances',FIN=Date.parse('2027-02-26T00:00:00+01:00');
 const P='assets/pj-',V='-v71.webp';
 const QUI={
- patron:{n:'El Patrón',c:'#f5b942',i:P+'patron'+V},tecnico:{n:'El Técnico',c:'#16c172',e:'📻'},debilo:{n:'El Débilo',c:'#a45cff',e:'🤪'},
+ patron:{n:'El Patrón',c:'#f5b942',i:P+'patron-v109.webp'},tecnico:{n:'El Técnico',c:'#16c172',i:P+'tecnico-v108.webp',x:'68%'},debilo:{n:'El Débilo',c:'#a45cff',i:P+'debilo-v108.webp',i2:P+'debilo-miami-v108.webp'},
  fumadora:{n:'La Fumadora',c:'#ff2a85',i:P+'fumadora'+V},policia:{n:'La Policía',c:'#58a6ff',i:P+'policia'+V},
  toro:{n:'El Toro',c:'#ff6b3d',i:P+'toro'+V},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger'+V},
  noel:{n:'Noël du cartel',c:'#ff5a5f',e:'🎄'},
@@ -436,7 +436,7 @@ function jouer(t,apercu){
   scene={fermer};
   const brouille=e=>{ef.className='ef '+(e||'');d.classList.toggle('tord',e==='tord');d.classList.add('fort');clearTimeout(flash);flash=setTimeout(()=>d.classList.remove('fort'),260)};
   const dire=s=>{tx.textContent=s.replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');tx.classList.toggle('pt',s.length>44);tx.classList.toggle('tp',s.length>90)};
-  const visage=k=>{const p=k&&QUI[k];im.className='im'+(p?' on':'')+(p&&p.e?' e':'');im.style.backgroundImage=p&&p.i?'url('+p.i+')':'';im.style.backgroundSize=k==='tous'?'86% auto':'';im.textContent=p&&p.e||''};
+  const visage=k=>{const p=k&&QUI[k];im.className='im'+(p?' on':'')+(p&&p.e?' e':'');im.style.backgroundImage=p&&p.i?'url('+(p.i2&&T.indexOf(t)%2?p.i2:p.i)+')':'';im.style.backgroundPositionX=p&&p.x||'';im.style.backgroundSize=k==='tous'?'86% auto':'';im.textContent=p&&p.e||''};
   const boutons=(...l)=>bs.replaceChildren(...l);
   const attendre=ms=>new Promise(r=>{h=setTimeout(r,ms)});
   function parler(url){return new Promise(r=>{au.onended=()=>r(true);au.onerror=()=>r(false);au.onpause=()=>{if(!au.ended)r(false)};au.src=url;au.play().catch(()=>r(false))})}
@@ -517,7 +517,7 @@ function ouvrir(){
   const x=btn('','✕',fin);x.setAttribute('aria-label','Fermer');en.append(el('h2',null,'Les transmissions'),x);
   T.forEach(t=>{
     const q=QUI[t.id],ouvert=t.t<=now(),b=btn(ouvert?'':'lk','',()=>jouer(t,!ouvert)),s=el('span');
-    if(ouvert||chef){if(q.i){const i=el('img');i.src=q.i;i.alt='';b.append(i)}else b.append(el('i',null,q.e))}
+    if(ouvert||chef){if(q.i){const i=el('img');i.src=q.i;i.alt='';if(q.x)i.style.objectPosition=q.x+' 10%';b.append(i)}else b.append(el('i',null,q.e))}
     if(!ouvert){const c=el('canvas');b.append(c);friture(c,false);b.disabled=!chef}
     s.append(el('b',null,ouvert||chef?q.n:'Ligne brouillée'),ouvert?(vus().includes(t.id)?'Réécouter':'Nouveau'):'Le '+date(t)+(chef?' · aperçu':''));
     b.append(s);gr.append(b)});
