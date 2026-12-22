@@ -1,4 +1,4 @@
-/* Teasers (V105 : conversations entre les trois voix) : huit transmissions brouillées, programmées jusqu'à la veille de l'EVG, une par protagoniste puis tous ensemble.
+/* Teasers (V106 : conversations entre les trois voix) : quinze transmissions brouillées, programmées jusqu'à la veille de l'EVG : une par protagoniste, des sujets du groupe, puis tous ensemble.
    Jamais plein écran d'office : un bandeau « appel entrant », et la scène démarre au toucher (l'iPhone exige ce toucher pour la voix).
    Un seul bandeau, pour la plus récente non vue. Le profil Thomas ne voit rien. Rien n'est écrit dans Firebase. */
 (()=>{
@@ -8,10 +8,124 @@ const QUI={
  patron:{n:'El Patrón',c:'#f5b942',i:P+'patron'+V},tecnico:{n:'El Técnico',c:'#16c172',e:'📻'},debilo:{n:'El Débilo',c:'#a45cff',e:'🤪'},
  fumadora:{n:'La Fumadora',c:'#ff2a85',i:P+'fumadora'+V},policia:{n:'La Policía',c:'#58a6ff',i:P+'policia'+V},
  toro:{n:'El Toro',c:'#ff6b3d',i:P+'toro'+V},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger'+V},
+ noel:{n:'Noël du cartel',c:'#ff5a5f',e:'🎄'},
+ reveillon:{n:'Les bonnes résolutions',c:'#ffd166',e:'🎆'},
+ clement:{n:'La caméra de Clément',c:'#58fff2',e:'📹'},
+ charles:{n:'Le Ministère',c:'#ffb703',e:'🥃'},
+ biz:{n:'Le biz du Débilo',c:'#a45cff',e:'💸'},
+ match:{n:'Le grand match',c:'#16c172',e:'⚽'},
+ alerte:{n:'Fuite de dernière minute',c:'#ff3b30',e:'🚨'},
  tous:{n:'Toute la bande',c:'#ffd166',i:'assets/thomas-tete-v63.webp'}
 };
 /* pas : [voix, ce qu'elle dit, ce qui s'affiche (vide = la réplique), effet, personnage montré (vide = celui qui parle)]. rep : [réponse, chute]. Dépôt public : ne rien écrire ici qui dévoile une surprise. */
 const T=[
+{id:'noel',d:'2026-12-24T18:00',a:'GROS COLIS.\nIl est emballé dans du jambon.',b:'Ouvrir le paquet',f:'JOYEUX NOËL.\nMême au journaliste.',pas:[
+ ['patron','Joyeux Noël, señores. Le cartel offre un jambon à chacun.','JOYEUX NOËL.\nLe cartel régale.','scan'],
+ ['tecnico','Un jambon ! Et moi, j’ai reçu une boîte de pastilles pour la gorge !'],
+ ['patron','C’était un cadeau pour nous tous.','','tord'],
+ ['debilo','Moi j’ai demandé au Père Noël s’il cherchait un associé. Il fait tout à perte, le mec. Zéro biz.'],
+ ['tecnico','Et Thomas ? Qu’est-ce qu’il a demandé, Thomas ?'],
+ ['patron','Une raquette. Un bandeau. Et Federer.'],
+ ['tecnico','Et Ambre, elle a demandé quoi ?'],
+ ['patron','Qu’il range la raquette, le bandeau et Federer.'],
+ ['debilo','Patrón, y a un paquet pour toi. C’est gros, ça a deux grandes oreilles !','DEUX GRANDES OREILLES ?','mire'],
+ ['patron','Enfin. La coupe.'],
+ ['debilo','Ah non. C’est un lapin.'],
+ ['patron','Pas content.'],
+ ['debilo','Oh là, il va mettre un triplé ! Rangez le sapin !'],
+ ['tecnico','¡Golazo! Le lapin est titulaire, la coupe reste à la maison !','','rouge']],
+ rep:[['Merci pour le jambon','Il te sera facturé. Le cartel n’est pas une association.'],['Pauvre Patrón','Il a gardé le lapin. Il lui parle, le soir.']]},
+{id:'reveillon',d:'2026-12-31T18:00',a:'DERNIER APPEL DE L’ANNÉE.\nPersonne ne s’écoute.',b:'Souhaiter la bonne année',f:'BONNE ANNÉE.\nPas un mot à Thomas.',pas:[
+ ['tecnico','Dernière journée du championnat, messieurs dames ! L’année deux mille vingt-six rentre au vestiaire !','L’ANNÉE 2026\nRENTRE AU VESTIAIRE.','scan'],
+ ['patron','Bonne résolution : cette année, je gagne la coupe.'],
+ ['tecnico','Je l’ai archivée, celle-là ! J’ai la même phrase en cassette, en disque et en streaming !','','rouge'],
+ ['debilo','Moi ma résolution, c’est d’arrêter de vendre des trucs que j’ai pas. J’en ai déjà vendu douze, des résolutions.'],
+ ['patron','Et le journaliste ?'],
+ ['tecnico','Je parlerai moins fort !','JE PARLERAI\nMOINS FORT !','tord'],
+ ['patron','On vient de perdre une vitre.'],
+ ['debilo','Et Thomas, il a pris quoi comme résolution ?'],
+ ['patron','Raconter le BMX en trente-neuf minutes au lieu de quarante.'],
+ ['tecnico','Une minute de gagnée ! C’est l’exploit de l’hiver !'],
+ ['patron','L’année prochaine, il se marie. Mais avant, il est à nous.','AVANT LE MARIAGE,\nIL EST À NOUS.','rouge']],
+ rep:[['Bonne année, Patrón','Il a dit merci. Il a regardé sa montre.'],['Moi, j’arrête l’alcool','Charles vient de s’évanouir.']]},
+{id:'clement',d:'2027-01-23T18:00',a:'ÇA TOURNE.\nTu es dans le champ.',b:'Couper la caméra',f:'ÇA TOURNE ENCORE.\nDis quelque chose.',pas:[
+ ['patron','On a un problème. Il s’appelle Clément. Il filme.','CLÉMENT FILME.','scan'],
+ ['tecnico','Enfin un confrère ! Le grand reportage ! La vérité en images !'],
+ ['patron','Il filme ses pieds une fois sur deux.'],
+ ['tecnico','Les pieds, chez moi, en Argentine, c’est sacré ! Le petit roi, on lui filme que ça !'],
+ ['debilo','Moi il m’a filmé en train de compter mes billets. J’ai recompté pour la caméra, j’en avais plus.','','tord'],
+ ['patron','Ce qui se passe à Saragosse ne va pas chez Ambre.','RIEN NE VA\nCHEZ AMBRE.','rouge'],
+ ['debilo','Trop tard, il a demandé si elle préférait le montage avec ou sans musique.'],
+ ['tecnico','Avec mes commentaires ! Version longue ! Six heures !'],
+ ['patron','Six heures de toi, même Ambre annule le mariage.'],
+ ['debilo','Je peux lui vendre un cache pour l’objectif. C’est une chaussette. Dix balles.'],
+ ['patron','Prends-en deux. Une pour Clément, une pour le journaliste.']],
+ rep:[['Clément, pose ça','Il a zoomé.'],['Je suis bien, là ?','De profil, oui. Reste de profil.']]},
+{id:'charles',d:'2027-01-14T19:00',a:'COMMUNIQUÉ OFFICIEL.\nLe Ministère des Chupitos.',b:'Se mettre au garde-à-vous',f:'LE MINISTRE\nT’ÉCOUTE.',pas:[
+ ['patron','Silence. Le ministre Charles prépare son budget.','LE MINISTRE\nPRÉPARE SON BUDGET.','scan'],
+ ['tecnico','Le ministre entre dans l’hémicycle ! Il pose son plateau ! Il a déjà servi l’opposition !'],
+ ['debilo','C’est un vrai ministre ? Parce que j’ai une histoire de scooter, à la douane…'],
+ ['patron','C’est le seul ministre qui tient ses promesses. Une tournée promise, une tournée servie.'],
+ ['tecnico','Alors que toi, une coupe promise…','','tord'],
+ ['patron','Pas content ? Triplé.'],
+ ['tecnico','Triplé de quoi ? De chaises ? Tu n’as pas quitté le bar !'],
+ ['tecnico','Jamais ! Article premier de la Constitution : Thomas ne paie rien !','ARTICLE 1 :\nTHOMAS NE PAIE RIEN.','rouge'],
+ ['debilo','Et l’article deux ?'],
+ ['patron','Un verre d’eau entre deux. Même le cartel respecte l’article deux.','ARTICLE 2 :\nUN VERRE D’EAU ENTRE DEUX.','scan'],
+ ['debilo','L’eau, je la fais à cinq euros.'],
+ ['tecnico','Scandale au Ministère ! Le Débilo a privatisé l’eau !']],
+ rep:[['Vive le ministre','Il te compte dans la prochaine tournée.'],['Je vote contre','Vote enregistré. Un chupito pour toi.']]},
+{id:'biz',d:'2027-02-01T19:00',a:'OFFRE À SAISIR.\nTrès peu légale. Non, pardon : très peu chère.',b:'Voir l’offre',f:'ALORS,\ntu prends ?',pas:[
+ ['debilo','Bienvenue à la boutique de l’ovni ! Tout doit partir, moi le premier !','TOUT DOIT PARTIR.\nLui le premier.','mire'],
+ ['patron','Qu’est-ce que tu vends ?'],
+ ['debilo','Des bouts de pelouse de tes matchs. Très bon état. Personne a couru dessus.'],
+ ['tecnico','¡Magnífico! Il l’a tué ! Avec un bout de pelouse !','','rouge'],
+ ['patron','Combien tu en as vendu ?'],
+ ['debilo','Quatre mille. J’ai acheté une voiture, un snack, et la moitié d’un phare.'],
+ ['tecnico','Quarante ans de presse, et je loue un studio ! Et lui, il a un phare !'],
+ ['debilo','La moitié. Celle qui éclaire pas.','LA MOITIÉ\nQUI N’ÉCLAIRE PAS.','noir'],
+ ['patron','Et pour Thomas, tu as quelque chose ?'],
+ ['debilo','Une photo dédicacée de lui-même. Il l’a achetée deux fois.'],
+ ['tecnico','Et le roi argentin, tu as quelque chose du roi argentin ?'],
+ ['debilo','Un lacet. Mais c’est pas donné, il fait douze centimètres.'],
+ ['patron','Douze centimètres. C’est lui en entier.','','tord']],
+ rep:[['Je prends la pelouse','Vendu. Livraison entre demain et jamais.'],['C’est une arnaque','Il préfère le mot aventure.']]},
+{id:'match',d:'2027-02-08T19:00',a:'EN DIRECT DU STADE.\nIl reste une minute.',b:'Prendre sa place',f:'IL DEMANDE\nton avis.',pas:[
+ ['tecnico','Saragosse, quatre-vingt-dixième minute ! El Patrón est seul devant le but !','SEUL DEVANT LE BUT.','scan'],
+ ['patron','Je contrôle.'],
+ ['tecnico','Il contrôle ! Il se recoiffe ! Il salue un ami en tribune ! Tire, par pitié !'],
+ ['patron','Je choisis mon angle.'],
+ ['tecnico','Il y a sept mètres trente-deux d’angles ! Prends-en un !','','rouge'],
+ ['debilo','Eh, excusez-moi, je passe avec les chips. Attention, chaud devant ! Oh pardon, j’ai marché sur un truc rond.'],
+ ['tecnico','BUT ! Le Débilo a marqué ! ¡Golazo! Avec un plateau de chips !','BUT DU DÉBILO !\nAVEC LES CHIPS !','mire'],
+ ['debilo','C’était à vous, le ballon ? Je peux vous le revendre.'],
+ ['patron','C’était une passe. Ma passe.'],
+ ['tecnico','Le roi argentin a appelé ! Il veut le maillot du vendeur de chips !'],
+ ['patron','Pas content.','PAS CONTENT.','noir'],
+ ['tecnico','Attention ! Quand il n’est pas content, il met un triplé ! Et il part ! Un ! Deux ! Trois !'],
+ ['patron','Triplé.','TRIPLÉ.','rouge'],
+ ['tecnico','Dans le mauvais but ! Les trois ! Dans le mauvais but !','','mire'],
+ ['patron','Je n’ai jamais dit lequel.'],
+ ['tecnico','Et pendant ce temps, Thomas est convaincu qu’il aurait fait mieux ! En BMX !']],
+ rep:[['C’était une passe','El Patrón t’invite à dîner. Il choisira l’angle de la table.'],['Vive les chips','Le Débilo a signé trois ans. Il n’a pas lu.']]},
+{id:'alerte',d:'2027-02-24T19:00',a:'ALERTE.\nTHOMAS A POSÉ UNE QUESTION.',b:'Quelle question ?',f:'TIENS BON.\nPlus qu’un jour et demi.',pas:[
+ ['debilo','Alerte ! Alerte ! Thomas m’a appelé ! Il m’a demandé ce que je faisais ce week-end !','THOMAS A APPELÉ\nLE DÉBILO.','rouge'],
+ ['patron','Et tu as répondu quoi ?'],
+ ['debilo','J’ai paniqué. J’ai dit : rien, je vais pas à Saragosse.','« JE VAIS PAS\nÀ SARAGOSSE. »','noir'],
+ ['tecnico','¡Madre mía! Il l’a dit ! Il l’a dit avec le nom de la ville !'],
+ ['patron','Et lui ?'],
+ ['debilo','Il a dit : c’est où, Saragosse ? J’ai dit : à côté de Marseille.'],
+ ['tecnico','Sauvé par la géographie ! Quel arrêt sur la ligne !','SAUVÉ PAR\nLA GÉOGRAPHIE !','mire'],
+ ['patron','Pas content. Mais alors, pas content du tout.'],
+ ['debilo','Aïe. Triplé ?'],
+ ['patron','Quadruplé.','QUADRUPLÉ.','rouge'],
+ ['patron','Désormais, plus personne ne répond au téléphone. Vous êtes tous malades.'],
+ ['debilo','J’ai des faux certificats. Y en a un où je suis enceinte, mais ça passe.'],
+ ['tecnico','Et moi, je me tais jusqu’à vendredi ! Parole de journaliste !'],
+ ['patron','Dix euros qu’il tient quatre secondes.'],
+ ['tecnico','JE TIENDRAI !','','tord'],
+ ['patron','Deux.','DEUX.','noir']],
+ rep:[['Je n’ai rien dit','Continue comme ça. Encore un jour et demi.'],['Il m’a appelé aussi','Tu as une angine. Depuis maintenant.']]},
 {id:'patron',d:'2026-12-22T18:00',a:'TRANSMISSION INTERCEPTÉE.\nNe prévenez pas Thomas.',b:'Décrocher',pas:[
  ['patron','Señores. Vous êtes dans l’opération.','SEÑORES.\nVous êtes dans l’opération.','scan'],
  ['patron','Vendredi vingt-six février. Saragosse.','26 FÉVRIER.\nSARAGOSSE.','mire'],
@@ -46,6 +160,8 @@ const T=[
  ['tecnico','Mon père est argentin, ma mère est française, et ni l’un ni l’autre n’a compris cette phrase !'],
  ['patron','Personne ne me comprend. C’est le prix de la couronne.'],
  ['tecnico','Le roi, je sais qui c’est ! Il est petit, il est argentin, et le ballon, il le caresse ! Toi, tu le convoques !','','rouge'],
+ ['patron','Pas content ? Triplé.'],
+ ['tecnico','Triplé ! Lui, ses triplés, il les met en chaussons, avant le petit déjeuner !'],
  ['patron','Il est petit. Je l’ai peut-être eu dans ma poche.'],
  ['tecnico','Dans ta poche ? Tu ne lui arrives pas à la cheville, et sa cheville, elle est à vingt centimètres du sol !'],
  ['debilo','Il fait quoi comme poste, le pigeon ? Parce que nous à Marseille, on a des gabians, c’est costaud, ça défend bien.'],
@@ -79,8 +195,9 @@ const T=[
  ['patron','C’était un très beau dos.'],
  ['tecnico','En Argentine, on pleure quand on marque ! Lui, il marque, il regarde sa montre ! Je ne comprends pas cet homme !'],
  ['patron','J’avais rendez-vous avec le cartel. Le cartel du jambon. On ne fait pas attendre le jambon.'],
- ['tecnico','Triplé à l’entraînement, contre des plots ! Et il fait la tête ! Trois buts, et il boude !'],
- ['patron','J’en voulais quatre. Et un des plots m’a mal regardé.'],
+ ['patron','Et puis, quand je ne suis pas content, je mets un triplé.','PAS CONTENT ?\nTRIPLÉ.','rouge'],
+ ['tecnico','Triplé à l’entraînement ! Contre des plots !'],
+ ['patron','Un des plots m’avait mal regardé. Pas content. Triplé.'],
  ['debilo','Et Thomas, il fume ?'],
  ['patron','Thomas, il bleuit.'],
  ['patron','Elle dit aussi : prenez une veste. Le vent de Saragosse ne plaisante pas.','PRENEZ UNE VESTE.','scan','fumadora'],
@@ -104,6 +221,9 @@ const T=[
  ['tecnico','Un de moins ! Un seul !'],
  ['patron','J’ai quitté la France pour devenir une légende. Pas pour qu’on me compare à un arbre.'],
  ['tecnico','Même l’arbre a une coupe ! Le jardinier est passé mardi !'],
+ ['patron','Là, je ne suis pas content. Et tu sais ce que je fais, quand je ne suis pas content.'],
+ ['debilo','Un caprice ?'],
+ ['patron','Un triplé.'],
  ['patron','L’année prochaine, je la gagne.'],
  ['tecnico','Il dit ça tous les ans ! Même la coupe connaît la phrase par cœur !'],
  ['tecnico','Une légende, c’est une histoire que personne n’a vue ! Là-dessus, on est d’accord !','','rouge'],
@@ -198,6 +318,7 @@ const T=[
  ['patron','El Toro s’échauffe. Señor Roger regarde de loin.','El Toro s’échauffe.\nSeñor Roger regarde de loin.','mire','toro'],
  ['tecnico','Et El Patrón ? Il s’échauffe, El Patrón ? Ou il se place ?'],
  ['patron','Demain, je marque. Et tu vas pleurer dans ton micro.'],
+ ['patron','Pas content ? Triplé.','PAS CONTENT ?\nTRIPLÉ.','mire'],
  ['tecnico','Tu as déjà dit ça à Madrid ! La coupe t’attend encore ! Enfin non, elle ne t’attend plus, elle a refait sa vie !'],
  ['tecnico','Si tu marques, je paie ma tournée ! Notez la date ! Elle ne sera jamais payée !','','rouge'],
  ['patron','Je suis venu de France pour être roi. Demain, le roi, c’est Thomas. Juste un week-end. Après, il me rend la couronne.'],
@@ -215,7 +336,7 @@ const T=[
  ['patron','Demain, Saragosse.','DEMAIN,\nSARAGOSSE.','rouge','tous']],
  rep:[['On est prêts','Personne n’est jamais prêt. C’est ça qui est beau.'],['J’ai pas fait mon sac','Il te reste une nuit. Cours.']]}
 ];
-T.forEach(t=>t.t=Date.parse(t.d+':00+01:00'));
+T.forEach(t=>t.t=Date.parse(t.d+':00+01:00'));T.sort((a,b)=>a.t-b.t);
 
 const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const g=n=>{try{return new Function('return typeof '+n+'!=="undefined"?'+n+':undefined')()}catch(e){}};
@@ -342,7 +463,7 @@ function jouer(t,apercu){
   }
   function chute(){
     nom.textContent='● '+q.n.toUpperCase();nom.style.color='';
-    brouille('scan');visage(t.id);dire(t.id==='tous'?'DEMAIN,\nSARAGOSSE.':q.n.toUpperCase()+'\nattend ta réponse.');
+    brouille('scan');visage(t.id);dire(t.id==='tous'?'DEMAIN,\nSARAGOSSE.':t.f||q.n.toUpperCase()+'\nattend ta réponse.');
     boutons(...t.rep.map(([r,s])=>btn('go',r,()=>{
       brouille('tord');dire(s);
       const suiv=T[T.indexOf(t)+1],bout=[btn('go','Raccrocher',fermer),btn('li2','Réécouter',lancer)];
