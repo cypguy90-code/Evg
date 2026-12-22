@@ -1,7 +1,8 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`.bd61t{top:auto!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;transform:translate(-50%,180%)!important;max-width:calc(100vw - 24px)}
+const css=`.dx-h{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif!important;font-weight:900!important;letter-spacing:1px;color:#fff!important;text-shadow:3px 3px 0 #000,0 0 16px #ff2a8599!important;text-transform:uppercase}
+.bd61t{top:auto!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;transform:translate(-50%,180%)!important;max-width:calc(100vw - 24px)}
 .bd61t.on{transform:translate(-50%,0)!important}
 #bb71 .lv b{font-size:clamp(15px,5.6vw,22px)!important;letter-spacing:1px!important}
 #bb71 h1,#bb71 h2,#sr61 h1,#sr61 h2{font-size:clamp(26px,9vw,44px)!important;min-width:0;overflow-wrap:anywhere}
