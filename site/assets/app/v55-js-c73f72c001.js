@@ -1,7 +1,10 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`html{scroll-padding-top:calc(84px + env(safe-area-inset-top))}
+const css=`#gl91{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:14px 16px;border-radius:18px;border:2px solid #ffd166;background:linear-gradient(90deg,#3a2400,#6b3a00);color:#fff;text-align:left;box-shadow:0 0 18px #ffd16655;font-family:Inter,system-ui}
+#gl91 i{font-style:normal;font-size:32px}#gl91 b{display:block;font:900 17px Inter;color:#ffd166;letter-spacing:.5px}#gl91 small{opacity:.85;font-size:13px}#gl91 em{margin-left:auto;font-style:normal;background:#ffd166;color:#2a1600;font-weight:900;border-radius:12px;padding:8px 12px}
+#sr61 .gl91s{background:linear-gradient(135deg,#ffb703,#a0522d)!important}
+html{scroll-padding-top:calc(84px + env(safe-area-inset-top))}
 #tab-plan h2,#tab-plan h3{font-size:clamp(22px,7.4vw,34px)!important}
 .dx-h{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif!important;font-weight:900!important;letter-spacing:1px;color:#fff!important;text-shadow:3px 3px 0 #000,0 0 16px #ff2a8599!important;text-transform:uppercase}
 .bd61t{top:auto!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;transform:translate(-50%,180%)!important;max-width:calc(100vw - 24px)}
@@ -898,6 +901,18 @@ function hookJouer78(){
   if(mm&&sg&&!document.getElementById('sr66Cast')){const c=document.createElement('button');c.type='button';c.id='sr66Cast';c.innerHTML='<i>📺</i><span>Mettre l’appli sur la télé</span>';c.addEventListener('click',()=>{try{document.getElementById('more').close()}catch(e){}setTimeout(cast,60)});sg.parentNode.insertBefore(c,sg.nextSibling)}
 }
 setInterval(()=>{try{hookJouer78()}catch(e){}},800);
+function openGlasses(){try{const m=document.getElementById('sr61');if(m&&m.offsetParent!==null){const q=m.querySelector('.x');q&&q.click()}}catch(e){}
+  try{switchTab('challenges')}catch(e){}
+  setTimeout(()=>{const t=[...document.querySelectorAll('#dzHub .dz-tile')].find(b=>/Compteur de verres/.test(b.textContent));if(t){t.click();setTimeout(()=>{const c=document.getElementById('mwCount');c&&c.scrollIntoView({block:'start'})},400)}},250)}
+window.evgGlasses=openGlasses;
+function hookGlasses91(){
+  const h=document.getElementById('hqHome');
+  if(h&&!document.getElementById('gl91')){const cd=h.querySelector('.vzTimer');
+    if(cd){const b=document.createElement('button');b.type='button';b.id='gl91';b.innerHTML='<i>🍺</i><span><b>COMPTEUR DE VERRES</b><small>Qui a bu le plus ce week-end ?</small></span><em>+1</em>';b.addEventListener('click',openGlasses);cd.parentNode.insertBefore(b,cd.nextSibling)}}
+  const g=document.querySelector('#sr61 .gr');
+  if(g&&!g.querySelector('.gl91s')){const b=document.createElement('button');b.type='button';b.className='w gl91s';b.textContent='🍺 Compteur de verres';b.addEventListener('click',openGlasses);g.insertBefore(b,g.children[1]||null)}
+}
+setInterval(()=>{try{hookGlasses91()}catch(e){}},800);
 /* ---- Le plan + Sur place ---- */
 function sw(panel,which){
   if(!panel||panel.querySelector('#p55sw'))return;

@@ -1,4 +1,4 @@
-// Vraies notifications (V91) : abonnements des téléphones et rappels du programme, 15 min avant.
+// Vraies notifications (V93) : abonnements des téléphones et rappels du programme, 15 min avant.
 // Abonnés dans le KV PUSH, un par clé « sub:<empreinte> ». Firebase est seulement lu, jamais écrit.
 const PROG = "https://evg-thomas-default-rtdb.europe-west1.firebasedatabase.app/evg/v2/league/prog.json";
 const SITE = "https://evg.cypguy90.workers.dev";

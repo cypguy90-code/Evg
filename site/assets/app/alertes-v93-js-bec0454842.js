@@ -1,7 +1,7 @@
-/* Alertes (V91) : vraies notifications, reçues même appli fermée. Rappels du programme rempli par le groupe,
+/* Alertes (V93) : vraies notifications, reçues même appli fermée. Rappels du programme rempli par le groupe,
    envoyés par le Worker (/api/push/*). Rien n'est écrit dans Firebase. */
 (()=>{
-const FAIT='evg_push_v91',NON='evg_push_non';
+const FAIT='evg_push_v93',NON='evg_push_non';
 const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const ua=navigator.userAgent;
 const IOS=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);

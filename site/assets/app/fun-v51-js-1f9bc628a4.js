@@ -236,7 +236,7 @@ function showRecap(){
   document.body.appendChild(o);
 }
 
-/* 6. Notifications El Patrón, 15 min avant chaque étape (bannière dans l'appli ; les vraies notifications sont dans alertes-v91). */
+/* 6. Notifications El Patrón, 15 min avant chaque étape (bannière dans l'appli ; les vraies notifications sont dans alertes-v93). */
 function notifTick(){
   if(document.hidden||document.querySelector('dialog[open]')||document.body.matches('.teaser-active,.f-driving')||document.getElementById('whoModal')||(function(s){return s&&s.offsetParent})(document.getElementById('gtaTeaserSplash')))return;
   var t=now().getTime(),seen={};try{seen=JSON.parse(localStorage.getItem('evg_fun_notif')||'{}')}catch(e){}
