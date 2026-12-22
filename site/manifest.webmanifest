@@ -1,0 +1,11 @@
+{
+  "name": "EVG de Thomas",
+  "short_name": "EVG Thomas",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090714",
+  "theme_color": "#090714",
+  "icons": [{ "src": "/assets/app/img-e834a23005.png", "sizes": "512x512", "type": "image/png" }]
+}

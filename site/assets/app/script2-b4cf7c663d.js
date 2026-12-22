@@ -1,20 +1,6 @@
 
         // Installation en application sur l'écran d'accueil
         (function () {
-            const icon = "/assets/app/img-e834a23005.png";
-            if (location.protocol.startsWith('http')) {
-                const url = location.origin + location.pathname;
-                const manifest = {
-                    name: 'EVG de Thomas', short_name: 'EVG Thomas', id: url, start_url: url,
-                    scope: location.origin + '/', display: 'standalone',
-                    background_color: '#090714', theme_color: '#090714',
-                    icons: [{ src: icon, sizes: '512x512', type: 'image/png' }]
-                };
-                const link = document.createElement('link');
-                link.rel = 'manifest';
-                link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
-                document.head.appendChild(link);
-            }
             let deferred = null;
             window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
             window.installApp = async function () {

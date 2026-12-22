@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" id="appIcon" href="/assets/app/img-9eac01bcbc.png">
     <meta name="theme-color" content="#090714">
     <meta name="mobile-web-app-capable" content="yes">
@@ -197,6 +198,7 @@ body:has(#whoModal) .evg-nav{visibility:hidden}
 <button onclick="panel('crew')" class="who" aria-label="Changer de participant"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7A4 4 0 1 0 8 7A4 4 0 1 0 16 7ZM4 21Q4 14 12 14T20 21Z"/></svg><b id="crewName">Profil</b>⌄</button>
 <button onclick="panel('more')" aria-label="Menu de l’application"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6H20M4 12H20M4 18H20"/></svg></button></div></div><dialog class="sheet" id="crew" aria-label="Qui es-tu ?" onclick="if(event.target===this)this.close()"><div><div class="sheethead">Qui es-tu ?<button aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button></div>                <div id="participantsBar"></div>
 </div></dialog><dialog class="sheet" id="more" aria-label="Vice Zaragoza" onclick="if(event.target===this)this.close()"><div><div class="sheethead">Vice Zaragoza<button aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button></div><div class="tools">        <button type="button" id="installBtn" onclick="installApp()" style="background:#f9d479" aria-label="Installer l'application"><i class="fa-solid fa-mobile-screen-button"></i>Installer</button>
+        <button type="button" id="alertesBtn" onclick="evgAlertes.ouvrir()" style="background:#ff8ac4" aria-label="Alertes du week-end">🔔 Alertes</button>
         <button id="vzReact" type="button" onclick="radio.mode()">Répliques ON</button><button id="autoAudio" type="button" onclick="radio.toggle()">Sons auto ON</button>
         <button type="button" onclick="openGtaTeaser()" style="background:#ff9f5a" aria-label="Teaser"><i class="fa-solid fa-film"></i>Revoir le teaser</button>
         <a class="evg-animation" href="assets/1797452823024.mp4" target="_blank" rel="noopener">🎬 Voir le GIF animé</a>
@@ -1074,10 +1076,10 @@ function openFuga3D(e){
         <span id="floatingBleuCount" class="ml-0.5 px-2 py-0.5 rounded-xl bg-black/50 text-sky-200 text-xs font-black shrink-0">0</span>
     </button>
 </div>
-    <script src="assets/app/onboard-v32-js-9d7b771e2e.js"></script>
+    <script src="assets/app/onboard-v32-js-01dc93f6eb.js"></script>
     <script src="assets/app/intro-v88-js-d320324ab0.js"></script>
     <script src="assets/app/script1-5ad12cdb23.js"></script>
-    <script src="assets/app/script2-9b93ecdc12.js"></script>
+    <script src="assets/app/script2-b4cf7c663d.js"></script>
 <div class="mw"><dialog id="mwDialog" aria-labelledby="mwQuestion"><form onsubmit="event.preventDefault();mwSubmit()"><small id="mwContext"></small><h3 id="mwQuestion"></h3><select required aria-labelledby="mwQuestion" id="mwSelect"></select><p id="mwHint"></p><button>Confirmer</button><button type="button" class="mwAlt" id="mwRemove" onclick="mwSubmit(true)">Retirer</button><button type="button" class="mwAlt" onclick="mwEl('mwDialog').close()">Retour</button></form></dialog></div><link rel="stylesheet" id="sp-style" href="assets/app/sp-style-7aed8698d8.css">
 <script id="sp-script" src="assets/app/sp-script-8fb678361f.js"></script>
 <button type="button" id="dxTop" aria-label="Remonter en haut de la page">↑</button>
@@ -1295,7 +1297,7 @@ window.vzGag=function(id){
 
 <link rel="stylesheet" id="vz-mw-css" href="assets/app/vz-mw-css-271e54b584.css">
 <script id="now-js" src="assets/app/now-v54b-js-42b37f78cc.js" defer></script><script id="vz-mw-js" src="assets/app/vz-mw-js-1cdf4ada40.js"></script>
-<script id="vz-phd-js" src="assets/app/photo-defis-v33-js-4a3e990ac6.js"></script><script id="fun-js" src="assets/app/fun-v51-js-2ac792458e.js"></script><script id="qg52-js" src="assets/app/qg-v52-js-06a0d35602.js"></script><script id="g53-js" src="assets/app/games-v53-js-7e000a97c2.js"></script><script id="v55-js" src="assets/app/v55-js-c73f72c001.js"></script>
+<script id="vz-phd-js" src="assets/app/photo-defis-v33-js-4a3e990ac6.js"></script><script id="fun-js" src="assets/app/fun-v51-js-1f9bc628a4.js"></script><script id="qg52-js" src="assets/app/qg-v52-js-06a0d35602.js"></script><script id="g53-js" src="assets/app/games-v53-js-7e000a97c2.js"></script><script id="v55-js" src="assets/app/v55-js-c73f72c001.js"></script>
 <script id="voix-moteur-js" src="assets/app/voix-moteur-v89-js-732eec4b13.js"></script>
 <script id="voix-tecnico-js" src="assets/app/voix-tecnico-v84-js-a83f9e5e25.js"></script>
 <script id="voix-debilo-js" src="assets/app/voix-debilo-v84-js-0e15ab3ae5.js"></script>
@@ -1342,6 +1344,7 @@ window.FUGA3D = (() => {
 })();
 </script>
 
+<script id="alertes-js" src="assets/app/alertes-v93-js-bec0454842.js"></script>
 <script id="vz-sw">if('serviceWorker' in navigator&&window.isSecureContext)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
 </html>
