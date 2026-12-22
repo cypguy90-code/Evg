@@ -5,7 +5,7 @@
 'use strict';
 if(window.EVG_VOIX)return;
 var TTS='/api/fish-tts',KEY='evg_voix_choix',SECRET=Date.parse('2027-02-26T10:00:00+01:00');
-var GAP=75000,GAP_RESULTAT=30000,ATTENTE=15000,MAXFILE=3;
+var GAP=75000,GAP_RESULTAT=30000,GAP_JEU=20000,ATTENTE=15000,MAXFILE=3;
 var mods={},ordre=['patron','tecnico','debilo'],file=[],encours=null,dernier=0,derniereVoix='',lus={},dlg=null,bulle=null,onglet='tecnico';
 /* Moments déjà commentés par El Patrón (v55) → moments des trois voix. Le reste lui est laissé. */
 var KIND={hola:'accueil',matin:'accueil',plan:'accueil',thomas:'accueil',crew:'accueil',jeux:'defi',gage:'defi',duel:'defi',bravo:'reussite',rate:'echec',boit:'apero',equipe:'apero',food:'apero',nuit:'sortie',tel:'notif',federer:'federer'};
@@ -15,14 +15,19 @@ function lire(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ecrire(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function toast(t){var s=g('showToast');if(s)s(t)}
 function hasard(a){return a[Math.floor(Math.random()*a.length)]}
-function choix(){var c=lire(KEY);return c==='off'||mods[c]?c:'tous'}
+function choix(){var c=lire(KEY);return c==='off'||ordre.indexOf(c)>=0?c:'tous'}
+/* Pages plein écran sans QG : La Fuga 3D (« f ») et Vice Zaragoza (« z »). */
+var JEU3D=/ville\.html/.test(location.pathname)?'z':/^\/fuga3d/.test(location.pathname)?'f':'';
 function muet(){
+  if(JEU3D==='z'&&lire('vz-sound')==='mute'||JEU3D==='f'&&lire('vz_fuga3d_muted')==='1')return true;
   var t=g('tree'),r=g('radio');
   if(t&&t.league&&t.league.fun&&t.league.fun.cfg&&t.league.fun.cfg.mute)return true;
   return lire('t58_pat')==='0'||!!(r&&r.enabled===false);
 }
-function occupe(){var r=g('radio');return !!(r&&r.busy)||!!(window.__patA&&!window.__patA.paused&&!window.__patA.ended)}
+var passant=0;
+function occupe(){var r=g('radio');return Date.now()<passant||!!(window.speechSynthesis&&speechSynthesis.speaking)||!!(r&&r.busy)||!!(window.__patA&&!window.__patA.paused&&!window.__patA.ended)}
 function ecranPris(){
+  if(JEU3D)return document.hidden||!!document.querySelector('.pm.on,.tuto.on');
   var s=document.getElementById('gtaTeaserSplash');
   return document.hidden||window.__introDone!==true||!!document.querySelector('dialog[open]')||document.body.matches('.teaser-active,.f-driving')||!!document.getElementById('whoModal')||!!document.getElementById('obModal')||!!document.getElementById('evgTeaserVid')||!!(s&&s.offsetParent);
 }
@@ -90,6 +95,7 @@ async function suivant(){
       while(occupe()&&Date.now()<fin&&!x.stop)await new Promise(function(r){setTimeout(r,250)});
       if(x.stop)return;
       if(occupe()||ecranPris()||muet()||choix()==='off')return fini(x);
+      if(x.r.jeu&&Date.now()-x.t>14000)return fini(x); /* trop tard pour commenter l'action, mais la phrase est en cache */
     }
     x.url=URL.createObjectURL(blob);au.src=x.url;
     au.onended=function(){fini(x)};
@@ -126,20 +132,22 @@ function piocher(m,ev){
   var min=Math.min.apply(null,L.map(function(r){return lus[m.id+r.t]||0}));
   return hasard(L.filter(function(r){return (lus[m.id+r.t]||0)===min}));
 }
-function voixPour(){
-  var c=choix();if(c!=='tous')return mods[c];
-  var L=ordre.filter(function(i){return mods[i]&&i!==derniereVoix});
-  return mods[hasard(L)];
+/* Voix qui ont quelque chose à dire sur ce moment ; on évite deux fois la même de suite. */
+function choisir(ev){
+  var c=choix(),L=ordre.filter(function(i){return mods[i]&&(c==='tous'||c===i)}).map(function(i){return {m:mods[i],r:piocher(mods[i],ev)}}).filter(function(x){return x.r});
+  var autre=L.filter(function(x){return x.m.id!==derniereVoix});
+  return hasard(autre.length?autre:L);
 }
 function possible(ev){
   if(choix()==='off'||muet()||ecranPris()||encours||file.length)return false;
-  return Date.now()-dernier>=(/^(reussite|echec)$/.test(ev)?GAP_RESULTAT:GAP);
+  return Date.now()-dernier>=(/^[jfz]:/.test(ev)?GAP_JEU:/^(reussite|echec)$/.test(ev)?GAP_RESULTAT:GAP);
 }
 /* Un moment du jeu : p = probabilité qu'une voix le commente. Renvoie true si une voix s'en charge. */
 function evenement(ev,p){
   if(!possible(ev)||Math.random()>(p==null?1:p))return false;
-  var m=voixPour(),r=m&&piocher(m,moment(ev));if(!r)return false;
-  dernier=Date.now();ajouter(m,r,false);return true;
+  var court=ev==='reussite'?'gagne':ev==='echec'?'perd':'';
+  var x=court&&Math.random()<.65&&choisir(court)||choisir(moment(ev));if(!x)return false;
+  dernier=Date.now();ajouter(x.m,x.r,false);return true;
 }
 /* Appelé par v55 juste avant une réplique courte d'El Patrón. true = une des trois voix prend la parole à sa place. */
 function prend(kind){
@@ -200,7 +208,7 @@ function carte(){
   new MutationObserver(placer).observe(qg,{childList:true,subtree:true});
 }
 function auHasard(m){
-  var L=visibles(m).filter(function(r){return !/^(lendemain|fin)$/.test(r.e)});
+  var L=visibles(m).filter(function(r){return !r.jeu&&!/^(lendemain|fin)$/.test(r.e)});
   var min=Math.min.apply(null,L.map(function(r){return lus[m.id+r.t]||0}));
   ajouter(m,hasard(L.filter(function(r){return (lus[m.id+r.t]||0)===min})),true);
 }
@@ -226,7 +234,9 @@ function info(t){if(dlg)dlg.querySelector('.pi').textContent=t||''}
 function liste(){
   var m=mods[onglet],box=dlg.querySelector('.pr');box.textContent='';box.scrollTop=0;couleurs(box,m);
   if(m.id==='patron'&&window.vzPatron){var e=el('button','pe','✍️ Lui faire dire ton propre texte');e.type='button';e.onclick=function(){dlg.close();window.vzPatron()};box.append(e)}
+  var titre=false;
   visibles(m).forEach(function(r){
+    if(r.jeu&&!titre){titre=true;box.append(el('p','pg','Dans les jeux'))}
     var b=el('button','pp');b.type='button';b._r=r;b.append(el('i',null,'▶'),el('span',null,insec(r.t)));
     b.onclick=function(){if(entendu()&&encours.r===r){file=[];couper();return}info('');ajouter(m,r,true)};box.append(b)});
 }
@@ -239,9 +249,77 @@ function maj(){
   dlg.querySelectorAll('.pp').forEach(function(b){var on=!!encours&&encours.r===b._r;b.classList.toggle('on',on);b.firstChild.textContent=on?(encours.joue?'■':'…'):'▶'});
 }
 
+/* ---- Mini-jeux du QG ---- */
+function jeu(id,p){setTimeout(function(){evenement('j:'+id,p==null?.6:p)},900)}
+function enrober(o,k,avant){var f=o&&o[k];if(!f||f.__voix)return;o[k]=function(){avant();return f.apply(this,arguments)};o[k].__voix=1;Object.keys(f).forEach(function(n){try{if(!(n in o[k]))o[k][n]=f[n]}catch(e){}})}
+var minijeux=false,ouvert='';
+function brancherJeux(){
+  enrober(window,'openPhone',function(){jeu('phone')});
+  enrober(window,'openExcuse',function(){jeu('excuse')});
+  enrober(window.evgV13,'playFuga',function(){jeu('fuga')});
+  if(minijeux)return;var zone=document.getElementById('spZone');if(!zone)return;minijeux=true;
+  new MutationObserver(function(){
+    var c=zone.querySelector('.sp-card.dz-open'),id=c?c.id.slice(3):'';
+    if(id===ouvert)return;ouvert=id;if(id)jeu(id);
+  }).observe(zone,{subtree:true,attributes:true,attributeFilter:['class']});
+  new MutationObserver(function(l){l.forEach(function(x){x.addedNodes.forEach(function(n){
+    if(n.id!=='b57')return;var h=n.querySelector('h3');h=h?h.textContent:'';
+    jeu(n.classList.contains('rg77')?'roger':/RÉFLEXES/.test(h)?'reflex':'carte');
+  })})}).observe(document.body,{childList:true});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#c12open,#tfSeek');if(b)jeu(b.id==='tfSeek'?'hunt':'clement')},true);
+}
+
+/* ---- La Fuga 3D et Vice Zaragoza : on lit l'écran, sans toucher au moteur 3D ---- */
+var vu='',etoiles=0,parti=false;
+function plusTard(ev,ms,p){setTimeout(function(){evenement(ev,p)},ms)}
+function lireVille(){
+  var b=document.querySelector('.big.on'),sig=b?b.innerHTML:'';
+  if(sig!==vu){vu=sig;
+    if(b){var t=b.textContent;
+      if(b.querySelector('img'))plusTard('z:gagne',7400); /* Mission Passed d'abord, en entier */
+      else if(/Amende/.test(t))plusTard('z:arrete',1500);
+      else if(/RATÉE/.test(t))plusTard('z:perd',1500);
+      else if(/WASTED|K\.O\./.test(t))plusTard('z:ko',1500);
+    }}
+  var n=document.querySelectorAll('.stars i.on').length;
+  if(n>etoiles)plusTard('z:police',900,etoiles?.35:.8);etoiles=n;
+  if(!parti&&pret&&!ecranPris()){parti=true;plusTard('z:depart',2500)}
+  var gr=window.__vzGreet;
+  if(gr&&!gr.__voix){window.__vzGreet=function(){if(encours||file.length)return;passant=Date.now()+5000;return gr.apply(this,arguments)};window.__vzGreet.__voix=1}
+}
+var etapesVues={},ETAPES={tubo:1,barcelone:1,jonquera:1,perpignan:1,beziers:1};
+function lireFuga(){
+  var i=document.querySelector('img[src*="/passed-"],img[src*="/wreck-"],img[src*="/time-"],img[src*="987db937717afb591bd8"]');
+  var m=i?null:document.querySelector('[data-testid="wedding"]'),e=i||m?null:document.querySelector('img[src*="/fuga3d/assets/m-"],img[src*="/e-oui-"]');
+  var sig=i?i.getAttribute('src'):m?'mariage':e?e.getAttribute('src'):'';
+  if(sig===vu)return;vu=sig;if(!sig)return;
+  if(m)return plusTard('f:mariage',2500);
+  if(i)return plusTard(/passed-/.test(sig)?'f:gagne':/wreck-/.test(sig)?'f:epave':/time-/.test(sig)?'f:temps':'f:police',/passed-/.test(sig)?5000:4500);
+  var id=(sig.match(/m-([a-z]+)/)||[])[1]||'beziers';
+  if(etapesVues[id])return;etapesVues[id]=1; /* pas de « nouvelle étape » quand on recommence la même */
+  if(!parti){parti=true;return plusTard('f:depart',1200)}
+  plusTard(ETAPES[id]?'f:'+id:'f:etape',1200,.8);
+}
+/* Préparer quelques phrases dès le début : en pleine action, attendre le serveur serait trop long. */
+async function preparer(){
+  var c=navigator.connection;if(c&&c.saveData||choix()==='off'||muet())return;
+  var L=JEU3D==='z'?['z:police','z:gagne','z:ko','z:arrete','z:perd']:['f:gagne','f:epave','f:temps','f:police'];
+  for(var a=0;a<L.length;a++)for(var i in mods){
+    if(choix()!=='tous'&&choix()!==i)continue;
+    var r=piocher(mods[i],L[a]);if(!r)continue;
+    try{await obtenir(mods[i],r.t)}catch(e){if(e===429||e==='reseau'||e===402)return}
+    await new Promise(function(z){setTimeout(z,1500)});
+  }
+}
+function demarrer3D(){
+  document.documentElement.classList.add('voix3d');
+  setInterval(function(){if(document.hidden)return;try{JEU3D==='z'?lireVille():lireFuga()}catch(e){}},400);
+  var w=setInterval(function(){if(pret){clearInterval(w);setTimeout(preparer,4000)}},1000);
+}
+
 /* ---- Branchements sur les moments du jeu ---- */
 function brancher(){
-  carte();
+  carte();brancherJeux();
   /* Réussite : après Mission Passed. Échec : après Wasted. */
   var ok=window.evgPassed;
   if(ok&&!ok.__voix){window.evgPassed=function(){var r=ok.apply(this,arguments);setTimeout(function(){evenement('reussite',.6)},800);return r};window.evgPassed.__voix=1}
@@ -251,7 +329,7 @@ function brancher(){
   if(r&&!r.__voix){r.__voix=1;var cue=r.cue;r.cue=function(ev){var x=cue.apply(this,arguments);if(ev==='death')setTimeout(function(){evenement('echec',.7)},800);return x}}
 }
 document.addEventListener('click',function(e){
-  repos=Date.now();
+  if(JEU3D)return;repos=Date.now();
   var b=e.target.closest&&e.target.closest('button,a,[role=button]');
   if(!b||!e.isTrusted&&!navigator.webdriver||b.closest('#voixCarte,#voixPanneau,#voixBulle,#vzPatron'))return;
   var t=(b.textContent||'').toLowerCase().trim(),ev=null,p=.35;
@@ -267,7 +345,7 @@ var repos=Date.now(),relance=false;
 document.addEventListener('touchstart',function(){repos=Date.now()},{passive:true});
 setInterval(function(){
   if(document.hidden)repos=Date.now();
-  if(!relance&&pret&&Date.now()-repos>180000&&evenement('pause',1))relance=true;
+  if(!JEU3D&&!relance&&pret&&Date.now()-repos>180000&&evenement('pause',1))relance=true;
 },15000);
 
 window.EVG_VOIX={
@@ -298,9 +376,12 @@ var css='#voixCarte{margin:14px 0;padding:14px;border-radius:18px;background:#16
 '#voixPanneau .pi{margin:0;font:700 13px Inter,system-ui;color:#ffb3c4}#voixPanneau .pi:not(:empty){margin:8px 0 0}#voixPanneau .pr{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:10px}'+
 '#voixPanneau .pp{display:flex;gap:12px;width:100%;margin:0 0 8px;padding:12px;border:1px solid #ffffff1c;border-radius:14px;background:#ffffff0a;color:#fff;text-align:left;font:500 14px/1.45 Inter,system-ui}#voixPanneau .pp i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c1);color:#140a20;font:900 13px/32px Inter,system-ui;text-align:center}#voixPanneau .pp.on{border-color:var(--c1);background:var(--c2)}'+
 '#voixPanneau .pe{width:100%;min-height:48px;margin:0 0 10px;border:1px dashed #ffd21f;border-radius:14px;background:none;color:#ffd21f;font:800 14px Inter,system-ui}'+
+'#voixPanneau .pg{margin:18px 0 10px;font:400 24px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:1px}'+
+'.voix3d #voixBulle{top:calc(178px + env(safe-area-inset-top));bottom:auto;left:12px;right:auto;width:min(290px,64vw);margin:0;padding:6px 0 6px 10px;gap:8px;transform:translateX(-120%)}.voix3d #voixBulle.on{transform:none}.voix3d #voixBulle i{font-size:22px}.voix3d #voixBulle span{font-size:12px;-webkit-line-clamp:6}'+
+'@media (orientation:landscape){.voix3d #voixBulle{top:calc(46px + env(safe-area-inset-top));left:0;right:0;margin:0 auto;width:min(340px,42vw);transform:translateY(-300%)}}'+
 '@media (prefers-reduced-motion:reduce){#voixBulle{transition:none}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 /* Attendre que les trois modules soient chargés : sinon la carte se dessine sans ses boutons (réseau lent). */
-function demarrer(){[0,500,1500,3500].forEach(function(t){setTimeout(brancher,t)})}
+function demarrer(){if(JEU3D)return demarrer3D();[0,500,1500,3500].forEach(function(t){setTimeout(brancher,t)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',demarrer);else demarrer();
 })();
