@@ -2168,7 +2168,7 @@
                 if(!enabled||document.hidden||(!reactions&&event!=='home'))return;
                 if(!force&&audOn())return;
                 const choices=(pools[event]||[]).filter(k=>samples[k]||audioLinks.has(k));
-                const turn=turns.get(event)||0,chosen=choices[turn%choices.length];
+                const turn=turns.get(event)??Math.floor(Math.random()*60),chosen=choices[turn%choices.length];
                 const spec=chosen&&chosen!==events[event]?.[0]?[chosen,{empire:4.2,bambino:5.2,tonpasse:6.8,viensboire:5.4,mission:7.2}[chosen]||3.8,.66]:events[event];if(!spec)return;
                 const [id,limit,level,offset=0]=spec,now=Date.now();
                 if(!samples[id]&&!audioLinks.has(id))return;

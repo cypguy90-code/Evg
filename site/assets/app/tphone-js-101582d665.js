@@ -66,11 +66,11 @@ const EP=[
   ['Margo. Elle est la seule à avoir un sac.',10,[['mg','Enfin un homme intelligent.'],['ch','Il voulait les donner à Federer. On l’a raisonné.'],['c','Je suis vexé mais je comprends.']],{r:'💅'}],
   ['Aïoli. Personne ne fouille une chienne.',5,[['th','Génie.'],['ch','Elle va les avaler.'],['c','C’est un coffre-fort qui fait wouf.']],{rs:5}]
  ]},
- ['th','Dernier point : mon discours d’officiant fait 14 minutes. Trop long ?'],
+ ['th','Dernier point : mon discours d’officiant. Un sujet à éviter ?'],
  {q:[
-  ['Parfait, comme une course de BMX : court et intense',10,[['th','14 minutes, c’est 7 courses de BMX, Thomas.'],['th','Je coupe la partie sur Djokovic.']]],
-  ['Tant que tu parles de mon titre de champion de France jeune',5,[['th','C’est déjà le chapitre 2. Avec diapositives.']]],
-  ['Fais 2 minutes et ouvre le bar',-5,[['mg','Violette va te tuer.'],['ch','Je vote pour le bar.']],{rs:10}]
+  ['Djokovic. Même pour rire.',10,[['th','Compris. Je coupe la partie sur Djokovic.']]],
+  ['Aucun, tant que tu parles de mon titre de champion de France jeune',5,[['th','C’est déjà le chapitre 2. Avec diapositives.']]],
+  ['Laisse tomber le discours, ouvre le bar',-5,[['mg','Violette va te tuer.'],['ch','Je vote pour le bar.']],{rs:10}]
  ]}
 ],end:(g)=>g.respect>=10?{fx:'passed',txt:'Les témoins te respectent. Charles prépare une tournée en ton honneur.',gag:'kyliancentral'}:{fx:'wasted',txt:'Les témoins ont créé un nouveau groupe sans toi : « Thomas ne doit pas savoir ».',gag:'zemunechose'}},
 {id:'paradise',ico:'💳',title:'Ambre',sub:'La carte du Paradise',preview:'C’est quoi cette carte tamponnée 9 fois ? 😐',status:'Ambre est en ligne',steps:[
@@ -228,7 +228,7 @@ const EP=[
   ['Le maillot sang et or sous la chemise',0,[['th','S’il dépasse, tu recommences ton oui.'],['a','Pareil pour le bandeau « RF ».']]],
   ['Un costume bleu-bite',-10,[['a','Thomas.'],['v','Je ne sais pas ce que c’est et je ne veux pas savoir.']]]
  ]}
-],end:(g)=>g.score>=20?{fx:'passed',txt:'Répétition réussie. Théo a raccourci son discours à 12 minutes.'}:{fx:'wasted',txt:'Violette exige une deuxième répétition. En présentiel. Avec Aïoli comme témoin.'}},
+],end:(g)=>g.score>=20?{fx:'passed',txt:'Répétition réussie. Violette est rassurée.'}:{fx:'wasted',txt:'Violette exige une deuxième répétition. En présentiel. Avec Aïoli comme témoin.'}},
 {id:'voyages',ico:'🌺',title:'Ambre',sub:'Cap sur Hawaï',preview:'La valise de la lune de miel, on en parle ?',status:'Ambre est en ligne',steps:[
  ['a','Lune de miel : Hawaï, c’est validé. Tu mets quoi dans la valise ?'],
  {q:[
