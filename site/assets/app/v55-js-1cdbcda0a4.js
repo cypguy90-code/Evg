@@ -1,7 +1,32 @@
 /* V55 : onglet Thomas, Le plan + Sur place réunis, menu sans texte rogné, jingle de fanfare pour le teaser. */
 (()=>{
 const $=s=>document.querySelector(s);
-const css=`.p94h{margin:-6px 4px 14px;font:600 12.5px/1.4 Inter,system-ui;color:#ffd166;opacity:.9}
+const css=`/* V98 Le plan / Sur place */
+.p94h{font-size:12px!important;margin:-8px 4px 10px!important;opacity:.75!important}
+#tab-places .nzHead{min-height:0!important}#tab-places .nzHead h2,#tab-places .nzHead h1{font-size:clamp(24px,7vw,32px)!important;margin:4px 0!important}#tab-places .nzHead p{display:none}
+#tab-places .vzSeg,#tab-plan .vzSeg{margin-bottom:10px}
+#nzTabs,#tab-places .nzSearch,#nzZoneBox,#placeSubFiltersBar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+#nzTabs::-webkit-scrollbar,#tab-places .nzSearch::-webkit-scrollbar,#nzZoneBox::-webkit-scrollbar,#placeSubFiltersBar::-webkit-scrollbar{display:none}
+#nzTabs>*,#tab-places .nzSearch>*,#nzZoneBox>*,#placeSubFiltersBar>*{flex:none!important;white-space:nowrap}
+#nzTabs{position:sticky;top:calc(66px + env(safe-area-inset-top));z-index:5;background:#140a22f2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 -12px!important;padding:8px 12px!important;border-bottom:1px solid #ff2a8533}
+#tab-places .nzHead{padding-top:14px!important;padding-bottom:14px!important}
+#placesCatalogGrid{gap:10px!important}
+#placesCatalogGrid article.nzBar{padding:12px 14px!important;min-height:0!important}
+#placesCatalogGrid article.nzBar h3{font-size:18px!important;margin:4px 0 2px!important}
+#placesCatalogGrid article.nzBar>strong{font-size:12.5px!important;opacity:.8}
+#placesCatalogGrid article.nzBar>p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0!important;font-size:13px!important;cursor:pointer}
+#placesCatalogGrid article.nzBar.x98>p{display:block;-webkit-line-clamp:unset}
+#placesCatalogGrid .nzActions{margin-top:8px!important;gap:6px!important}
+#placesCatalogGrid .nzActions>*{padding:8px 12px!important;min-height:38px}
+#vzBook,#vzNight{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;padding-bottom:6px;scrollbar-width:none;margin:0 -12px;padding-left:12px;padding-right:12px}
+#vzBook::-webkit-scrollbar,#vzNight::-webkit-scrollbar{display:none}
+#vzBook>article,#vzNight>article{flex:0 0 78%!important;max-width:300px;scroll-snap-align:start}
+#j98{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:2px 0}
+#j98::-webkit-scrollbar{display:none}
+#j98 button{flex:none;padding:9px 14px;border-radius:999px;border:1px solid #ffffff26;background:#ffffff0f;color:#fff;font:800 13px Inter,system-ui;white-space:nowrap}
+#j98 button:active{background:#ff2a85}
+.sw98hint{font:600 12px Inter;opacity:.6;margin:-4px 2px 8px}
+.p94h{margin:-6px 4px 14px;font:600 12.5px/1.4 Inter,system-ui;color:#ffd166;opacity:.9}
 #gl91{padding:8px 12px!important;margin:8px 0 4px!important;border:1px solid #ffd16655!important;background:#ffffff0d!important;box-shadow:none!important;border-radius:14px!important}
 #gl91 i{font-size:20px!important}#gl91 b{font-size:13px!important;letter-spacing:0!important}#gl91 small{display:none}#gl91 em{padding:4px 10px!important;font-size:13px}
 #gl91{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:14px 16px;border-radius:18px;border:2px solid #ffd166;background:linear-gradient(90deg,#3a2400,#6b3a00);color:#fff;text-align:left;box-shadow:0 0 18px #ffd16655;font-family:Inter,system-ui}
@@ -872,6 +897,7 @@ const CAM={
 };
 let camLast=0;
 function cameo(kind,force){
+  if(!force){const a=document.getElementById('tab-places'),b=document.getElementById('tab-plan');if((a&&a.offsetParent)||(b&&b.offsetParent))return}
   const now=Date.now();if(!force&&now-camLast<15000)return;const c=CAM[kind];if(!c)return;
   if(document.querySelector('#bb71,#tv67,#ad64,#cs62'))return;
   camLast=now;const [id,line]=R(c);const p=PJ.find(x=>x.id===id);if(!p)return;
@@ -916,6 +942,18 @@ function hookGlasses91(){
   if(g&&!g.querySelector('.gl91s')){const b=document.createElement('button');b.type='button';b.className='w gl91s';b.textContent='🍺 Compteur de verres';b.addEventListener('click',openGlasses);g.insertBefore(b,g.children[1]||null)}
 }
 setInterval(()=>{try{hookGlasses91()}catch(e){}},800);
+function hookPlan98(){
+  const tp=document.getElementById('tab-plan');
+  if(tp&&!document.getElementById('j98')){const a=tp.querySelector('.p94h')||document.getElementById('p55sw');
+    if(a){const j=document.createElement('div');j.id='j98';
+      const T=[['📌 À réserver','.vzPlanBook'],['🌙 Soirées','#vzNight'],['🗓️ Les 3 jours','#vzDays'],['💶 Budget','.vzPlanBudget'],['⏱️ Compte à rebours','#nowCard']];
+      T.forEach(([l,q])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{const e=tp.querySelector(q);e&&e.scrollIntoView({behavior:'smooth',block:'start'})};j.appendChild(b)});
+      a.after(j)}}
+  ['vzBook','vzNight'].forEach(id=>{const c=document.getElementById(id);if(c&&c.children.length>1&&!c.previousElementSibling?.classList?.contains('sw98hint')){const h=document.createElement('p');h.className='sw98hint';h.textContent='← fais glisser pour voir les '+c.children.length+' →';c.before(h)}});
+  const seg=document.querySelector('#tab-places .vzSeg [data-go=map]');if(seg&&!seg.__98){seg.__98=1;seg.textContent='🗺️ Carte';const g=seg.parentNode.querySelector('[data-go=places]');if(g)g.textContent='🍻 Sortir'}
+}
+document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('#placesCatalogGrid article.nzBar>p');if(p)p.parentElement.classList.toggle('x98')});
+setInterval(()=>{try{hookPlan98()}catch(e){}},800);
 /* ---- Le plan + Sur place ---- */
 function now94(){try{const q=new URLSearchParams(location.search).get('now');if(q)return new Date(q)}catch(e){}return new Date()}
 function live94(){const t=now94().getTime();return t>=Date.parse('2027-02-26T00:00:00+01:00')&&t<=Date.parse('2027-02-28T20:00:00+01:00')}
@@ -936,12 +974,12 @@ function sw(panel,which){
     else{const f=call('switchTab');f&&f('places');setTimeout(()=>{navPlan94()},60)}
     window.scrollTo(0,0)});
   panel.insertBefore(d,panel.firstChild);
-  const h=document.createElement('p');h.className='p94h';h.textContent=live94()?'🔥 Jour J : l’appli s’ouvre sur « Sur place ». Le programme reste à côté.':'🗓️ Avant l’EVG : tout ce qu’on prépare. Le ven. 26 fév., l’écran passe tout seul sur « Sur place ».';d.after(h);
+  const h=document.createElement('p');h.className='p94h';h.textContent=which==='places'?(live94()?'🔥 Jour J : bars, boîtes, restos et activités, prêts à sortir.':'👀 Aperçu de ce qui vous attend sur place. À partir du ven. 26 fév., l’onglet s’ouvre ici.'):(live94()?'🔥 Jour J : le plan reste dispo ici, « Sur place » est à côté.':'🗓️ Avant l’EVG : ce qu’on prépare. Le ven. 26 fév., l’onglet passe tout seul sur « Sur place ».');d.after(h);
 }
 function plan(){
   const tp=$('#tab-plan'),tl=$('#tab-places');sw(tp,'plan');sw(tl,'places');
   const now=$('#nowCard'),s=$('#p55sw');
-  const a=(tp&&tp.querySelector('.p94h'))||s;
+  const a=(tp&&(tp.querySelector('#j98')||tp.querySelector('.p94h')))||s;
   if(now&&tp&&a&&now.parentNode===tp&&now.previousElementSibling===a)return;
   if(now&&tp&&a)tp.insertBefore(now,a.nextSibling);
 }
