@@ -231,7 +231,7 @@ async function patron(kind){
     const key=new Request('/__patron-cache/'+encodeURIComponent(text));let res=null,cache=null;
     try{cache=await caches.open('evg-patron-v1');res=await cache.match(key)}catch(e){}
     if(!res){const r=await fetch('/api/fish-tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw 0;res=r;if(cache)try{await cache.put(key,r.clone())}catch(e){}}
-    if(sbA&&!sbA.paused&&!sbA.ended){await new Promise(r=>{sbA.addEventListener('ended',r,{once:true});setTimeout(r,8000)})}try{const rr=new Function('return typeof radio!=="undefined"?radio:null')();if(rr&&rr.busy){patBusy=false;return}}catch(_){}const url=URL.createObjectURL(await res.blob());const a=new Audio(url);window.__patA=a;a.onended=()=>{URL.revokeObjectURL(url);patBusy=false};await a.play();
+    if(sbA&&!sbA.paused&&!sbA.ended){await new Promise(r=>{sbA.addEventListener('ended',r,{once:true});setTimeout(r,8000)})}try{const rr=new Function('return typeof radio!=="undefined"?radio:null')();if(rr&&rr.busy){patBusy=false;return}}catch(_){}const url=URL.createObjectURL(await res.blob());const a=new Audio(url);window.__patA=a;a.onended=()=>{URL.revokeObjectURL(url);patBusy=false};try{const E=window.EVG_VOIX;if(E&&E.accompagner){E.accompagner('patron',text,a);const d=E.signal('patron');if(d)await new Promise(r=>setTimeout(r,d))}}catch(_){}await a.play();
   }catch(e){patBusy=false}
   setTimeout(()=>{patBusy=false},9000);
 }
@@ -480,7 +480,7 @@ function patAuto(k,p,delay,lui){if(!k||Math.random()>p)return;const now=Date.now
 window.evgPatronAuto=patAuto;
 function hookMore(){
   let r=null;try{r=new Function('return typeof radio!=="undefined"?radio:null')()}catch(e){}
-  if(r&&!r.__p60){r.__p60=1;const oc=r.cue;r.cue=function(ev){const res=oc.apply(this,arguments);patAuto(MAP2[ev],.75);return res}}
+  if(r&&!r.__p60){r.__p60=1;const oc=r.cue;r.cue=function(ev,force){const regle=!force&&DJ_CUE.has(ev)&&!document.body.matches('.f-driving');let res=false;if(!regle||djOk(ev,false)&&Date.now()-(dj.vus[ev]||0)>=120000){res=oc.apply(this,arguments);if(regle&&res)djNote(ev)}patAuto(MAP2[ev],.75);return res};const ov=r.visit;r.visit=function(ev){if(!djOk(ev,true))return false;const res=ov.apply(this,arguments);if(res)djNote(ev);return res}}
   document.querySelectorAll('.mobile-tab-btn').forEach(b=>{if(b.__p60)return;b.__p60=1;const k={plan:'plan',challenges:'jeux',places:'thomas',qg:new Date().getHours()<12?'matin':(new Date().getHours()>=21?'nuit':null)}[b.dataset.tab];b.addEventListener('click',()=>patAuto(k,.45,600))});
   if(window.openPhone&&!window.openPhone.__p60){const op=window.openPhone;window.openPhone=function(){const r=op.apply(this,arguments);patAuto('tel',.6,1500);return r};window.openPhone.__p60=1}
 }
@@ -748,13 +748,22 @@ const FX={
  badge:[['mission','bravo']],niveau:[['policia','bleu']],soiree:[['gtasan','nuit'],['tchoin','nuit'],['bambino','nuit']],
  thomas:[['tonpasse','thomas'],['toctoc','thomas'],['policia','thomas']],reset:[['terminebonsoir',null]],surprise:[['empire','rire'],['risitas','rire'],['riredamiens','rire'],['un-deux-trois','jeux']]
 };
-let fxLast=0;
+/* ---- V89 : équilibre des sons automatiques (la table de mixage et Mission Passed ne passent pas par ici) ----
+   Changer d'écran : un son au plus toutes les 10 min pour le même écran, même en revenant d'un jeu.
+   Agir : 20 s au moins entre deux sons. Jamais un des 12 derniers sons. */
+const DJ_NAV=new Set(['accueil','plan','jeux','thomas','tel','sortir','recap','wanted','photo','ferme','rire']),DJ_LIBRE=new Set(['bleu','annonce']);
+const DJ_CUE=new Set('crew rollcall dossier food party wheel bets prediction yes no proof cost receipt bounty drinks guilty innocent forbidden lost scoreboard chaos squad road fail night plans budget laughs games verdict silence roast done posted friday sunday quote vote target challenge oracle quiet fans'.split(' '));
+let dj={t:0,vus:{},sons:[]};try{dj=Object.assign(dj,JSON.parse(sessionStorage.getItem('evg_dj')||'{}'))}catch(e){}
+function djOk(k,nav){const n=Date.now();if(DJ_LIBRE.has(k))return true;return n-dj.t>=(nav?45000:20000)&&(!nav||n-(dj.vus[k]||0)>=600000)}
+function djNote(k,son){dj.t=dj.vus[k]=Date.now();if(son){dj.sons=dj.sons.filter(x=>x!==son);dj.sons.push(son);dj.sons=dj.sons.slice(-12)}try{sessionStorage.setItem('evg_dj',JSON.stringify(dj))}catch(e){}}
+let fxLast=1;
 function fx(kind,patP){
-  if(!patOn)return;try{const rr=new Function('return typeof radio!=="undefined"?radio:null')();if(rr&&rr.busy)return}catch(_){}if(window.__patA&&!window.__patA.paused)return;if(sbA&&!sbA.paused&&!sbA.ended)return;const now=Date.now();if(now-fxLast<1200)return;fxLast=now;
-  const c=FX[kind];if(!c)return;const [id,pk]=R(c);const it=SB.find(x=>x.id===id);if(!it)return;
-  sbPlay(it.file);const a=sbA;stat('son');
+  if(!patOn)return;try{const rr=new Function('return typeof radio!=="undefined"?radio:null')();if(rr&&rr.busy)return}catch(_){}if(window.__patA&&!window.__patA.paused)return;if(sbA&&!sbA.paused&&!sbA.ended)return;const now=Date.now();if(now-fxLast<1200)return;const force=fxLast===0;fxLast=now;
+  if(!force&&!djOk(kind,DJ_NAV.has(kind)))return;
+  const c=(FX[kind]||[]).filter(x=>force||DJ_LIBRE.has(kind)||!dj.sons.includes(x[0]));if(!c.length)return;const [id,pk]=R(c);const it=SB.find(x=>x.id===id);if(!it)return;
+  sbPlay(it.file);const a=sbA;stat('son');djNote(kind,id);
   if(Math.random()<.45)setTimeout(()=>cameo(kind),250);
-  if(pk&&a&&Math.random()<(patP==null?.5:patP)){a.addEventListener('ended',()=>{lastPat=0;patAuto(pk,1,150)},{once:true})}
+  if(pk&&a&&Math.random()<(patP==null?.5:patP)*.5){a.addEventListener('ended',()=>{patAuto(pk,1,1500)},{once:true})}
 }
 window.evgFx=fx;
 
