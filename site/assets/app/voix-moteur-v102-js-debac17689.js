@@ -185,10 +185,10 @@ function attendre(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function suivant(){
   if(encours||!file.length)return;
   /* Un silence entre deux répliques : 1 s dans un débat, 1,5 s sinon. */
-  var libre=finVoix+(file[0].suite?1000:file[0].manuel?0:REPIT)-Date.now();
+  var libre=finVoix+(file[0].suite?(file[0].r.conv?350:1000):file[0].manuel?0:REPIT)-Date.now();
   if(libre>0)return planifier(libre);
   var x=encours=file.shift();maj();
-  if(x.lien){if(x.suite&&!x.lien.ok)return fini(x);x.lien.ok=false;preparerFile(2)}
+  if(x.lien){if(x.suite&&!x.lien.ok&&!(x.r.conv&&(x.lien.rate=(x.lien.rate||0)+1)<3))return fini(x); /* conversation : une phrase ratée ne coupe pas tout */x.lien.ok=false;preparerFile(x.r.conv?3:2)}
   if(x.manuel)montrer(x,'charge');
   try{
     var blob;
@@ -302,6 +302,7 @@ function conversation(ev,force){
   if(!force&&(JEU3D||choix()!=='tous'||Date.now()-(+lire(CONV)||0)<2400000||Math.random()>.25))return null;
   var vues=(lire(CONV+'_vues')||'').split('|'),N=L.filter(function(c){return vues.indexOf(empreinte(c.titre))<0});
   if(!N.length){N=L;vues=vues.slice(-1);if(L.length>1)N=L.filter(function(c){return empreinte(c.titre)!==vues[0]})}
+  var G=N.filter(function(c){return c.r.length>10});if(G.length)N=G; /* les longues d'abord */
   var c=hasard(N);ecrire(CONV,Date.now());ecrire(CONV+'_vues',vues.concat(empreinte(c.titre)).slice(-20).join('|'));
   return c.r;
 }
@@ -689,7 +690,7 @@ if(!JEU3D&&window.__introDone!==true&&!/[?&]tv/.test(location.search))introPrepa
 window.EVG_VOIX={
   introVideo:introVideo,accompagner:accompagner,signal:signal,
   debats:function(o){Object.keys(o).forEach(function(k){debats[TAGS[k]||k]=o[k].map(function(d){var p=d[2]==='patron';return [{t:d[0],e:'',jeu:1,v:p?'patron':'tecnico'},{t:d[1],e:'',jeu:1,v:p?'tecnico':'patron'}]})})},
-  conversations:function(L){L.forEach(function(c){conversations.push({titre:c.titre,m:c.m,r:c.r.map(function(x){return {t:x[1],e:'',jeu:1,v:x[0]}})})})},
+  conversations:function(L){L.forEach(function(c){conversations.push({titre:c.titre,m:c.m,r:c.r.map(function(x){return {t:x[1],e:'',jeu:1,v:x[0],conv:1}})})})},
   conversation:function(){var c=conversation('',true);if(c)debattre(c,true);else toast(navigator.onLine?'Les voix se préparent.':'Pas de réseau : aucune conversation enregistrée.');return !!c},
   debat:function(ev){var d=debat(ev||hasard(Object.keys(debats)),true);if(d)debattre(d,true);return !!d},
   module:function(m){
