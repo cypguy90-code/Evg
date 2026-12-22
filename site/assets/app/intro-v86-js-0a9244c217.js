@@ -1,7 +1,8 @@
-/* Ouverture (V50) : la fiche « Alerte Wanted » d'abord, puis la vidéo teaser en plein écran, puis le choix du profil. */
+/* Ouverture (V50) : la fiche « Alerte Wanted » d'abord, puis la vidéo teaser en plein écran, puis le choix du profil.
+   V86 : une seule fois par lancement. sessionStorage survit aux allers-retours (jeux, Actualiser) mais pas à la fermeture de l'appli. */
 (()=>{
 let done=false;const q=[];
-const finish=()=>{if(done)return;done=true;window.__introDone=true;q.splice(0).forEach(f=>{try{f()}catch(e){}});};
+const finish=()=>{if(done)return;done=true;window.__introDone=true;try{sessionStorage.setItem('evg_intro_vue','1')}catch(e){}q.splice(0).forEach(f=>{try{f()}catch(e){}});};
 const ob=window.evgOnboard;
 if(ob)window.evgOnboard=function(){const a=arguments;if(done)return ob.apply(this,a);q.push(()=>ob.apply(window,a));return true;};
 const css=`#evgTeaserVid{position:fixed;inset:0;z-index:90;background:#000;display:flex;align-items:center;justify-content:center}
@@ -20,6 +21,17 @@ function playTeaser(){
   v.play().catch(()=>{v.muted=true;v.play().catch(end);});
 }
 const orig=window.closeGtaTeaser;
+const root=document.documentElement;
+if(root.classList.contains('evg-retour')){
+  /* Retour d'un jeu ou rechargement : ni affiche, ni vidéo, ni salut d'El Patrón. « Revoir le teaser » marche toujours. */
+  window.teaserDismissedByUser=true;window.__p60w=1;
+  document.body.classList.remove('teaser-active');
+  const s=document.getElementById('gtaTeaserSplash');
+  if(s){s.classList.add('teaser-closed','hidden');s.style.display='none';s.style.pointerEvents='none';}
+  document.querySelectorAll('.permanent-floating-btn').forEach(b=>b.classList.remove('hidden'));
+  root.classList.remove('evg-retour');
+  finish();
+}
 if(typeof orig==='function')window.closeGtaTeaser=function(){const r=orig.apply(this,arguments);playTeaser();return r;};
 else finish();
 })();
