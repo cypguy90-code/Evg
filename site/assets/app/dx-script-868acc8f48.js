@@ -47,7 +47,7 @@ $('dxSlotGo').onclick=()=>{if(slotBusy)return;slotBusy=true;$('dxSlotGo').disabl
 /* ---------- Tribunal ---------- */
 const CHARGES=['d’avoir commandé un Coca sans rien dedans','d’avoir regardé son téléphone 14 fois en une heure','d’avoir dit « je rentre tôt ce soir »','d’avoir dansé comme un tonton de mariage','d’avoir perdu le groupe pendant 20 minutes','d’avoir prononcé « cerveza » avec l’accent de Béziers','d’avoir refusé un shot offert','d’avoir parlé boulot en pleine soirée','d’avoir pris un selfie tout seul','d’avoir bâillé avant minuit','d’avoir réservé une place à Federer sur le plan de table','d’avoir dit du bien de Djokovic','d’avoir appelé Ambre « Roger » dans son sommeil'];
 const GUILTY=['Coupable ! Un shot d’amende, payable immédiatement.','Coupable ! Travaux d’intérêt général : il porte les verres du groupe.','Coupable ! Il présente ses excuses au groupe, à genoux.','Coupable ! Il commande la prochaine tournée en espagnol.','Coupable ! Il regarde Wimbledon 2019 en entier. Sans mouchoir.'];
-const FREE=['Acquitté. L’accusateur boit à sa place.','Innocent. La cour s’excuse et trinque avec lui.','Relaxé au bénéfice du doute. Tournée générale d’eau.'];
+const FREE=['Acquitté. L’accusateur boit à sa place.','Innocent. La cour s’excuse et trinque avec lui.','Relaxé au bénéfice du doute. Tournée générale d’eau.','Innocent. Le Hawk-Eye est formel : la balle était bonne.'];
 let cYes=0,cNo=0,cOpen=false,cName='';
 fill($('dxCWho'),'Thomas');
 function cDraw(){$('dxCYes').textContent='Coupable · '+cYes;$('dxCNo').textContent='Innocent · '+cNo;['dxCYes','dxCNo','dxCEnd'].forEach(id=>$(id).disabled=!cOpen)}

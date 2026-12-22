@@ -32,18 +32,18 @@ const EP=[
  {q:[
   ['6 h pile, frais comme un gardon 🐟',5,[['a','La caméra de la voisine dit 6 h 47. En pyjama de l’USAP.'],['a','Je t’aime quand même.']],{r:'😂'}],
   ['On est juste passés dire au revoir au Central, 5 minutes',-10,[['a','Le Central, c’est à Argelès. Ce n’est pas sur la route, Thomas.'],['a','Et il ouvre à 23 h. Donc tu es parti… hier soir.']],{r:'💀'}],
-  ['Je n’ai pas dormi, j’ai révisé la route sur F1 toute la nuit',0,[['a','Tu as fini 14e à Monaco. La PlayStation était encore chaude.']],{r:'🙄'}]
+  ['Je n’ai pas dormi, j’ai révisé la route sur F1 toute la nuit',0,[['a','Tu as fini 14e à Monaco. La PlayStation était encore chaude.'],['a','Et après tu as revu Wimbledon 2019. Je t’ai entendu crier « POURQUOI ROGER » à 3 h.']],{r:'🙄'}]
  ],t:14,late:[-5,[['a','Vu à 06:52.'],['a','Tu dors au volant ou tu réfléchis à un mensonge ?']]]},
  ['a','Tu as pris le maillot du Barça ou celui de l’USAP ?'],
  {q:[
-  ['Les deux, l’un sur l’autre. Je suis bilingue.',5,[['a','Tu vas transpirer en catalan.']]],
+  ['Les deux, l’un sur l’autre. Je suis bilingue.',5,[['a','Tu vas transpirer en catalan.'],['a','Et le bandeau « RF » dans la boîte à gants, c’est pour quoi ?']]],
   ['Aucun. Chemise. Je suis un gentleman.',10,[{photo:'assets/thomas11.webp',who:'c',cap:'📸 Le gentleman. Les deux maillots sont SOUS la chemise.'},['a','Gentleman en couches. Comme un oignon.']],{r:'🧅'}],
   ['Celui du Barça, on est en Espagne, faut s’intégrer',-5,[['a','Saragosse, c’est l’Aragon. Tu vas te faire plein d’amis.']]]
  ]},
  ['d','Wouf.'],
  ['a','Aïoli demande si tu lui ramènes quelque chose.'],
  {q:[
-  ['Un jambon entier. Il est caché dans le pick-up.',10,[['d','WOUF WOUF 🐶❤️'],['a','Tu viens de devenir son humain préféré. Je suis jalouse.']],{r:'❤️'}],
+  ['Un jambon entier. Il est caché dans le pick-up.',10,[['d','WOUF WOUF 🐶❤️'],['a','Tu viens de devenir son humain préféré. Je suis jalouse.'],['a','Pas autant que de Federer, mais presque.']],{r:'❤️'}],
   ['Une casquette de la Policía',5,[['a','Elle va la manger. Comme le reste.']]],
   ['Je lui ramène Clément',-5,[['d','Grrr.'],['a','Même la chienne sait que ce n’est pas un cadeau.']]]
  ]}
@@ -63,7 +63,7 @@ const EP=[
  ['mx','Pas toi, Clément.'],['th','Pas toi, Clément.'],['mg','Surtout pas toi, Clément.'],
  {q:[
   ['Clément. J’ai confiance.',-5,[['c','MERCI. Enfin quelqu’un.'],['th','On va les retrouver dans un tabouret du Tubo.']],{rs:5}],
-  ['Margo. Elle est la seule à avoir un sac.',10,[['mg','Enfin un homme intelligent.'],['c','Je suis vexé mais je comprends.']],{r:'💅'}],
+  ['Margo. Elle est la seule à avoir un sac.',10,[['mg','Enfin un homme intelligent.'],['ch','Il voulait les donner à Federer. On l’a raisonné.'],['c','Je suis vexé mais je comprends.']],{r:'💅'}],
   ['Aïoli. Personne ne fouille une chienne.',5,[['th','Génie.'],['ch','Elle va les avaler.'],['c','C’est un coffre-fort qui fait wouf.']],{rs:5}]
  ]},
  ['th','Dernier point : mon discours d’officiant fait 14 minutes. Trop long ?'],
@@ -84,7 +84,7 @@ const EP=[
  ],t:10,late:[-10,[{del:'a'},['a','J’ai supprimé ce que j’allais dire. Pour ton bien.']]]},
  ['a','Et au Central, tu as une carte aussi ?'],
  {q:[
-  ['Non. Au Central, je suis actionnaire.',-5,[['a','Ça explique beaucoup de choses sur notre budget.']]],
+  ['Non. Au Central, je suis actionnaire.',-5,[['a','Ça explique beaucoup de choses sur notre budget.'],['a','Avec la ligne « acompte Federer : 0 €, refusé par son agent ».']]],
   ['Au Central, c’est eux qui ont une carte à mon nom',5,[['a','J’ai vu ta photo derrière le bar. Encadrée. Avec une bougie.']]],
   ['Je ne connais pas le Central',-10,[{voice:'kylian-central',who:'c',len:'0:04'},['a','Même Kylian dit que tu y as fini défoncé.']],{r:'💀'}]
  ]},
@@ -92,7 +92,7 @@ const EP=[
  {q:[
   ['Je te l’offre. La 10e, c’est pour toi 💍',15,[['a','Accepté. Et c’est moi qui choisis la consommation.']],{r:'❤️'}],
   ['Aïoli l’a mangée',5,[['d','Wouf. (je n’ai rien mangé)'],['a','Elle a l’air très sincère. Plus que toi.']]],
-  ['Je vais la faire encadrer',-10,[['a','Dans notre salon ? À côté de la photo du mariage ?'],['a','Courageux.']]]
+  ['Je vais la faire encadrer',-10,[['a','Dans notre salon ? À côté de la photo du mariage ?'],['a','Enfin, sous Federer. Tout est sous Federer, dans ce salon.'],['a','Courageux.']]]
  ]}
 ]},
 {id:'mariee',ico:'👰',title:'Team mariée 💐',sub:'Maëlys, Jade, Laure, Léa, Luc… et toi ?!',group:true,preview:'Maëlys a ajouté Thomas au groupe (par erreur)',status:'6 participants',steps:[
@@ -132,7 +132,7 @@ const EP=[
  ],t:12,late:[-5,[['p','Vu à 01:12. Tu es où ?'],['p','Ne réponds pas. J’entends la musique d’ici.']]]},
  ['p','Autre chose : un client a laissé un avis. « Le réceptionniste m’a parlé de BMX pendant 40 minutes. »'],
  {q:[
-  ['C’était un client passionné',5,[['p','Il était venu pour un mariage. Il est reparti avec un vélo.']]],
+  ['C’était un client passionné',5,[['p','Il était venu pour un mariage. Il est reparti avec un vélo.'],['p','Le suivant a eu Federer. Il a demandé à changer d’hôtel.']]],
   ['Champion de France jeune, je partage mon savoir',10,[['p','Je vais te faire une plaque à l’accueil. Ça évitera d’en parler.']]],
   ['Ce n’était pas moi, c’était un sosie plus grand',-5,[['p','Un sosie plus grand… et plus costaud ?'],['p','Ça ne ressemble à personne.']]]
  ]},
@@ -157,13 +157,13 @@ const EP=[
  ],t:12,late:[-3,[['r','Il est déjà au Central, je pense.'],['y','À 9 h du matin ?']]]},
  ['r','Question sérieuse : on fait un karaoké ? Thomas chante quoi ?'],
  {q:[
-  ['L’hymne de l’USAP, en catalan, debout sur une chaise',10,[['r','Debout sur une chaise. Pour être à la hauteur.'],['n','Il est petit mais costaud, on l’a dit.']],{rs:10}],
+  ['L’hymne de l’USAP, en catalan, debout sur une chaise',10,[['r','Debout sur une chaise. Pour être à la hauteur.'],['n','Il est petit mais costaud, on l’a dit.'],['y','L’an dernier il a chanté « Roger, reviens » sur du Céline Dion.']],{rs:10}],
   ['Un duo avec Kylian (la voix sur mon téléphone)',5,[{voice:'kylian-central',who:'r',len:'0:04'},['r','Le duo est validé.']]],
   ['Je ne chante pas, je suis le jury',-5,[['y','Le jury qui a été éliminé au premier tour à Galway.']]]
  ]},
  ['cy','Dernier vote : thème de la soirée de samedi ?'],
  {q:[
-  ['Tous en bleu-bite',5,[['mg','(Message transféré) Ce n’est PAS une couleur.'],['cy','Margo est partout.']],{rs:5}],
+  ['Tous en bleu-bite',5,[['mg','(Message transféré) Ce n’est PAS une couleur.'],['cy','Margo est partout.'],['mx','Et Djokovic bientôt aussi. J’ai commandé 12 masques.']],{rs:5}],
   ['Soirée Djokovic : interdit de dire son nom',10,[['an','Celui qui le dit paie la tournée.'],['n','Djok… NON.'],['an','Nicolas paie.']],{rs:10,r:'🎾'}],
   ['Soirée costume marron, comme au mariage',0,[['y','Je viens en flamenco marron.']]]
  ]}
@@ -172,20 +172,20 @@ const EP=[
  ['a','Je regarde le tennis avec ma mère. Djokovic vient de gagner.'],
  {q:[
   ['Éteins. Éteins tout. Je ne veux pas savoir.',5,[['a','Trop tard. Il fait des cœurs à la caméra.']]],
-  ['Je fais une minute de silence',0,[['a','Ma mère dit qu’il a l’air gentil.'],['a','Tu respires ?']]],
+  ['Je fais une minute de silence',0,[['a','Ma mère dit qu’il a l’air gentil.'],['a','Tu respires ?'],['a','Il a dit « Federer, c’était un bon joueur ». ÉTAIT, Thomas.']]],
   ['S’il gagne encore, j’annule le mariage',-15,[['a','Pardon ?'],['a','Répète ça devant Théo. C’est lui qui officie le 13 mars.']],{r:'😡'}]
  ],t:10,late:[-5,[['a','Tu ne réponds plus. Tu es en PLS ?'],['d','Wouf (il est en PLS).']]]},
  ['a','Ma mère demande si on peut l’inviter au mariage. Elle l’adore.'],
  {q:[
   ['Si Djokovic vient, je pars en BMX',5,[['a','Tu as encore ton BMX ?'],['t','Champion de France jeune. Il est dans le garage. Il m’attend.']]],
-  ['OK, mais il mange à la table d’Aïoli',10,[['d','Wouf. (j’accepte, il a de bonnes chaussures à mâcher)'],['a','Plan validé.']],{r:'😂'}],
+  ['OK, mais il mange à la table d’Aïoli',10,[['d','Wouf. (j’accepte, il a de bonnes chaussures à mâcher)'],['a','Plan validé.'],['a','Et Federer, à quelle table ? Ah non. Il ne vient pas.']],{r:'😂'}],
   ['C’est ta mère ou moi',-10,[['a','Je choisis ma mère. Elle, au moins, aime le tennis.']]]
  ]},
  ['a','Joker : qui est le plus grand sportif de la famille ?'],
  {q:[
   ['Moi. Champion de France jeune de BMX race.',10,[['a','Tu avais 12 ans et un casque plus grand que toi.'],['a','Mais OK, champion.']]],
   ['Aïoli. Elle court après les pigeons depuis Nice.',5,[['a','Elle n’en a jamais attrapé un.'],['a','Comme toi avec les feux orange.']]],
-  ['Djok… non. Je ne peux pas le dire.',0,[['a','Je suis fière de toi.']]]
+  ['Djok… non. Je ne peux pas le dire.',0,[['a','Je suis fière de toi.'],['a','Tu allais dire Federer. Il n’est pas de la famille, Thomas.']]]
  ]}
 ]},
 {id:'roger',ico:'🐐',title:'Ambre',sub:'L’invité mystère',preview:'C’est qui « Roger F. » sur le plan de table ?',status:'Ambre est en ligne',steps:[
@@ -212,28 +212,28 @@ const EP=[
  ['v','Bonsoir ! Répétition du « oui » à distance. Thomas, à toi.'],
  ['th','Rappel : cérémonie laïque, 15 h 30, Domaine du Petit Malherbes. Téléphones rangés.'],
  {q:[
-  ['Oui.',10,[['v','Sobre. Efficace.'],['a','J’ai frissonné.']],{r:'❤️'}],
+  ['Oui.',10,[['v','Sobre. Efficace.'],['th','Il l’a dit plus vite que quand on lui parle de Roger. Je note.'],['a','J’ai frissonné.']],{r:'❤️'}],
   ['Oui, box box box !',0,[['th','On avait dit pas de F1 pendant la cérémonie.'],['v','Je note « oui » quand même.']]],
   ['Ouiiii SIUUUU',-5,[{voice:'kylian-foot',who:'th',len:'0:03'},['a','Kylian n’est pas invité.']],{r:'🤦‍♀️'}]
  ],t:8,late:[-10,[['v','Il n’a pas répondu au « oui ».'],['a','…'],['th','On recommence. Et cette fois, réponds.']]]},
  ['v','Les vœux : tu as écrit quelque chose ?'],
  {q:[
   ['Villeneuve-de-la-Raho, la veille des vendanges. Je t’ai vue, j’ai su.',15,[['a','…Je pleure dans mon bureau.'],['th','Je mets ça dans mon discours. Avec ta permission.']],{r:'🥹'}],
-  ['Je vais improviser, comme au Central',-10,[['v','On ne fait pas des vœux comme au Central.'],['a','Surtout pas comme au Central.']]],
+  ['Je vais improviser, comme au Central',-10,[['v','On ne fait pas des vœux comme au Central.'],['th','Ni comme un discours de Wimbledon. J’ai lu ton brouillon : « Merci au public ».'],['a','Surtout pas comme au Central.']]],
   ['Trois mots. Comme à Chypre.',10,[['a','Parc d’Akamas… 25 janvier.'],['v','Je ne comprends pas mais c’est beau.']],{r:'❤️'}]
  ]},
  ['th','Dernière question : tenue ?'],
  {q:[
   ['Costume marron, comme prévu',10,[['v','Parfait avec la terracotta et le bleu nuit des témoins.']]],
-  ['Le maillot sang et or sous la chemise',0,[['th','S’il dépasse, tu recommences ton oui.']]],
+  ['Le maillot sang et or sous la chemise',0,[['th','S’il dépasse, tu recommences ton oui.'],['a','Pareil pour le bandeau « RF ».']]],
   ['Un costume bleu-bite',-10,[['a','Thomas.'],['v','Je ne sais pas ce que c’est et je ne veux pas savoir.']]]
  ]}
 ],end:(g)=>g.score>=20?{fx:'passed',txt:'Répétition réussie. Théo a raccourci son discours à 12 minutes.'}:{fx:'wasted',txt:'Violette exige une deuxième répétition. En présentiel. Avec Aïoli comme témoin.'}},
 {id:'voyages',ico:'🌺',title:'Ambre',sub:'Cap sur Hawaï',preview:'La valise de la lune de miel, on en parle ?',status:'Ambre est en ligne',steps:[
  ['a','Lune de miel : Hawaï, c’est validé. Tu mets quoi dans la valise ?'],
  {q:[
-  ['Le maillot de l’USAP, pour surfer',5,[['a','Il n’y a pas de mêlée sur les vagues, Thomas.']]],
-  ['Mon costume marron, au cas où on se remarie là-bas',10,[['a','Une fois le 13 mars, ça suffira.'],['a','Mais c’est mignon.']],{r:'🥰'}],
+  ['Le maillot de l’USAP, pour surfer',5,[['a','Il n’y a pas de mêlée sur les vagues, Thomas.'],['a','Et pas de Federer non plus. J’ai vu ton historique : « Roger vacances Hawaï ? »']]],
+  ['Mon costume marron, au cas où on se remarie là-bas',10,[['a','Une fois le 13 mars, ça suffira.'],['a','Et non, on ne renouvellera pas nos vœux à Wimbledon.'],['a','Mais c’est mignon.']],{r:'🥰'}],
   ['Ma carte du Paradise, ils en ont peut-être un là-bas',-10,[['a','Thomas.'],['d','Grrr.']]]
  ]},
  ['a','Au Costa Rica, trois semaines, et tu avais juré de ne plus toucher un paresseux.'],
@@ -302,13 +302,13 @@ const EP=[
  ['pp','Laisse-le, il est grand.'],
  ['mm','Il n’est pas grand. Il est costaud.'],
  {q:[
-  ['J’ai pris le pull. Et le maillot de l’USAP par-dessus.',10,[['pp','Bon fils.'],['mm','Et la crème solaire ?'],['pp','En février, chérie ?']],{r:'❤️'}],
+  ['J’ai pris le pull. Et le maillot de l’USAP par-dessus.',10,[['pp','Bon fils.'],['mm','Et la photo de Federer dans ton portefeuille, tu l’as remplacée par Ambre ?'],['mm','Et la crème solaire ?'],['pp','En février, chérie ?']],{r:'❤️'}],
   ['Maman, j’ai 30 ans passés',0,[['mm','Et alors ? Au bassin d’Arcachon, tu avais 30 ans passés aussi pour les huîtres ?']]],
   ['J’ai pris la tenue de soirée bleu-bite',-5,[['pp','C’est quoi le bleu-bite ?'],['mm','Ne demande pas.']]]
  ]},
  ['pp','Tu te souviens, petit, quand tu dévalais la dune du Pilat en BMX ?'],
  {q:[
-  ['C’est là que je suis devenu champion de France jeune',15,[['pp','Je l’ai toujours dit à tout Pollestres.'],['mm','Il l’a dit au boulanger. Trois fois par semaine.']],{r:'🏆'}],
+  ['C’est là que je suis devenu champion de France jeune',15,[['pp','Je l’ai toujours dit à tout Pollestres.'],['mm','Il l’a dit au boulanger. Trois fois par semaine.'],['pp','Et toi, tu disais au boulanger que tu étais le neveu de Federer.']],{r:'🏆'}],
   ['Je me souviens surtout des huîtres au Cap Ferret',5,[['mm','Tu en avais mangé 24 et tu avais fini dans la pinasse de ton oncle.']]],
   ['Arcachon ? Je suis Catalan, Papa.',-5,[['pp','Né près du bassin, élevé aux huîtres. Catalan d’adoption.'],['mm','Catalan quand l’USAP gagne.']]]
  ]},
@@ -324,14 +324,14 @@ const EP=[
  ['a','Il lui faut un nom. Propose. (Réfléchis avant d’écrire.)'],
  {q:[
   ['« Veille des vendanges », comme notre rencontre',15,[['a','Villeneuve-de-la-Raho, 9 août… OK. Tu as gagné.'],['a','C’est le nom.']],{r:'🥹'}],
-  ['« Cuvée Bleu-Bite »',-10,[['a','Non.'],['a','Le bleu-bite n’est pas une couleur et encore moins un vin.']],{r:'😐'}],
+  ['« Cuvée Bleu-Bite »',-10,[['a','Non.'],['a','Le bleu-bite n’est pas une couleur et encore moins un vin.'],['a','Et « Château Roger », c’est non aussi. Je t’ai vu l’écrire.']],{r:'😐'}],
   ['« Manche à Couille Thom, grand cru »',-5,[['a','Ma famille de Marseille va adorer. Non.']]]
  ],t:12,late:[-5,[['a','Tu réfléchis ou tu joues à F1 ?']]]},
  ['a','Ma mère demande : vous servez quoi au vin d’honneur, côté Perpignan ?'],
  {q:[
   ['Du Banyuls et de la saucisse catalane, fierté de Pollestres',10,[['a','Marseille apporte le pastis. Ça va être un match.']]],
   ['Du vin d’Ambre et rien d’autre. C’est le meilleur.',15,[['a','Tu sais parler aux vigneronnes.'],['d','Wouf (moi aussi je bois du vin ?)'],['a','Non, Aïoli.']],{r:'❤️'}],
-  ['Des huîtres d’Arcachon, mes racines',5,[['a','Des huîtres en mars… à Béziers… tu es sûr ?']]]
+  ['Des huîtres d’Arcachon, mes racines',5,[['a','Des huîtres en mars… à Béziers… tu es sûr ?'],['a','Au moins tu n’as pas proposé des fraises à la crème comme à Wimbledon.']]]
  ]},
  ['a','Dernière question : tu m’aides aux vendanges en septembre ?'],
  {q:[
@@ -361,13 +361,13 @@ const EP=[
  ['a','Il demande ce que TU vas dire pendant la cérémonie laïque.'],
  {q:[
   ['Je raconte notre rencontre, la veille des vendanges',15,[['a','Villeneuve-de-la-Raho… OK, je fonds.'],['c','Je pleure déjà et on est en février.']],{r:'🥹'}],
-  ['Je lis le classement de l’USAP',-10,[['a','Théo coupera le micro. Violette aussi.']]],
-  ['« Box, box, box »… et je dis oui',0,[['a','C’est court. C’est toi.']]]
+  ['Je lis le classement de l’USAP',-10,[['a','Théo coupera le micro. Violette aussi.'],['a','Pareil si tu remercies Federer avant moi.']]],
+  ['« Box, box, box »… et je dis oui',0,[['a','C’est court. C’est toi.'],['a','J’ai eu peur que tu dises « jeu, set et match ».']]]
  ]},
  ['a','Dernière règle : téléphones rangés pendant la cérémonie. Même toi.'],
  {q:[
   ['Même pas pour le score de l’USAP ?',-5,[['a','Surtout pas.'],['c','Je confisque. Je suis témoin, j’ai des pouvoirs.']]],
-  ['Promis. Ce jour-là, je ne regarde que toi.',15,[['a','Tu m’as dit la même chose à Néffiès, pour mes 30 ans.'],['a','J’ai dit oui. Je redis oui. ❤️'],['d','Wouf ❤️']],{r:'❤️'}],
+  ['Promis. Ce jour-là, je ne regarde que toi.',15,[['a','Tu m’as dit la même chose à Néffiès, pour mes 30 ans.'],['a','J’ai dit oui. Je redis oui. ❤️'],['a','Et si Federer appelle, c’est moi qui réponds. « Il est marié. »'],['d','Wouf ❤️']],{r:'❤️'}],
   ['C’est Aïoli qui gardera mon téléphone',5,[['d','Wouf. (je vais le manger)'],['a','Elle va le manger.']]]
  ],t:10,late:[-10,[['a','Tu as mis 10 secondes à promettre de ranger ton téléphone.'],['a','Je note.']]]},
  ['a','Bon. Je t’appelle ce soir.']
@@ -390,7 +390,7 @@ function headAv(code,emo){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
 function clamp(v){return Math.max(0,Math.min(100,v))}
-function trustText(v){return v<25?'Ambre a appelé un avocat':v<50?'Ambre soupire très fort':v<75?'Ambre sourit (un peu)':'Ambre a déjà choisi la robe'}
+function trustText(v){return v<25?'Ambre a appelé un avocat':v<50?'Ambre soupire très fort':v<60?'Ambre se sait n°2, derrière Federer':v<75?'Ambre sourit (un peu)':'Ambre a déjà choisi la robe'}
 function wall(){return state.trust>=75?['wLove','Fond d’écran : Ambre & cœurs (confiance au top)']:state.trust>=45?['','Fond d’écran : Vice Zaragoza']:state.trust>=25?['wCold','Fond d’écran : gris orage (Ambre boude)']:['wDjoko','Fond d’écran : DJOKOVIC. Punition d’Ambre.']}
 function trustUI(){$('tpTrustBar').style.width=state.trust+'%';$('tpTrustLabel').textContent='Confiance d’Ambre : '+state.trust+' % · '+trustText(state.trust);body.classList.remove('wLove','wCold','wDjoko');const w=wall();if(w[0])body.classList.add(w[0])}
 function visible(){return EP.filter(e=>!e.hidden||state.unlock[e.id])}
@@ -549,6 +549,7 @@ function finalLines(){
  if(d.paradise)L.push(/Mariage/.test(d.paradise)?'La carte du Paradise… la 10e est pour moi, c’est noté.':'Pour la carte du Paradise, on en reparlera. Longtemps.');
  if(d.mariee)L.push(/Mariage/.test(d.mariee)?'Ma sœur dit que tu es « mignon en fait ». Elle ne dit jamais ça.':'Maëlys m’a envoyé 47 captures d’écran. Quarante-sept.');
  if(d.temoins)L.push('Et Charles m’a écrit que les chupitos, c’était ton idée.');
+ if(d.roger)L.push(/Mariage/.test(d.roger)?'J’ai retiré la chaise de Federer. Il coûtait trop cher, et il aurait fait de l’ombre à Clément.':'J’ai appelé l’agent de Federer. Il te demande d’arrêter. Moi aussi.');
  if(state.unlock.aioli)L.push('Aïoli m’a volé le téléphone pour te parler. Elle t’aime plus que moi, je crois.');
  L.push(t>=75?'Bref. Le 13 mars, 15 h 30, je serai là. Et toi aussi. Je t’aime, Manche à Couille Thom.':t>=45?'Bref. Le mariage est maintenu. Mais je garde les captures.':'Bref. Tu dors avec Aïoli jusqu’au 13 mars. Elle a déjà pris ta place.');
  return L;

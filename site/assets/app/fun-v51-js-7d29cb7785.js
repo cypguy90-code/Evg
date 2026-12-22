@@ -39,10 +39,10 @@ var PATRON_NOTIF={
  0:'Amigos, la planque vous attend. Posez les sacs, Thomas est sous surveillance.',
  1:'Tapas à El Tubo dans quinze minutes. La première tournée est offerte à Thomas. C\'est la loi.',
  2:'Brunch dans quinze minutes. Les survivants, debout. Les autres, Doliprane.',
- 3:'Karting dans quinze minutes, amigos. Le perdant porte le casque rose toute la soirée.',
- 4:'Chuletón dans quinze minutes. Thomas, la viande est plus tendre que ton avenir.',
+ 3:'Karting dans quinze minutes, amigos. Le perdant porte le casque rose et dit du bien de Djokovic.',
+ 4:'Chuletón dans quinze minutes. Une chaise reste vide : celle de Federer. Il coûtait trop cher.',
  5:'Calle del Temple dans quinze minutes. Ce soir, personne ne rentre avant El Patrón.',
- 6:'Photo au Pilar dans quinze minutes. Lunettes noires obligatoires, la honte aussi.',
+ 6:'Photo au Pilar dans quinze minutes. Lunettes noires obligatoires. Non, Thomas, ce monsieur n\'est pas Federer.',
  7:'Dernier repas dans quinze minutes. Préparez les comptes, et vos excuses pour Ambre.'
 };
 
