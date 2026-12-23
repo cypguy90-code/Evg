@@ -101,7 +101,7 @@ perd:["Yo ! T’as perdu, t’as perdu, y a un pou dans ma… verrue ! C’est p
 'f:police':["Yo, yo ! Monsieur l’agent, c’est pas moi, c’est mon… jumeau ! J’ai pas de jumeau, j’ai un… chameau !"],
 'f:mariage':["Yo… Snif… Vive les mariés, j’ai pleuré dans mon… collier ! J’suis ému comme une… tortue !"],
 'z:depart':["Yo, yo ! Vice Zaragoza, j’ai mis mon… pyjama ! Les palmiers, les palmiers, comme ma chemise, j’suis… invisible !"],
-'z:police':["Une étoile, deux étoiles, j’ai mangé un… voile ! Yo ! On est notés comme un hôtel, avec… mortadelle !","Cours Thomas, cours Thomas, y a la police et y a… Nicolas !"],
+'z:police':["Une étoile, deux étoiles, j’ai mangé un… voile ! Yo ! On est notés comme un hôtel, avec… caramel !","Cours Thomas, cours Thomas, y a la police et y a… Nicolas !"],
 'z:gagne':["Yo, yo ! Mission réussie, j’ai mangé une… scie ! C’était mon idée, j’l’ai pas… épluchée !","Trop chaud ! Donne la moitié des sous, j’ai plus de… genoux !"],
 'z:perd':["Mission ratée, mission ratée, y a du sable dans mon… thé ! Yo ! C’était quoi la mission ? … Édredon !"],
 'z:arrete':["Au poste, au poste, j’ai envoyé un… toast ! Yo ! Demande la chambre avec vue sur la… tortue !"],
