@@ -17,7 +17,7 @@ const PLANS=[
   [14.88,'roger','pj-roger-bd-v142','Señor Roger','Passait par là',15.08,'Pardonnez-moi… Je voulais simplement prendre un café.'],
   [17.77,'fumadora','pj-fumadora-bd-v142','La Fumadora','Température du plateau',18.37,'Tranquilo, cariño… Saragosse sait garder les secrets.'],
   [21.51,'debilo','pj-debilo-bd-v126','El Débilo','Toujours pas reçu le scénario',21.66,'Saragosse ? Attends… Thomas, il a des gosses avec Sara ?!'],
-  [25.45,'toro','pj-toro-bd-v130','El Toro','Premier rôle, selon lui',26.6,'Come on, boo me. Plus fort. I love it. (Allez, sifflez-moi. J’adore ça.)'],
+  [25.45,'toro','pj-toro-bd-v144','El Toro','Premier rôle, selon lui',26.6,'Come on, boo me. Plus fort. I love it. (Allez, sifflez-moi. J’adore ça.)'],
   [29.39,'thomas','thomas-cadre-v143','et Thomas','dans le rôle du foie',0,''],
   [31.79,'titre','affiche-cases-v116','','',0,'']
 ];
@@ -37,7 +37,7 @@ const css=`#evgTeaserVid{position:fixed;inset:0;z-index:90;background:#000;overf
 #evgTeaserVid .noir:after,#evgTeaserVid .titre:after{display:none}
 #evgTeaserVid .noir span{padding:0 24px;opacity:0}
 #evgTeaserVid .titre{background:#1a0d28}
-#evgTeaserVid .plan img[src*='pj-toro']{object-position:40% 0}#evgTeaserVid .plan img[src*='pj-roger']{object-position:46% 0}#evgTeaserVid .plan img[src*='pj-fumadora']{object-position:70% 0}#evgTeaserVid .plan img[src*='pj-policia']{object-position:44% 0}
+#evgTeaserVid .plan img[src*='pj-toro']{object-position:49% 0}#evgTeaserVid .plan img[src*='pj-roger']{object-position:46% 0}#evgTeaserVid .plan img[src*='pj-fumadora']{object-position:70% 0}#evgTeaserVid .plan img[src*='pj-policia']{object-position:44% 0}
 #evgTeaserVid .titre img{object-fit:contain;object-position:50% 45%}
 #evgTeaserVid button{position:absolute;z-index:4;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));min-height:44px;font:800 14px Inter,sans-serif;color:#fff;background:#120b20;border:1px solid #ffffff59;border-radius:12px;padding:0 16px}
 #evgTeaserVid button.son{right:auto;left:14px;background:#ffd166;color:#120b20;border-color:#ffd166}

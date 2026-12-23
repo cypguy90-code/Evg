@@ -7,7 +7,7 @@
  V131 : « Le café » est sur l'accueil (evgLeCafe), la bande-annonce précédente dans le menu (evgBandeAnnonce). */
 (()=>{
 const FILMS=[
-  {id:'baCarte',accueil:1,titre:'Le café',nom:'le film',video:'/assets/bande-annonce-cafe-v143.mp4',duree:'2 min 08',image:'/assets/bande-annonce-cafe-v143.webp'},
+  {id:'baCarte',accueil:1,titre:'Le café',nom:'le film',video:'/assets/bande-annonce-cafe-v143.mp4',duree:'2 min 08',image:'/assets/bande-annonce-cafe-v144.webp'},
   {titre:'La bande-annonce',nom:'la bande-annonce',video:'/assets/bande-annonce-v10.mp4'}
 ];
 const st=document.createElement('style');st.textContent=`

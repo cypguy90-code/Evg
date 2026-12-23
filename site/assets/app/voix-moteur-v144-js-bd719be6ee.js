@@ -502,7 +502,7 @@ var VISAGES={
   policia:{t:'pj-policia-tete-bd-v139',p:['pj-policia-bd-v139']},
   roger:{t:'pj-roger-tete-bd-v142',p:['pj-roger-bd-v142']},
   fumadora:{t:'pj-fumadora-tete-bd-v142',p:['pj-fumadora-bd-v142']},
-  toro:{t:'pj-toro-tete-bd-v130',p:['pj-toro-bd-v130','pj-toro-rire-bd-v131']}
+  toro:{t:'pj-toro-tete-bd-v144',p:['pj-toro-bd-v144']}
 };
 function visage(e,m){
   var v=VISAGES[m.id];e.className=v?'vis':'';e.textContent=v?'':m.icone;e.style.backgroundImage=v?'url(/assets/'+v.t+'.webp)':'';return e;
