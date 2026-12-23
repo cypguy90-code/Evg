@@ -272,11 +272,11 @@ async function vocoder(blob){
   [[.014,.0018,.7,.28],[.023,.0022,.5,.22]].forEach(function(k){
     var d=c.createDelay(.1),lfo=c.createOscillator(),g=c.createGain(),v=c.createGain();
     d.delayTime.value=k[0];lfo.frequency.value=k[2];g.gain.value=k[1];v.gain.value=k[3];lfo.connect(g);g.connect(d.delayTime);comp.connect(d);d.connect(v);v.connect(bus);lfo.start(0)});
-  [[.21,.17],[.42,.08]].forEach(function(k){
+  [[.21,.11],[.42,.04]].forEach(function(k){
     var d=c.createDelay(1),f=c.createBiquadFilter(),v=c.createGain();d.delayTime.value=k[0];f.type='lowpass';f.frequency.value=2600;v.gain.value=k[1];comp.connect(d);d.connect(f);f.connect(v);v.connect(bus)});
   var salle=c.createBuffer(1,Math.round(HZ*.7),HZ),w0=salle.getChannelData(0),rev=c.createConvolver(),vr=c.createGain();
-  for(var i=0;i<w0.length;i++)w0[i]=(Math.random()*2-1)*Math.exp(-i/HZ*8);
-  rev.buffer=salle;vr.gain.value=.1;comp.connect(rev);rev.connect(vr);vr.connect(bus);
+  for(var i=0;i<w0.length;i++)w0[i]=(Math.random()*2-1)*Math.exp(-i/HZ*11);
+  rev.buffer=salle;vr.gain.value=.055;comp.connect(rev);rev.connect(vr);vr.connect(bus);
   relier.call(bus,c.destination);s.start(0);
   var fini=await new Promise(function(ok,ko){c.oncomplete=function(e){ok(e.renderedBuffer)};var p=c.startRendering();if(p&&p.then)p.then(ok,ko)});
   /* Même volume moyen que la voix d'origine, sans saturer. */
