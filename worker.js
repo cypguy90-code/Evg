@@ -8,7 +8,7 @@ const VOICES = {
   policia: "e3ded66586764591a457fcdaba8a268b",
   roger: "bc8a7f6efa82493ba54eb68d92b10b70",
   fumadora: "8fd85428102b407d837af305ce8cd6c3",
-  toro: "bdfa60aabc534097b43a6d12996d128e",
+  toro: "2c9f9216619b4657b48843840c0ca76e",
 };
 // Clés de la bible des personnages, acceptées aussi.
 Object.assign(VOICES, {
