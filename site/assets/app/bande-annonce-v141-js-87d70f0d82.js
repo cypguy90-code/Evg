@@ -1,12 +1,13 @@
 /* Bande-annonce (V123) : carte sur l'accueil, sous le compte à rebours, et lecteur plein écran avec le son.
    La vidéo ne se charge qu'au toucher. Pour en changer : déposer le nouveau fichier sous un nouveau nom et modifier FILMS.
+   V141 : nouveaux visages d'El Policía et de La Fumadora dans les deux films.
    V138 : la scène « Sara, gosses ? » d'El Débilo ajoutée dans les deux films.
    V133 : « Le café » refait avec les visages de face.
  V131 : « Le café » est sur l'accueil (evgLeCafe), la bande-annonce précédente dans le menu (evgBandeAnnonce). */
 (()=>{
 const FILMS=[
-  {id:'baCarte',accueil:1,titre:'Le café',nom:'le film',video:'/assets/bande-annonce-cafe-v138.mp4',duree:'2 min 08',image:'/assets/bande-annonce-cafe-v133.webp'},
-  {titre:'La bande-annonce',nom:'la bande-annonce',video:'/assets/bande-annonce-v8.mp4'}
+  {id:'baCarte',accueil:1,titre:'Le café',nom:'le film',video:'/assets/bande-annonce-cafe-v141.mp4',duree:'2 min 08',image:'/assets/bande-annonce-cafe-v133.webp'},
+  {titre:'La bande-annonce',nom:'la bande-annonce',video:'/assets/bande-annonce-v9.mp4'}
 ];
 const st=document.createElement('style');st.textContent=`
 .baCarte{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:10px 0;padding:0;border:1px solid #ffffff24;border-radius:18px;overflow:hidden;background:#120b20;color:#fff;text-align:left}
