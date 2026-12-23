@@ -737,7 +737,7 @@ const TVMODE=/[?&]tv=1/.test(location.search);
 function tvScreen(){
   if(document.getElementById('tv67'))return;
   const m=document.createElement('div');m.id='tv67';
-  m.innerHTML='<div class="l"><img class="ps" alt="" src="assets/gzt-home-v56.webp"></div><div class="r"><div class="cd"><small>DÉPART DANS</small><b></b></div><div class="th"><div class="hd63"><img alt="" src="assets/thomas-tete-v63.webp"><img class="bl" alt="" src="assets/thomas-tete-v63.webp"></div><div><b class="lv"></b><span class="bc"></span></div></div><h4>★ MOST WANTED</h4><ol class="mw"></ol><h4>📍 DERNIERS SIGNALEMENTS</h4><ul class="sg"></ul><p class="rg"></p></div><button type="button" class="fs">Plein écran</button>';
+  m.innerHTML='<div class="l"><img class="ps" alt="" src="assets/affiche-cases-v116.webp"></div><div class="r"><div class="cd"><small>DÉPART DANS</small><b></b></div><div class="th"><div class="hd63"><img alt="" src="assets/thomas-tete-v63.webp"><img class="bl" alt="" src="assets/thomas-tete-v63.webp"></div><div><b class="lv"></b><span class="bc"></span></div></div><h4>★ MOST WANTED</h4><ol class="mw"></ol><h4>📍 DERNIERS SIGNALEMENTS</h4><ul class="sg"></ul><p class="rg"></p></div><button type="button" class="fs">Plein écran</button>';
   document.body.appendChild(m);document.body.style.overflow='hidden';
   m.querySelector('.fs').addEventListener('click',()=>{try{document.documentElement.requestFullscreen()}catch(e){}});
   const PL=['Règle n°1 : Thomas ne paie jamais.','Celui qui regarde son téléphone boit.','On ne dit pas « mariage », on dit « fin de carrière ».','Interdit de dire « je rentre ».','La policía a toujours raison.','Bleu Bite : on appuie, Thomas bleuit.','Federer au mariage ? Non, il coûte trop cher.','Dire « Djokovic » : une gorgée pour Thomas.'];
@@ -1013,7 +1013,7 @@ window.evgJingle=jingle;
 new MutationObserver(ms=>{ms.forEach(m=>{/* V88 : plus de fanfare sur la vidéo d'ouverture, El Patrón la commente (voix-moteur). */m.removedNodes.forEach(n=>{if(n.id==='evgTeaserVid')stopJ()})})}).observe(document.body,{childList:true});
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.vzIntroSnd');if(!s)return;if(jg)stopJ();else{const v=s.closest('.vzIntro')&&s.closest('.vzIntro').querySelector('video');if(v){try{v.currentTime=0;v.play()}catch(_){}}jingle()}});
 
-function poster(){const l=$('#tab-qg .vzLoad');if(l&&!l.querySelector('.gzt')){const i=document.createElement('img');i.className='gzt';i.src='assets/gzt-home-v56.webp';i.alt='Grand Zeste Toto : Zaragoza';i.width=780;i.height=1040;i.decoding='async';l.appendChild(i)}}
+function poster(){const l=$('#tab-qg .vzLoad');if(l&&!l.querySelector('.gzt')){const i=document.createElement('img');i.className='gzt';i.src='assets/affiche-cases-v116.webp';i.alt='Grand Zeste Toto : Zaragoza';i.width=780;i.height=1040;i.decoding='async';l.appendChild(i)}}
 function jouerMix(){const d=document.getElementById('g53Rand');if(!d||document.getElementById('mx59Btn'))return;const b=d.cloneNode(false);b.id='mx59Btn';b.textContent='🎛️ Sons';b.addEventListener('click',mixer);d.parentNode.insertBefore(b,d.nextSibling)}
 function run(){nav();plan();poster();hookRadio();hookMore();jouerMix();hookProfile();hookSoiree();hookPassed();hookCast();hookSoireeGo();hookDossierTile()}
 [0,500,1500,3500,7000].forEach(t=>setTimeout(run,t));

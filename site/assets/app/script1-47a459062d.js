@@ -860,7 +860,7 @@
                 c.restore()
             }
             function loadFace(){
-                if(!poster.src)poster.src='assets/dd89d366cb440155143a.webp';
+                if(!poster.src)poster.src='assets/affiche-cases-v116.webp';
                 if(!bride.src)bride.src='assets/bride11.webp';const custom='assets/thomas11.webp';
                 if(custom&&portrait.src!==custom)portrait.src=custom;
                 g.custom=!!custom;
@@ -1292,8 +1292,8 @@
             'Astuce chargement : En Espagne, les tapas arrivent souvent avant la fin du verre.',
             'Astuce chargement : Le podium du karting se gagne au freinage, pas dans les murs.',
             'Astuce chargement : Vérifie toujours le mot COOL dans ALCOOL avant la tournée générale.',
-            'Astuce chargement : Federer n’est pas invité au mariage. Il coûte trop cher.',
-            'Astuce chargement : Ne prononce jamais « Djokovic » à moins de 10 mètres de Thomas.'
+            'Astuce chargement : Señor Roger n’est pas invité au mariage. Il voulait seulement un café.',
+            'Astuce chargement : Ne prononce jamais « El Toro » à moins de 10 mètres de Thomas.'
         ];
         let gtaTipIdx = 0;
 
@@ -2981,7 +2981,7 @@
         function buildThomasBlueIllustration(score, photoUrl = '') {
             const src = photoUrl || 'assets/thomas11.webp';
             return `
-                <img src="${src}" onerror="this.onerror=null; this.src='assets/dd89d366cb440155143a.webp'; this.onerror=function(){ this.onerror=null; if(this.parentElement)this.parentElement.innerHTML='<div class=\\'w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-sky-500/20 to-indigo-950 text-sky-300 p-2 text-center\\'><span class=\\'text-2xl mb-1\\'>🔵</span><span class=\\'text-[10px] font-black uppercase\\'>THOMAS • NIVEAU BLEU</span></div>'; };" alt="Thomas Niveau de Bleu" class="w-full h-full object-contain">
+                <img src="${src}" onerror="this.onerror=null; this.src='assets/affiche-cases-v116.webp'; this.onerror=function(){ this.onerror=null; if(this.parentElement)this.parentElement.innerHTML='<div class=\\'w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-sky-500/20 to-indigo-950 text-sky-300 p-2 text-center\\'><span class=\\'text-2xl mb-1\\'>🔵</span><span class=\\'text-[10px] font-black uppercase\\'>THOMAS • NIVEAU BLEU</span></div>'; };" alt="Thomas Niveau de Bleu" class="w-full h-full object-contain">
             `;
         }
 
