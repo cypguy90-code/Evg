@@ -10,13 +10,13 @@ if(ob)window.evgOnboard=function(){const a=arguments;if(done)return ob.apply(thi
 /* [début en s, plan, image, nom, rôle, début de la voix, réplique] */
 const PLANS=[
   [0,'noir','','','',0,''],
-  [1.5,'patron','pj-patron-v124','El Patrón','Direction générale, tapas et transitions',1.95,'Écoute… Le mariage a changé.'],
-  [4.73,'tecnico','pj-tecnico-v124','El Técnico','Commentaires, larmes et ralentis',4.83,'Le toucher de velours ! La caresse !'],
-  [7.73,'debilo','pj-debilo-v124','El Débilo','N’a pas reçu le scénario',7.88,'Wesh, le sang… J’ai rien compris, mais t’inquiète, j’ai géré.'],
-  [11.52,'policia','pj-policia-v124','El Policía','Contrôle des papiers du film',12.27,'Bon… Tranquille. Les papiers.'],
-  [14.88,'roger','pj-roger-v124','Señor Roger','Passait par là',15.08,'Pardonnez-moi… Je voulais simplement prendre un café.'],
-  [17.57,'fumadora','pj-fumadora-v124','La Fumadora','Température du plateau',18.17,'Tranquilo, cariño… Saragosse sait garder les secrets.'],
-  [21.31,'toro','pj-toro-v124','El Toro','Premier rôle, selon lui',22.46,'Vas-y, siffle-moi. J’adore ça.'],
+  [1.5,'patron','pj-patron-bd-v126','El Patrón','Direction générale, tapas et transitions',1.95,'Écoute… Le mariage a changé.'],
+  [4.73,'tecnico','pj-tecnico-bd-v126','El Técnico','Commentaires, larmes et ralentis',4.83,'Le toucher de velours ! La caresse !'],
+  [7.73,'debilo','pj-debilo-bd-v126','El Débilo','N’a pas reçu le scénario',7.88,'Wesh, le sang… J’ai rien compris, mais t’inquiète, j’ai géré.'],
+  [11.52,'policia','pj-policia-bd-v126','El Policía','Contrôle des papiers du film',12.27,'Bon… Tranquille. Les papiers.'],
+  [14.88,'roger','pj-roger-bd-v126','Señor Roger','Passait par là',15.08,'Pardonnez-moi… Je voulais simplement prendre un café.'],
+  [17.57,'fumadora','pj-fumadora-bd-v126','La Fumadora','Température du plateau',18.17,'Tranquilo, cariño… Saragosse sait garder les secrets.'],
+  [21.31,'toro','pj-toro-bd-v126','El Toro','Premier rôle, selon lui',22.46,'Vas-y, siffle-moi. J’adore ça.'],
   [24.47,'thomas','affiche-thomas-v116','et Thomas','dans le rôle du foie',0,''],
   [26.87,'titre','affiche-cases-v116','','',0,'']
 ];
