@@ -219,6 +219,15 @@ EVG_VOIX.conversations([
 ['policia',"Bueno. Ahora no se mueve nadie. Personne. Uno… Dos… Tres."],
 ['roger',"Voilà. Elle est très réussie.",'clic'],
 ['toro',"I can pick you up at four fifteen in the morning, mon ami.",'poc']]},
+{titre:"Des triplés avec Sara ?!",m:'accueil pause',une:1,r:[
+['debilo',"Attends… Un enterrement ? C’est qui qu’on enterre ? En tout cas, c’est pas mon disque de platine."],
+['tecnico',"C’est la vie de garçon de Thomas, che ! On l’enterre à Saragosse !"],
+['debilo',"Saragosse, Saragosse, j’ai mis du gel… sur ma brosse ! Saragosse, Saragosse, j’suis tombé, j’ai une… bosse ! J’voyage en carrosse, avec un… rhinocéros !"],
+['patron',"Écoute… Saragosse, c’est une ville. Là-bas, j’y mets des triplés."],
+['debilo',"Des triplés ?! … Avec Sara ?!"],
+['debilo',"Attends… Saragosse ? SARA… GOSSES ? Thomas ! T’as des gosses avec Sara ?!"],
+['patron',"Thomas n’a pas de gosse. Saragosse, c’est une ville."],
+['debilo',"Wesh ! Elle a fait toute une ville ?! Et Ambre, elle le sait ?"]]},
 {titre:"Les papiers",m:'accueil pause',r:[
 ['policia',"Bueno… Tranquilo. Los papeles, s’il te plaît."],
 ['patron',"Écoute… Les papiers, c’est du passé. Nous, on est passés au cloud. Comme ça, quand tu cherches, tu trouves que du vent."],
