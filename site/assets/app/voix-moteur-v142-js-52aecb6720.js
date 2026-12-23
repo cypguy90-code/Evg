@@ -496,12 +496,12 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function insec(t){return t.replace(/ ([!?:;])/g,'\u00a0$1')}
 /* Visages : t = tête ronde (bulle, boutons, onglets), p = portraits du menu, un décor différent à chaque ouverture. Sans image, l'emoji reste. */
 var VISAGES={
-  patron:{t:'pj-patron-tete-v127',p:['pj-patron-bd-v126']},
+  patron:{t:'pj-patron-tete-bd-v142',p:['pj-patron-bd-v142']},
   tecnico:{t:'pj-tecnico-tete-v127',p:['pj-tecnico-bd-v126']},
   debilo:{t:'pj-debilo-tete-v127',p:['pj-debilo-bd-v126']},
   policia:{t:'pj-policia-tete-bd-v139',p:['pj-policia-bd-v139']},
-  roger:{t:'pj-roger-tete-bd-v130',p:['pj-roger-bd-v130']},
-  fumadora:{t:'pj-fumadora-tete-bd-v139',p:['pj-fumadora-bd-v139']},
+  roger:{t:'pj-roger-tete-bd-v142',p:['pj-roger-bd-v142']},
+  fumadora:{t:'pj-fumadora-tete-bd-v142',p:['pj-fumadora-bd-v142']},
   toro:{t:'pj-toro-tete-bd-v130',p:['pj-toro-bd-v130','pj-toro-rire-bd-v131']}
 };
 function visage(e,m){
