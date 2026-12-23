@@ -1,13 +1,13 @@
-/* Teasers (V123 : quinze épisodes de cinéma burlesque, les sept personnages avec leur propre voix), programmés jusqu'à la veille de l'EVG.
+/* Teasers (V128 : quinze épisodes de cinéma burlesque, les sept personnages avec leur propre voix), programmés jusqu'à la veille de l'EVG.
    Jamais plein écran d'office : un bandeau « appel entrant », et la scène démarre au toucher (l'iPhone exige ce toucher pour la voix).
    Un seul bandeau, pour la plus récente non vue. Le profil Thomas ne voit rien. Rien n'est écrit dans Firebase. */
 (()=>{
 const VUS='evg_teasers_vus',RELANCES='evg_teasers_relances',FIN=Date.parse('2027-02-26T00:00:00+01:00');
-const P='assets/cast-',V='-v123.webp';
+const P='assets/pj-',V='-bd-v126.webp';
 const QUI={
- patron:{n:'El Patrón',c:'#f5b942',i:P+'patron'+V},tecnico:{n:'El Técnico',c:'#16c172',i:P+'tecnico'+V,x:'60%'},debilo:{n:'El Débilo',c:'#c08bff',i:P+'debilo'+V},
+ patron:{n:'El Patrón',c:'#f5b942',i:P+'patron'+V},tecnico:{n:'El Técnico',c:'#16c172',i:P+'tecnico'+V,x:'50%'},debilo:{n:'El Débilo',c:'#c08bff',i:P+'debilo'+V},
  policia:{n:'El Policía',c:'#58a6ff',i:P+'policia'+V},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger'+V},fumadora:{n:'La Fumadora',c:'#ff5c9f',i:P+'fumadora'+V},toro:{n:'El Toro',c:'#ff7a4d',i:P+'toro'+V},
- thomas:{n:'Thomas',c:'#fff',i:P+'thomas'+V},
+ thomas:{n:'Thomas',c:'#fff',i:'assets/affiche-thomas-v116.webp'},
  large:{n:'Toute la troupe',c:'#ffd166',i:'assets/cine-groupe-v118.webp'}
 };
 /* Tête d'affiche des épisodes qui ne portent pas le nom d'un personnage. */
@@ -135,7 +135,7 @@ const T=[
  rep:[['Vive le ministre','Charles te sert. Ça veut dire oui.'],['Et l’eau ?','Un verre entre deux. C’est la loi, maintenant.']]},
 {id:'fumadora',d:'2027-01-18T19:00',titre:'Le briquet',lieu:'Une ruelle de Saragosse. Minuit.',a:'ELLE NE DONNE PAS SON NOM.\nElle demande du feu.',b:'Chercher un briquet',f:'ELLE EST PARTIE.\nEn scooter. À pied.',pas:[
  ['*','Des talons sur les pavés. Une cigarette éteinte. Tout ralentit.','talon','fumadora'],
- ['fumadora','Caballeros… Une cigarette dans la main, une sur les lèvres. Il me manque l’incendie.'],
+ ['fumadora','Caballeros… J’ai la cigarette. Il me manque l’incendie.'],
  ['patron','Nous… avons… un service… incendie. Très… centralisé.'],
  ['fumadora','Pauvre Patrón. Quatre mille mètres carrés, et pas une allumette.'],
  ['tecnico','Elle est… La… Le…'],
@@ -317,7 +317,7 @@ const T=[
  ['roger','Madame… C’est un expresso.'],
  ['*','Señor Roger rougit. C’est la première fois depuis longtemps.','guitare','roger'],
  ['policia','Bueno… Roger. Thomas llega pronto. Quiere una foto. Va a llorar.','','Bon… Roger. Thomas arrive bientôt. Il veut une photo. Il va pleurer.'],
- ['roger','Je sais. J’ai repassé ma chemise. Et astiqué les dorures. Croyez-vous qu’il aimera le chocolat ?'],
+ ['roger','Je sais. J’ai repassé ma chemise. Et astiqué les boutons. Croyez-vous qu’il aimera le chocolat ?'],
  ['policia','Sí. Lo he guardado. Ha confesado todo.','','Oui. Je l’ai gardé. Il a tout avoué.'],
  ['*','Le chocolat de Noël. Sous scellés. Intact.','papier','policia'],
  ['debilo','Ah, fallait pas le manger ? J’en ai remis un autre, hein. T’inquiète.']],
@@ -399,7 +399,7 @@ const css=`.tz-non .tzMenu{display:none!important}.tz-non .vzMHero button:nth-la
 #tzScene,#tzListe{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:#fff;background:#050308;font-family:Inter,system-ui,sans-serif;box-sizing:border-box}
 #tzScene{padding:0;overflow:hidden}#tzScene::backdrop,#tzListe::backdrop{background:#050308}
 #tzScene .cad{position:absolute;left:0;right:0;top:calc(68px + env(safe-area-inset-top));bottom:calc(272px + env(safe-area-inset-bottom));overflow:hidden;background:#000}
-#tzScene .im{position:absolute;inset:0;transform-origin:50% 12%;background:50% 1%/cover no-repeat;opacity:0;transition:opacity .12s}
+#tzScene .im{position:absolute;inset:0;transform-origin:50% 12%;background:50% 3%/cover no-repeat;opacity:0;transition:opacity .12s}
 #tzScene .im.on{opacity:1}#tzScene .did .im{filter:brightness(.55) saturate(.7)}
 #tzScene .vo{position:absolute;inset:0;background:radial-gradient(#0000 55%,#000b),linear-gradient(#0000 70%,#000a)}
 #tzScene canvas{opacity:.07;mix-blend-mode:screen}#tzScene.fort canvas{opacity:.7;mix-blend-mode:normal}
