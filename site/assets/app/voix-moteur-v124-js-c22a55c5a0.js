@@ -364,13 +364,13 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function insec(t){return t.replace(/ ([!?:;])/g,'\u00a0$1')}
 /* Visages : t = tête ronde (bulle, boutons, onglets), p = portraits du menu, un décor différent à chaque ouverture. Sans image, l'emoji reste. */
 var VISAGES={
-  patron:{t:'pj-patron-tete-v109',p:['pj-patron-v109','pj-patron-v71']},
-  tecnico:{t:'pj-tecnico-tete-v108',p:['pj-tecnico-v108']},
-  debilo:{t:'pj-debilo-tete-v108',p:['pj-debilo-v108','pj-debilo-miami-v108']},
-  policia:{t:'pj-policia-tete-v114',p:['pj-policia-v114']},
-  roger:{t:'pj-roger-tete-v114',p:['pj-roger-v114']},
-  fumadora:{t:'pj-fumadora-tete-v114',p:['pj-fumadora-v114']},
-  toro:{t:'pj-toro-tete-v114',p:['pj-toro-v114']}
+  patron:{t:'pj-patron-tete-v124',p:['pj-patron-v124']},
+  tecnico:{t:'pj-tecnico-tete-v124',p:['pj-tecnico-v124']},
+  debilo:{t:'pj-debilo-tete-v124',p:['pj-debilo-v124']},
+  policia:{t:'pj-policia-tete-v124',p:['pj-policia-v124']},
+  roger:{t:'pj-roger-tete-v124',p:['pj-roger-v124']},
+  fumadora:{t:'pj-fumadora-tete-v124',p:['pj-fumadora-v124']},
+  toro:{t:'pj-toro-tete-v124',p:['pj-toro-v124']}
 };
 function visage(e,m){
   var v=VISAGES[m.id];e.className=v?'vis':'';e.textContent=v?'':m.icone;e.style.backgroundImage=v?'url(/assets/'+v.t+'.webp)':'';return e;
@@ -485,12 +485,12 @@ var THEMES=[
 ];
 /* Phrases à toucher pour remplir le champ. Celles d'El Patrón viennent de son écran d'origine. */
 var IDEES={
-  tecnico:['¡Atención! Thomas entre sur le terrain, et il a déjà soif !','¡Goool de Thomas! Le bar est en délire !','Carton rouge pour celui qui boit de l’eau !','Mi-temps ! Tout le monde au comptoir, ¡vamos!','La VAR confirme : c’est bien Thomas qui paie… ah non, jamais !','Señor Roger s’échauffe ! Non, pardon, c’est le serveur !','Ambre regarde le match, attention à la prochaine passe !'],
-  debilo:['Wesh Thomas, c’est par où l’Espagne ?','J’ai commandé des tapas, y m’ont donné des petites assiettes, l’arnaque.','Moi j’suis pas bourré, c’est le sol qui bouge.','Señor Roger, c’est celui qui fait du vélo, non ?','Qui a vu ma chaussure ? L’autre, pas celle-là.','Bleu bite ! J’sais pas pourquoi, mais ça m’fait rire.','Ambre, si t’entends ça, c’est pas moi.'],
-  policia:['Qué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.','Bueno… Tranquilo. Los papeles, s’il te plaît.','¿Todo bien, Thomas? ¿Querés un mate?','Estás en dos plazas. Deux places.','Dejá de llorar sobre mi placa, me la estás mojando.'],
-  roger:['Pardonnez-moi… Je voulais simplement prendre un café.','Thomas, vous êtes bien à l’heure.','Volontiers. Un demi-verre, je vous en prie.','Celui-ci est pour vous. Et celui-là, pour Ambre.','Très joli geste. Peut-être un peu ambitieux.'],
-  fumadora:['Tranquilo, cariño… Saragosse sait garder les secrets.','Tu rougis, Thomas… C’est la sangria ou c’est moi ?','Ay… Qué calor…','Pobrecito… Bois un verre d’eau.','Ambre a bon goût. Dis-lui de ma part.'],
-  toro:['Come on, whistle at me. I love it! Allez!','Your problem, Thomas, c’est le gluten.','The numbers are the numbers, mon ami.','I respect you, beaucoup. But I am better.','See you at four thirty. Méditation.']
+  tecnico:['IL LUI A LAISSÉ LA CARTE DE VISITE ! AVEC LE NUMÉRO DE SA MÈRE !','Le toucher de velours… LA CARESSE ! Je pleure, et on n’a pas commencé !','Sortez les pyjamas ! ET UN PETIT POUR THOMAS !','Carton rouge pour celui qui boit de l’eau !','C’EST QUOI TON POSTE, THOMAS ? ARRIÈRE-BOUTEILLE GAUCHE !','La VAR confirme : THOMAS EST HORS-JEU DEPUIS L’APÉRO !','Ambre regarde le match ! TOUT LE MONDE DEBOUT, ET CEUX QUI PEUVENT PAS, ASSIS !'],
+  debilo:['Yo, yo ! J’m’appelle Débilo, j’ai mangé un… radio !','Yo ! Thomas il est petit, comme un… mercredi !','J’suis pas bourré, c’est le sol qui… carotte !','Yo, yo ! Bleu bite, bleu bite, j’ai cassé mes… pommes de terre !','Qui a vu ma claquette ? Yo ! Elle est partie avec ma… moustache !','C’est qui Sara ? Elle a des gosses, et moi j’ai une… brosse ! Oh ! Ça rime !','Ambre, si t’entends ça, c’est pas moi, c’est mon… pois chiche !'],
+  policia:['Qué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.','Bueno… Tranquilo. Los papeles, s’il te plaît.','¿Todo bien, Thomas? ¿Querés un mate?','Estás en dos plazas. Y sos uno solo. Bravo.','Dejá de llorar sobre mi placa, me la estás oxidando.'],
+  roger:['Pardonnez-moi… Je voulais simplement prendre un café.','Vous êtes à l’heure, Thomas. Je suis troublé.','Volontiers. Un demi-verre. Le reste, en silence.','Un carré pour vous, un carré pour Ambre. Égalité.','Très joli geste. Un peu ambitieux, pour une olive.'],
+  fumadora:['Tranquilo, cariño… Je ne mords pas. Pas tout de suite.','Tu rougis, Thomas… C’est la sangria, ou c’est moi ?','Ay… Qué calor… Quelqu’un a une fenêtre ? Ou une excuse ?','Bois de l’eau, pobrecito. Tu fumes, et c’est moi qui ai la cigarette.','Ambre a bon goût. Je sens que tu es encore chaud.'],
+  toro:['Come on, whistle at me. I love it! Allez!','Your problem, Thomas, c’est le gluten. And you.','I respect you, beaucoup. From very far. From above.','See you at four thirty. I will be fresh. You will be en dessous of a table.','I am not arrogant. I am précis.']
 };
 var ouverts={},textes={},libres={},patLignes=null,commente=null;
 function idees(m){return m.id==='patron'?[].map.call(document.querySelectorAll('#vpChips button'),function(b){return b.textContent}):IDEES[m.id]||[]}
