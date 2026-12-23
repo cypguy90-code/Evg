@@ -33,7 +33,7 @@ var T={
 'j:reflex':["Test de réflexes ! L’ancien champion de BMX contre un bouton vert, quelle affiche !"],
 'j:carte':["Il tire une carte ! Boire ou faire boire, telle est la question du championnat !"],
 'j:roger':["Ambre ou Roger ! Le match que personne ne veut arbitrer !"],
-gagne:["¡Goooool! Pleine lucarne ! Rangez les gants, il n’y a plus de match !","¡Increíble! Du grand art, on dirait un revers de Federer !","Il l’a fait ! Le petit l’a fait ! ¡Qué maravilla!"],
+gagne:["¡Goooool! Pleine lucarne ! Rangez les gants, il n’y a plus de match !","¡Increíble! Du grand art, on dirait un revers de Roger !","Il l’a fait ! Le petit l’a fait ! ¡Qué maravilla!"],
 perd:["Poteau ! Oh non, poteau ! Et la tournée est pour lui !","Quelle bévue ! Même le ramasseur de balles a détourné les yeux !","C’est raté, archi raté ! Carton jaune et une gorgée !"],
 'f:depart':["Ceintures, moteur, moral ! La Fuga est lancée, ¡vamos muchachos!"],
 'f:etape':["Nouvelle étape ! Le mariage approche, et le pare-chocs s’éloigne !"],
@@ -42,7 +42,7 @@ perd:["Poteau ! Oh non, poteau ! Et la tournée est pour lui !","Quelle bévue !
 'f:jonquera':["La Jonquera ! Regarde la route, Thomas ! La route, j’ai dit !"],
 'f:perpignan':["Perpignan ! Il joue à domicile, le public chante, ne regarde pas l’Ascot !"],
 'f:beziers':["Béziers, dernière ligne droite ! Ambre attend, le stade est debout !"],
-'f:gagne':["Mission validée ! Quelle conduite, quel sang-froid, quel miracle !","Il passe ! Il passe ! Djokovic en est vert de rage !"],
+'f:gagne':["Mission validée ! Quelle conduite, quel sang-froid, quel miracle !","Il passe ! Il passe ! El Toro en est vert de rage !"],
 'f:epave':["Oh là là, la voiture ! Il faut appeler les soigneurs… et un ferrailleur !","Accident ! Axel avait pourtant demandé les clés !"],
 'f:temps':["Coup de sifflet final ! Trop tard ! Ambre regarde sa montre, et moi je regarde ailleurs !"],
 'f:police':["Interpellé ! Carton rouge, menottes, et retour aux vestiaires !"],
@@ -51,7 +51,7 @@ perd:["Poteau ! Oh non, poteau ! Et la tournée est pour lui !","Quelle bévue !
 'z:police':["Une étoile ! La Policía entre sur la pelouse, il faut dribbler, Thomas !","Ils sont après lui ! Quel pressing, quel pressing de la Policía !"],
 'z:gagne':["Mission accomplie dans les rues de Saragosse ! ¡Fuego! ¡Fuego!","Quel numéro ! Toute la place du Pilar est debout !"],
 'z:perd':["Mission ratée ! On repasse l’action au ralenti… non, en fait, non, c’est trop triste !"],
-'z:arrete':["Arrêté ! Il demande Federer comme avocat, et Federer demande qui c’est !"],
+'z:arrete':["Arrêté ! Il demande Roger comme avocat, et Roger demande qui c’est !"],
 'z:ko':["Thomas est au tapis ! Civière, éponge magique, chupito !","Il est K.O. ! Petit mais costaud, mais surtout allongé !"]
 };
 var D={
@@ -85,7 +85,7 @@ var D={
 'j:reflex':["Quand c’est vert tu tapes ! Moi je suis daltonien du doigt, bon courage !"],
 'j:carte':["Pioche, frérot ! Si c’est un roi tu bois, si c’est une reine tu bois, c’est équilibré !"],
 'j:roger':["Ambre ou Roger ? Moi je prends Roger, il sait repasser ! Euh… non, il sait servir !"],
-gagne:["Ouaiiis ! On a gagné ! On jouait à quoi ?","T’es trop fort mon sang, t’es le Federer du n’importe quoi !","Champion du monde ! De quoi je sais pas, mais du monde !"],
+gagne:["Ouaiiis ! On a gagné ! On jouait à quoi ?","T’es trop fort mon sang, t’es le Roger du n’importe quoi !","Champion du monde ! De quoi je sais pas, mais du monde !"],
 perd:["C’est pas grave, perdre c’est gagner dans l’autre sens !","Aïe ! T’as tout raté, mais t’as raté avec du style !","T’as perdu ? Moi aussi, et je jouais même pas !"],
 'f:depart':["On décolle ! Je connais la route par cœur, c’est tout droit jusqu’à la mer !"],
 'f:etape':["Nouvelle étape ! J’ai pris la carte… la carte des desserts !"],
