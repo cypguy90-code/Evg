@@ -25,7 +25,7 @@ function run(){
     const fn=$('#fnCard');
     if(fn&&!$('#q52Soir')){fn.classList.add('q52hide');files.appendChild(tile('🔥','Mode soirée',()=>{fn.classList.toggle('q52hide');if(!fn.classList.contains('q52hide'))fn.scrollIntoView({behavior:'smooth',block:'start'});},'q52Soir'));}
     if(fn&&fn.previousElementSibling!==files)files.parentNode.insertBefore(fn,files.nextSibling);
-    if(!$('#q52Fiche'))files.appendChild(tile('🎬','Bande-annonce',()=>window.evgBandeAnnonce&&evgBandeAnnonce(),'q52Fiche'));
+    if(!$('#q52Fiche'))files.appendChild(tile('🎬','Le café',()=>window.evgLeCafe&&evgLeCafe(),'q52Fiche'));
   }
   // 3. retour à la fiche Wanted en bas de page (l'ancienne vidéo en boucle est retirée, voir bande-annonce-v123)
   if(!$('#q52Teaser')){const w=document.createElement('section');w.id='q52Teaser';const b=document.createElement('button');b.type='button';b.className='q52fiche';b.textContent='🚨 Revoir la fiche Wanted';b.addEventListener('click',()=>{try{openGtaTeaser()}catch(e){}});w.appendChild(b);qg.appendChild(w);}
