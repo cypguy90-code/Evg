@@ -262,21 +262,16 @@ async function vocoder(blob){
   var z=son.getChannelData(0),F=await hauteurs(z,HZ,pause);
   if(!F.some(Boolean))throw 0;
   var part=partition(z,HZ,F),M=reperes(z,HZ,F),chant=await chanter(z,HZ,F,M,part,1,pause),choeur=await chanter(z,HZ,F,M,part,1.5,pause);
-  /* Le studio : voix brillante et écrasée, un chœur à la quinte derrière, doublage serré, écho court et un peu de salle. */
+  /* Le studio : voix brillante et écrasée, un chœur à la quinte derrière, doublage léger. Ni écho ni salle : Cyprien veut la voix sèche (23/12). */
   var c=new OC(1,son.length+Math.round(HZ*.9),HZ),bas=c.createBiquadFilter(),nez=c.createBiquadFilter(),air=c.createBiquadFilter(),comp=c.createDynamicsCompressor(),bus=c.createGain();
   function piste(d,v){var b=c.createBuffer(1,d.length,HZ),q=c.createBufferSource(),g=c.createGain();b.getChannelData(0).set(d);q.buffer=b;g.gain.value=v;q.connect(g);g.connect(bas);return q}
-  var s=piste(chant,1);piste(choeur,.08).start(0);
+  var s=piste(chant,1);piste(choeur,.05).start(0);
   bas.type='highpass';bas.frequency.value=140;nez.type='peaking';nez.frequency.value=1700;nez.Q.value=.9;nez.gain.value=3;air.type='highshelf';air.frequency.value=3400;air.gain.value=5;
   comp.threshold.value=-32;comp.ratio.value=9;comp.attack.value=.003;comp.release.value=.09;
   bas.connect(nez);nez.connect(air);air.connect(comp);comp.connect(bus);
-  [[.014,.0018,.7,.28],[.023,.0022,.5,.22]].forEach(function(k){
+  [[.014,.0018,.7,.12],[.023,.0022,.5,.08]].forEach(function(k){
     var d=c.createDelay(.1),lfo=c.createOscillator(),g=c.createGain(),v=c.createGain();
     d.delayTime.value=k[0];lfo.frequency.value=k[2];g.gain.value=k[1];v.gain.value=k[3];lfo.connect(g);g.connect(d.delayTime);comp.connect(d);d.connect(v);v.connect(bus);lfo.start(0)});
-  [[.21,.11],[.42,.04]].forEach(function(k){
-    var d=c.createDelay(1),f=c.createBiquadFilter(),v=c.createGain();d.delayTime.value=k[0];f.type='lowpass';f.frequency.value=2600;v.gain.value=k[1];comp.connect(d);d.connect(f);f.connect(v);v.connect(bus)});
-  var salle=c.createBuffer(1,Math.round(HZ*.7),HZ),w0=salle.getChannelData(0),rev=c.createConvolver(),vr=c.createGain();
-  for(var i=0;i<w0.length;i++)w0[i]=(Math.random()*2-1)*Math.exp(-i/HZ*11);
-  rev.buffer=salle;vr.gain.value=.055;comp.connect(rev);rev.connect(vr);vr.connect(bus);
   relier.call(bus,c.destination);s.start(0);
   var fini=await new Promise(function(ok,ko){c.oncomplete=function(e){ok(e.renderedBuffer)};var p=c.startRendering();if(p&&p.then)p.then(ok,ko)});
   /* Même volume moyen que la voix d'origine, sans saturer. */
