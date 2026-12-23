@@ -16,7 +16,7 @@ const PLANS=[
   [11.52,'policia','pj-policia-bd-v126','El Policía','Contrôle des papiers du film',12.27,'Bon… Tranquille. Les papiers.'],
   [14.88,'roger','pj-roger-bd-v130','Señor Roger','Passait par là',15.08,'Pardonnez-moi… Je voulais simplement prendre un café.'],
   [17.57,'fumadora','pj-fumadora-bd-v130','La Fumadora','Température du plateau',18.17,'Tranquilo, cariño… Saragosse sait garder les secrets.'],
-  [21.31,'toro','pj-toro-bd-v129','El Toro','Premier rôle, selon lui',22.46,'Vas-y, siffle-moi. J’adore ça.'],
+  [21.31,'toro','pj-toro-bd-v130','El Toro','Premier rôle, selon lui',22.46,'Vas-y, siffle-moi. J’adore ça.'],
   [24.47,'thomas','affiche-thomas-v116','et Thomas','dans le rôle du foie',0,''],
   [26.87,'titre','affiche-cases-v116','','',0,'']
 ];
@@ -59,7 +59,7 @@ const css=`#evgTeaserVid{position:fixed;inset:0;z-index:90;background:#000;overf
 @keyframes gDebilo{0%{transform:scale(1.18) translate(-6%,2%) rotate(-3deg)}45%{transform:scale(1.18) translate(5%,-2%) rotate(3deg)}100%{transform:scale(1.18) translate(-2%,1%) rotate(-1deg)}}
 @keyframes gRoger{from{transform:scale(1.14) translateX(-5%)}to{transform:scale(1.14) translateX(5%)}}
 @keyframes gFumadora{from{transform:scale(1.16);filter:brightness(.35)}25%{filter:brightness(1)}to{transform:scale(1.04)}}
-@keyframes gToro{0%,5%{transform:scale(1.02)}6%,14%{transform:scale(1.1)}15%,23%{transform:scale(1.18)}24%,100%{transform:scale(1.26)}}
+@keyframes gToro{0%,5%{transform:scale(1.02)}6%,14%{transform:scale(1.05)}15%,23%{transform:scale(1.09)}24%,100%{transform:scale(1.13)}}
 @keyframes gThomas{from{transform:scale(1.02)}to{transform:scale(1.1)}}
 @keyframes gTitre{from{transform:scale(1.25)}to{transform:none}}`;
 const son=new Audio();son.preload='auto';
