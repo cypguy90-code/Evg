@@ -191,41 +191,69 @@ async function hauteurs(x,HZ,pause){
   /* Sauts d'octave et trous isolés gommés. */
   return F.map(function(f,i){var V=F.slice(Math.max(0,i-2),i+3).filter(Boolean).sort(function(a,b){return a-b});return V.length>=3?V[V.length>>1]:0});
 }
-/* La note visée : gamme de la mineur sans demi-tons, tenue tant que la voix ne s'en éloigne pas vraiment, sans glissade. C'est ce saut net qui fait l'autotune. */
-function notesVisees(F){
-  var G=[0,3,5,7,10],note=null,tenue=0;
-  function proche(m){var b=null;for(var o=2;o<7;o++)G.forEach(function(g){var c=9+12*o+g;if(b===null||Math.abs(c-m)<Math.abs(b-m))b=c});return b}
-  return F.map(function(f,i){
-    if(!f){if(!F[i+1]&&!F[i+2]&&!F[i+3])note=null;return 0}
-    var S=0,n=0;for(var k=Math.max(0,i-4);k<=i+8&&k<F.length;k++)if(F[k]){S+=69+12*Math.log2(F[k]/440);n++}
-    var m=S/n+MONTE,c=proche(m);
-    if(note===null||tenue>=9&&c!==note&&Math.abs(c-m)+.6<Math.abs(note-m)){note=c;tenue=0}
-    tenue++;return 440*Math.pow(2,(note-69)/12);
+/* La mélodie : une note par syllabe, tenue bien droite, qui saute net à la suivante. Une ritournelle en la mineur, reprise à chaque phrase.
+   Les fins de phrase sont chantées plus longtemps, en prenant sur le silence d'après : la durée totale ne bouge presque pas. */
+var RITOURNELLE=[0,3,5,3,0,3,7,5,3,5,3,0,-2,0,3,0],FINALES=[0,3,-2,0],DEPART=57;
+function partition(x,HZ,F){
+  var n=F.length,pas=HZ/100,E=new Float32Array(n),S=new Float32Array(n),N=new Float32Array(n),i,k,tenues=[];
+  for(i=0;i<n;i++){var e=0,o=Math.round(i*pas);for(k=0;k<pas*2&&o+k<x.length;k++)e+=x[o+k]*x[o+k];E[i]=Math.sqrt(e)}
+  for(i=0;i<n;i++){var q=0,c=0;for(k=-2;k<=2;k++)if(E[i+k]!==undefined){q+=E[i+k];c++}S[i]=q/c}
+  var seuil=0;for(i=0;i<n;i++)seuil=Math.max(seuil,S[i]);seuil*=.035;
+  /* Phrases : séparées par au moins 0,16 s sans note. */
+  var P=[],a=-1,b=-1;for(i=0;i<n;i++)if(F[i]){if(a<0)a=i;else if(i-b>16){P.push([a,b]);a=i}b=i}if(a>=0)P.push([a,b]);
+  P.forEach(function(p,num){
+    /* Syllabes : creux de volume ou consonne entre deux voyelles, 0,11 s au moins. */
+    var coupes=[p[0]],sommet=0;
+    for(i=p[0]+1;i<=p[1];i++){
+      sommet=Math.max(sommet,S[i]);var d=coupes[coupes.length-1];
+      if(i-d<11||p[1]-i<8)continue;
+      var suite=0;for(k=1;k<=9&&i+k<=p[1];k++)suite=Math.max(suite,S[i+k]);
+      if(F[i]&&!F[i-1]||S[i]<=S[i-1]&&S[i]<S[i+1]&&S[i]<.72*sommet&&S[i]<.8*suite){coupes.push(i);sommet=0}
+    }
+    coupes.push(p[1]+1);
+    for(k=0;k+1<coupes.length;k++){
+      var fin=k+2===coupes.length,note=DEPART+(fin?FINALES[num%4]:RITOURNELLE[(k+num%2*8)%16]);
+      for(i=coupes[k];i<coupes[k+1];i++)if(F[i])N[i]=440*Math.pow(2,(note-69)/12);
+    }
+    /* Seul le vrai silence est pris : les consonnes d'attaque de la phrase suivante restent entières. */
+    var borne=num+1<P.length?P[num+1][0]:p[1]+60,c0=p[1]+1,d0,u=p[1]-2,v=u;
+    while(c0<borne&&S[c0]>seuil)c0++;d0=c0;while(d0<borne&&!(S[d0]>seuil))d0++;
+    while(v>coupes[coupes.length-2]&&F[v]&&u-v<14)v--;
+    var libre=d0-c0-4,plus=Math.min(45,libre*.7);
+    if(u-v>=5&&libre>=6)tenues.push({a:v/100,b:u/100,k:Math.min(6,(u-v+plus)/(u-v)),c:c0/100,d:(d0-3)/100});
   });
+  return {N:N,tenues:tenues};
 }
-var MONTE=2; /* un peu plus haut que sa voix parlée, en demi-tons */
-/* Recale chaque vibration de la voix sur la note visée (PSOLA) : la hauteur change, le timbre et les mots restent. */
-async function recaler(x,HZ,F,N,pause){
-  var L=x.length,bas=new Float32Array(L),y=new Float32Array(L),poids=new Float32Array(L),i,s=0,p,M=[];
+/* Repères de vibration de la voix, un par période. */
+function reperes(x,HZ,F){
+  var L=x.length,bas=new Float32Array(L),s=0,M=[],i;
   for(i=0;i<L;i++){s+=(x[i]-s)*.11;bas[i]=s}
-  function im(t){return Math.min(F.length-1,Math.max(0,Math.round(t/HZ*100-1.2)))}
   var haut=0,creux=0;for(i=0;i<L;i++){if(bas[i]>haut)haut=bas[i];if(-bas[i]>creux)creux=-bas[i]}
   var sens=haut>=creux?1:-1,t=0,avant=false;
   while(t<L){
-    var f=F[im(t)],T=f?HZ/f:HZ*.006;
+    var f=F[Math.min(F.length-1,Math.max(0,Math.round(t/HZ*100-1.2)))],T=f?HZ/f:HZ*.006;
     if(f){var a=Math.round(t-(avant?.18:.5)*T),b=Math.round(t+(avant?.18:.5)*T),best=-1e9,q=t;for(i=Math.max(0,a);i<=b&&i<L;i++)if(bas[i]*sens>best){best=bas[i]*sens;q=i}t=q}
     if(!M.length||t>M[M.length-1].t)M.push({t:Math.round(t),T:T,v:!!f});
     avant=!!f;t=Math.max(t,M[M.length-1].t)+T;
   }
-  var k=0;t=M[0].t;
-  while(t<L){
-    while(k+1<M.length&&Math.abs(M[k+1].t-t)<=Math.abs(M[k].t-t))k++;
+  return M;
+}
+/* Repose chaque vibration à la hauteur de la partition (PSOLA) : la mélodie change, le timbre et les mots restent. */
+async function chanter(x,HZ,F,M,part,decale,pause){
+  var L=x.length,fin=L+Math.round(HZ*.5),y=new Float32Array(fin),poids=new Float32Array(fin),k=0,t=M[0].t,s=t,i,p,z=0,Z=part.tenues,tenu=0;
+  while(t<fin&&s<L){
+    while(k+1<M.length&&Math.abs(M[k+1].t-s)<=Math.abs(M[k].t-s))k++;
     var g=M[k],r=Math.round(g.T),c=Math.round(t);
-    for(i=-r;i<r;i++){var e=c+i,o=g.t+i;if(e>=0&&e<L&&o>=0&&o<L){var h=.5+.5*Math.cos(Math.PI*i/r);y[e]+=x[o]*h;poids[e]+=h}}
-    var n=g.v&&N[im(t)];t+=n?HZ/n:g.T;
+    for(i=-r;i<r;i++){var e=c+i,o=g.t+i;if(e>=0&&e<fin&&o>=0&&o<L){var h=.5+.5*Math.cos(Math.PI*i/r);y[e]+=x[o]*h;poids[e]+=h}}
+    var sec=s/HZ,f=g.v&&part.N[Math.min(F.length-1,Math.max(0,Math.round(sec*100-1.2)))],vite=1;
+    while(z<Z.length&&sec>Z[z].d){z++;tenu=0}
+    var q=Z[z];
+    if(q&&sec>=q.a&&sec<q.b){vite=1/q.k;tenu+=g.T/HZ;if(f&&tenu>.16)f*=1+.014*Math.sin(2*Math.PI*5.6*t/HZ)}
+    else if(q&&sec>=q.c&&sec<q.d&&!g.v)vite=Math.max(1,(t-s)/HZ/Math.max(.02,q.d-sec)+1);
+    var dt=f?HZ/(f*decale):g.T;t+=dt;s+=dt*vite;
     if(p=pause())await p;
   }
-  for(i=0;i<L;i++)if(poids[i]>1)y[i]/=poids[i];
+  for(i=0;i<fin;i++)if(poids[i]>1)y[i]/=poids[i];
   return y;
 }
 async function vocoder(blob){
@@ -233,17 +261,22 @@ async function vocoder(blob){
   var son=await new Promise(function(ok,ko){var p=new OC(1,1,HZ).decodeAudioData(octets,ok,ko);if(p&&p.catch)p.catch(ko)});
   var z=son.getChannelData(0),F=await hauteurs(z,HZ,pause);
   if(!F.some(Boolean))throw 0;
-  var chant=await recaler(z,HZ,F,notesVisees(F),pause);
-  /* Le studio : voix brillante et serrée, doublée légèrement à côté, avec un écho court. */
-  var c=new OC(1,son.length+Math.round(HZ*.45),HZ),b=c.createBuffer(1,chant.length,HZ),s=c.createBufferSource(),bas=c.createBiquadFilter(),air=c.createBiquadFilter(),comp=c.createDynamicsCompressor(),bus=c.createGain();
-  b.getChannelData(0).set(chant);s.buffer=b;bas.type='highpass';bas.frequency.value=110;air.type='highshelf';air.frequency.value=3200;air.gain.value=5;
-  comp.threshold.value=-26;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.12;
-  s.connect(bas);bas.connect(air);air.connect(comp);comp.connect(bus);
-  [[.013,.0022,.7,.3],[.021,.0026,.5,.24]].forEach(function(k){
+  var part=partition(z,HZ,F),M=reperes(z,HZ,F),chant=await chanter(z,HZ,F,M,part,1,pause),choeur=await chanter(z,HZ,F,M,part,1.5,pause);
+  /* Le studio : voix brillante et écrasée, un chœur à la quinte derrière, doublage serré, écho court et un peu de salle. */
+  var c=new OC(1,son.length+Math.round(HZ*.9),HZ),bas=c.createBiquadFilter(),nez=c.createBiquadFilter(),air=c.createBiquadFilter(),comp=c.createDynamicsCompressor(),bus=c.createGain();
+  function piste(d,v){var b=c.createBuffer(1,d.length,HZ),q=c.createBufferSource(),g=c.createGain();b.getChannelData(0).set(d);q.buffer=b;g.gain.value=v;q.connect(g);g.connect(bas);return q}
+  var s=piste(chant,1);piste(choeur,.08).start(0);
+  bas.type='highpass';bas.frequency.value=140;nez.type='peaking';nez.frequency.value=1700;nez.Q.value=.9;nez.gain.value=3;air.type='highshelf';air.frequency.value=3400;air.gain.value=5;
+  comp.threshold.value=-32;comp.ratio.value=9;comp.attack.value=.003;comp.release.value=.09;
+  bas.connect(nez);nez.connect(air);air.connect(comp);comp.connect(bus);
+  [[.014,.0018,.7,.28],[.023,.0022,.5,.22]].forEach(function(k){
     var d=c.createDelay(.1),lfo=c.createOscillator(),g=c.createGain(),v=c.createGain();
     d.delayTime.value=k[0];lfo.frequency.value=k[2];g.gain.value=k[1];v.gain.value=k[3];lfo.connect(g);g.connect(d.delayTime);comp.connect(d);d.connect(v);v.connect(bus);lfo.start(0)});
-  [[.19,.17],[.38,.07]].forEach(function(k){
+  [[.21,.17],[.42,.08]].forEach(function(k){
     var d=c.createDelay(1),f=c.createBiquadFilter(),v=c.createGain();d.delayTime.value=k[0];f.type='lowpass';f.frequency.value=2600;v.gain.value=k[1];comp.connect(d);d.connect(f);f.connect(v);v.connect(bus)});
+  var salle=c.createBuffer(1,Math.round(HZ*.7),HZ),w0=salle.getChannelData(0),rev=c.createConvolver(),vr=c.createGain();
+  for(var i=0;i<w0.length;i++)w0[i]=(Math.random()*2-1)*Math.exp(-i/HZ*8);
+  rev.buffer=salle;vr.gain.value=.1;comp.connect(rev);rev.connect(vr);vr.connect(bus);
   relier.call(bus,c.destination);s.start(0);
   var fini=await new Promise(function(ok,ko){c.oncomplete=function(e){ok(e.renderedBuffer)};var p=c.startRendering();if(p&&p.then)p.then(ok,ko)});
   /* Même volume moyen que la voix d'origine, sans saturer. */
