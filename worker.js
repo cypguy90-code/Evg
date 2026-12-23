@@ -58,11 +58,30 @@ async function tts(request, env, ctx) {
   }
   return new Response(audio, { status: 200, headers: AUDIO });
 }
+// Safari (iPhone) ne lit une vidéo que si le serveur répond par morceaux, ce que les fichiers statiques ne font pas.
+async function video(request, env) {
+  const tout = await env.ASSETS.fetch(new Request(request.url));
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range"));
+  if (!tout.ok || !m || (!m[1] && !m[2])) return tout;
+  const octets = await tout.arrayBuffer(), n = octets.byteLength;
+  const debut = m[1] ? +m[1] : Math.max(0, n - +m[2]);
+  const fin = m[1] && m[2] ? Math.min(+m[2], n - 1) : n - 1;
+  const headers = new Headers(tout.headers);
+  headers.set("Accept-Ranges", "bytes");
+  if (debut >= n || debut > fin) {
+    headers.set("Content-Range", `bytes */${n}`);
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set("Content-Range", `bytes ${debut}-${fin}/${n}`);
+  headers.set("Content-Length", String(fin - debut + 1));
+  return new Response(octets.slice(debut, fin + 1), { status: 206, headers });
+}
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/fish-tts" || url.pathname === "/.netlify/functions/fish-tts") return tts(request, env, ctx);
     if (url.pathname.startsWith("/api/push/")) return push(request, env);
+    if (/\.mp4$/.test(new URL(request.url).pathname) && request.headers.has("Range")) return video(request, env);
     return env.ASSETS.fetch(request);
   },
   // Rappels du programme : toutes les 5 min, du 26 au 28 février seulement (voir wrangler.jsonc).
