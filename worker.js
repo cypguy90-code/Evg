@@ -1,11 +1,20 @@
-// Worker Cloudflare : sert le site (dossier site/) et les trois voix sur /api/fish-tts
+// Worker Cloudflare : sert le site (dossier site/) et les sept voix sur /api/fish-tts
 import { api as push, rappels } from "./push.js";
 const VOICE = "83154314d3d64d56b8a434583a659a91"; // El Patrón, voix par défaut
 const VOICES = {
   patron: VOICE,
   tecnico: "777faf1c60154a2aae399fa48ce69ecf",
   debilo: "66754cdcb9554e62bdff1ab6446dc78d",
+  policia: "e3ded66586764591a457fcdaba8a268b",
+  roger: "bc8a7f6efa82493ba54eb68d92b10b70",
+  fumadora: "8fd85428102b407d837af305ce8cd6c3",
+  toro: "bdfa60aabc534097b43a6d12996d128e",
 };
+// Clés de la bible des personnages, acceptées aussi.
+Object.assign(VOICES, {
+  el_patron: VOICES.patron, el_tecnico: VOICES.tecnico, el_debilo: VOICES.debilo, el_policia: VOICES.policia,
+  senor_roger: VOICES.roger, la_fumadora: VOICES.fumadora, el_toro: VOICES.toro,
+});
 const MAX = 600;
 const AUDIO = { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" };
 // Clé de cache serveur : une même phrase dite par la même voix n'est générée qu'une fois par centre Cloudflare.
