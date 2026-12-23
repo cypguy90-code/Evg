@@ -93,7 +93,7 @@ window.fetch=function(u,o){
   if(o&&typeof o.body==='string'&&String(u&&u.url||u).split('?')[0].slice(-TTS.length)===TTS)try{
     var q=JSON.parse(o.body),t=String(q.text||'').trim().slice(0,600),id=CLES[q.voice]||(ordre.indexOf(q.voice)>=0?q.voice:'patron');
     if(JEU3D&&t)passant=Date.now()+8000;
-    if(t)return obtenir({id:id},t).then(function(b){return new Response(b,{status:200,headers:{'Content-Type':'audio/mpeg'}})},function(e){if(typeof e==='number'&&e>=400)return new Response('',{status:e});throw new TypeError('Voix indisponible')});
+    if(t)return obtenir({id:id},t).then(function(b){return robotiser(id,t,b)}).then(function(b){return new Response(b,{status:200,headers:{'Content-Type':b.type||'audio/mpeg'}})},function(e){if(typeof e==='number'&&e>=400)return new Response('',{status:e});throw new TypeError('Voix indisponible')});
   }catch(e){}
   return reseau.apply(window,arguments);
 };
@@ -157,6 +157,59 @@ function bruit(nom){
     vibre:function(){[0,.32].forEach(function(d){for(var i=0;i<6;i++)bip('square',150,150,t+d+i*.035,.03,.3)});return 700}
   }[q[0]];
   return B?B():0;
+}
+
+/* ---- Vocoder facultatif d'El Débilo (Cyprien, 23/12) : éteint par défaut, choix gardé sur le téléphone ----
+   La voix est transformée avant la lecture, sur le téléphone : le son d'origine reste dans le cache et les autres voix ne passent jamais ici.
+   Au moindre souci, la voix normale est jouée. */
+var ROBOT='evg_vocoder_debilo',robots={},ordreRobots=[];
+function robotActif(){return lire(ROBOT)==='1'}
+function robotiser(id,texte,blob){
+  if(id!=='debilo'||!robotActif())return Promise.resolve(blob);
+  if(!robots[texte]){
+    robots[texte]=Promise.race([vocoder(blob),attendre(6000).then(function(){throw 0})]).catch(function(){delete robots[texte];return blob});
+    ordreRobots.push(texte);if(ordreRobots.length>6)delete robots[ordreRobots.shift()];
+  }
+  return robots[texte];
+}
+async function vocoder(blob){
+  var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,octets=await blob.arrayBuffer(),HZ=44100;
+  var son=await new Promise(function(ok,ko){var p=new OC(1,1,HZ).decodeAudioData(octets,ok,ko);if(p&&p.catch)p.catch(ko)});
+  var c=new OC(1,son.length,HZ),duree=son.duration,voix=c.createBufferSource(),bus=c.createGain(),synthe=c.createGain();
+  voix.buffer=son;
+  /* Le synthé : une petite mélodie de rappeur, plus un peu de souffle pour les consonnes. */
+  var notes=[110,110,130.81,110,146.83,130.81,110,98],pas=.42;
+  [[1,.5],[1.006,.4],[1.5,.22],[2,.3]].forEach(function(k){
+    var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';g.gain.value=k[1];
+    for(var i=0;i*pas<duree;i++)o.frequency.setTargetAtTime(notes[i%notes.length]*k[0],i*pas,.012);
+    o.connect(g);g.connect(synthe);o.start(0)});
+  var b=c.createBuffer(1,HZ,HZ),x=b.getChannelData(0),n=c.createBufferSource(),gn=c.createGain();
+  for(var i=0;i<HZ;i++)x[i]=Math.random()*2-1;
+  n.buffer=b;n.loop=true;gn.gain.value=.14;n.connect(gn);gn.connect(synthe);n.start(0);
+  /* Vingt bandes : le volume de la voix dans chaque bande ouvre la même bande du synthé. */
+  var abs=new Float32Array(1025);for(i=0;i<1025;i++)abs[i]=Math.abs(i/512-1);
+  var N=20,bas=130,haut=7800;
+  function bande(f,src){var a=c.createBiquadFilter(),d=c.createBiquadFilter();[a,d].forEach(function(y){y.type='bandpass';y.frequency.value=f;y.Q.value=5});src.connect(a);a.connect(d);return d}
+  for(i=0;i<N;i++){
+    var f=bas*Math.pow(haut/bas,i/(N-1)),r=c.createWaveShaper(),l=c.createBiquadFilter(),force=c.createGain(),porte=c.createGain();
+    r.curve=abs;l.type='lowpass';l.frequency.value=38;force.gain.value=16*Math.pow(f/bas,.35);porte.gain.value=0;
+    bande(f,voix).connect(r);r.connect(l);l.connect(force);force.connect(porte.gain);
+    bande(f,synthe).connect(porte);porte.connect(bus);
+  }
+  /* Un fond de vraie voix : on doit comprendre ses fausses rimes. */
+  var sec=c.createGain(),aigu=c.createBiquadFilter(),ga=c.createGain();
+  sec.gain.value=.22;voix.connect(sec);sec.connect(bus);aigu.type='highpass';aigu.frequency.value=4500;ga.gain.value=.5;voix.connect(aigu);aigu.connect(ga);ga.connect(bus);
+  relier.call(bus,c.destination);voix.start(0);
+  var fini=await new Promise(function(ok,ko){c.oncomplete=function(e){ok(e.renderedBuffer)};var p=c.startRendering();if(p&&p.then)p.then(ok,ko)});
+  /* Même volume moyen que la voix d'origine, sans saturer. */
+  var y=fini.getChannelData(0),z=son.getChannelData(0),e1=0,e2=0,j,L=y.length;
+  for(j=0;j<L;j++){e1+=z[j]*z[j];e2+=y[j]*y[j]}
+  if(!(e2>0))throw 0;
+  var g=Math.sqrt(e1/e2),w=new DataView(new ArrayBuffer(44+L*2));
+  function mot(o,t){for(var k=0;k<4;k++)w.setUint8(o+k,t.charCodeAt(k))}
+  mot(0,'RIFF');w.setUint32(4,36+L*2,true);mot(8,'WAVE');mot(12,'fmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,HZ,true);w.setUint32(28,HZ*2,true);w.setUint16(32,2,true);w.setUint16(34,16,true);mot(36,'data');w.setUint32(40,L*2,true);
+  for(j=0;j<L;j++)w.setInt16(44+j*2,Math.tanh(y[j]*g)*32000,true);
+  return new Blob([w.buffer],{type:'audio/wav'});
 }
 
 /* ---- Débit propre à chaque voix, sans changer la hauteur ---- */
@@ -226,6 +279,7 @@ async function suivant(){
       x.r=s;blob=await obtenir(x.m,s.t);
     }
     if(x.stop)return;
+    blob=await robotiser(x.m.id,x.r.t,blob);if(x.stop)return;
     if(!x.manuel){
       /* On laisse finir Mission Passed, les répliques et les sons en cours. */
       var fin=Date.now()+ATTENTE,attendu=false;
@@ -562,6 +616,20 @@ function echanges(box,cle,nom,D){
     c.append(b);s.append(c)});
   box.append(s);
 }
+/* Interrupteur du vocoder, dans les rubriques d'El Débilo seulement. */
+function reglageRobot(){
+  var b=el('button','pro'),t=el('span');b.type='button';b.setAttribute('role','switch');
+  t.append(el('b',null,'🤖 Vocoder'),el('small',null,'La voix d’El Débilo en robot chanteur'));b.append(t,el('i'));
+  b.setAttribute('aria-checked',String(robotActif()));
+  b.onclick=function(){
+    var on=!robotActif();ecrire(ROBOT,on?'1':'0');robots={};ordreRobots=[];
+    var r=libres.debilo;if(r)r.url=null; /* « Télécharger » suit le nouveau réglage */
+    dlg.querySelectorAll('.pro').forEach(function(x){x.setAttribute('aria-checked',String(robotActif()))});
+    if(encours&&encours.m.id==='debilo'){file=[];couper()}
+    info(robotActif()?'Vocoder allumé.':'Vocoder éteint.');maj();
+  };
+  return b;
+}
 function volet(box,v){var p=el('div','pv');p.dataset.v=v;box.append(p);return p}
 function liste(){
   var m=mods[onglet],box=dlg.querySelector('.pr');box.textContent='';box.scrollTop=0;couleurs(box,m);
@@ -569,7 +637,7 @@ function liste(){
   has.type=dis.type='button';has.append(el('b'),el('small',null,m.titre));
   has.onclick=function(){if(entendu()&&encours.m===m){file=[];couper();maj();return}info('');auHasard(m)};
   dis.onclick=function(){if(enDiscussion()){file=[];couper();maj();return}info('');window.EVG_VOIX.conversation()};
-  rep.append(has);conv.append(dis);dit.append(parleur(m));
+  rep.append(has);if(m.id==='debilo'){rep.append(reglageRobot());dit.append(reglageRobot())}conv.append(dis);dit.append(parleur(m));
   THEMES.forEach(function(t){
     var L=theme(m,t);if(!L.length)return;
     var d=el('details','pt'),k=m.id+t[0],c=el('div','pd');d.dataset.t=t[0];d.append(resume(t[1],t[2],String(L.length)),c);
@@ -775,7 +843,8 @@ window.EVG_VOIX={
   etat:function(){return {voix:encours&&encours.m.id,texte:encours&&encours.r.t,joue:!!(encours&&encours.joue),file:file.length,choix:choix()}}
 };
 
-var css='#voixCarte{margin:14px 0;padding:14px;border-radius:18px;background:#160c26;border:1px solid #ffffff24;color:#fff;font-family:Inter,system-ui,sans-serif}'+
+var css='#voixPanneau .pro{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;margin:10px 0;padding:8px 14px;border:1px solid #ffffff2e;border-radius:14px;background:#1d1230;color:#fff;font:inherit;text-align:left;cursor:pointer}#voixPanneau .pro b,#voixPanneau .pro small{display:block}#voixPanneau .pro b{font-size:15px;font-weight:800}#voixPanneau .pro small{margin-top:2px;font-size:12px;opacity:.75}#voixPanneau .pro i{flex:none;position:relative;width:50px;height:30px;border-radius:15px;background:#ffffff33;transition:background .15s}#voixPanneau .pro i:before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}#voixPanneau .pro[aria-checked=true] i{background:#a45cff}#voixPanneau .pro[aria-checked=true] i:before{transform:translateX(20px)}#voixPanneau .pv[data-v=rep] .pro{grid-column:1/-1;margin:0 0 4px}#voixPanneau .pro:focus-visible{outline:3px solid #64fce1;outline-offset:2px}'+
+'#voixCarte{margin:14px 0;padding:14px;border-radius:18px;background:#160c26;border:1px solid #ffffff24;color:#fff;font-family:Inter,system-ui,sans-serif}'+
 '#voixCarte .vh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}#voixCarte .vh b{font:400 26px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:1px}'+
 '#voixCarte .vt{min-height:44px;padding:0 0 0 8px;border:0;background:none;color:#ffd166;font:800 13px Inter,system-ui;text-align:right}'+
 '#voixCarte .vg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px}'+
