@@ -1,18 +1,19 @@
 /* Bande-annonce (V123) : carte sur l'accueil, sous le compte à rebours, et lecteur plein écran avec le son.
    La vidéo ne se charge qu'au toucher. Pour en changer : déposer le nouveau fichier sous un nouveau nom et modifier FILMS.
+   V143 : El Patrón, Señor Roger, La Fumadora et El Policía d'après les images de Cyprien.
    V141 : nouveaux visages d'El Policía et de La Fumadora dans les deux films.
    V138 : la scène « Sara, gosses ? » d'El Débilo ajoutée dans les deux films.
    V133 : « Le café » refait avec les visages de face.
  V131 : « Le café » est sur l'accueil (evgLeCafe), la bande-annonce précédente dans le menu (evgBandeAnnonce). */
 (()=>{
 const FILMS=[
-  {id:'baCarte',accueil:1,titre:'Le café',nom:'le film',video:'/assets/bande-annonce-cafe-v141.mp4',duree:'2 min 08',image:'/assets/bande-annonce-cafe-v133.webp'},
-  {titre:'La bande-annonce',nom:'la bande-annonce',video:'/assets/bande-annonce-v9.mp4'}
+  {id:'baCarte',accueil:1,titre:'Le café',nom:'le film',video:'/assets/bande-annonce-cafe-v143.mp4',duree:'2 min 08',image:'/assets/bande-annonce-cafe-v143.webp'},
+  {titre:'La bande-annonce',nom:'la bande-annonce',video:'/assets/bande-annonce-v10.mp4'}
 ];
 const st=document.createElement('style');st.textContent=`
-.baCarte{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:10px 0;padding:0;border:1px solid #ffffff24;border-radius:18px;overflow:hidden;background:#120b20;color:#fff;text-align:left}
+.baCarte{position:relative;display:block;width:100%;aspect-ratio:4/3;margin:10px 0;padding:0;border:1px solid #ffffff24;border-radius:18px;overflow:hidden;background:#120b20;color:#fff;text-align:left}
 .baCarte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.baCarte:after{content:'';position:absolute;inset:0;background:linear-gradient(#0000 40%,#0b0614e6)}
+.baCarte:after{content:'';position:absolute;inset:0;background:linear-gradient(#0000 62%,#0b0614f2 92%)}
 .baCarte span{position:absolute;z-index:1;left:16px;right:88px;bottom:14px;font:400 32px/1 'Bebas Neue',Impact,sans-serif;text-shadow:0 2px 0 #000}
 .baCarte small{display:block;margin-top:4px;font:600 13px/1.3 Inter,sans-serif}
 .baCarte i{position:absolute;z-index:1;right:14px;bottom:14px;width:60px;height:60px;border-radius:50%;background:#ffd166;display:grid;place-items:center}
@@ -61,7 +62,7 @@ function poser(){
     let c=document.getElementById(f.id);
     if(!c){
       c=document.createElement('button');c.type='button';c.id=f.id;c.className='baCarte';
-      c.innerHTML='<img src="'+f.image+'" alt="" width="960" height="540" decoding="async"><span>'+f.titre+'<small>'+'Le film, '+f.duree+', avec le son</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg></i>';
+      c.innerHTML='<img src="'+f.image+'" alt="" width="960" height="720" decoding="async"><span>'+f.titre+'<small>'+'Le film, '+f.duree+', avec le son</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg></i>';
       c.addEventListener('click',()=>ouvrir(f));
     }
     if(suivant.previousElementSibling!==c)suivant.parentNode.insertBefore(c,suivant);

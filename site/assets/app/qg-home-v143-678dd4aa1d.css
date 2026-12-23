@@ -46,7 +46,7 @@
 @media(prefers-reduced-motion:reduce){#zemmourVm.playing .kvWave i{animation:none}}
 @media(prefers-reduced-motion:reduce){#kylianVm.playing .kvWave i{animation:none}}
 #fuga3dSpot{position:relative;isolation:isolate;width:100%;margin-top:12px;display:grid;justify-items:start;text-align:left;overflow:hidden;padding:16px clamp(15px,4vw,36px) 18px;border:1px solid #ff769979;border-radius:20px;background:linear-gradient(112deg,#411241,#160f29 64%);color:#fff;text-decoration:none;box-shadow:0 10px 30px #ff2a8522}
-#fuga3dSpot:before{content:'';position:absolute;inset:0 0 0 auto;width:63%;background:url(/assets/pj-patron-bd-v126.webp) 100% 0/auto 108% no-repeat;mask-image:linear-gradient(90deg,transparent,black 32%);-webkit-mask-image:linear-gradient(90deg,transparent,black 32%);z-index:-1}
+#fuga3dSpot:before{content:'';position:absolute;inset:0 0 0 auto;width:63%;background:url(/assets/pj-patron-bd-v142.webp) 100% 0/auto 108% no-repeat;mask-image:linear-gradient(90deg,transparent,black 32%);-webkit-mask-image:linear-gradient(90deg,transparent,black 32%);z-index:-1}
 #fuga3dSpot:after{content:"";position:absolute;z-index:-1;right:1%;bottom:2%;height:44%;aspect-ratio:.86;background:url(/assets/thomas11.webp) center/cover no-repeat;filter:drop-shadow(3px 4px 0 #ff3686) drop-shadow(-3px -1px 0 #71fff3);transform:rotate(8deg)}
 #fuga3dSpot small{font:900 10px system-ui;color:#64fce1;letter-spacing:2px}
 #fuga3dSpot .spotTitle{display:block;width:min(62%,330px);height:auto;margin:8px 0 4px;filter:drop-shadow(0 0 14px rgba(255,42,133,.75));animation:gtaNeon 3.2s ease-in-out infinite}
