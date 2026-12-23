@@ -1,7 +1,7 @@
 /* Bande-annonce (V123) : carte sur l'accueil, sous le compte à rebours, et lecteur plein écran avec le son.
    La vidéo ne se charge qu'au toucher. Pour en changer : déposer le nouveau fichier sous un nouveau nom et modifier VIDEO et DUREE. */
 (()=>{
-const VIDEO='/assets/bande-annonce-v4.mp4',DUREE='1 min 38',IMAGE='/assets/bande-annonce-v123.webp';
+const VIDEO='/assets/bande-annonce-v5.mp4',DUREE='1 min 38',IMAGE='/assets/bande-annonce-v123.webp';
 const st=document.createElement('style');st.textContent=`
 #baCarte{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:10px 0;padding:0;border:1px solid #ffffff24;border-radius:18px;overflow:hidden;background:#120b20;color:#fff;text-align:left}
 #baCarte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
