@@ -833,8 +833,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 /* ---- V71 : écran « Thomas Bleu Bite » interactif avec les protagonistes ---- */
 const PJ=[
- {id:'policia',n:'La Policía',img:'assets/pj-policia-bd-v126.webp',snd:'policia',l:['Contrôle d’alcoolémie, señor !','Thomas, souffle dans le ballon.','Papiers, et une gorgée.']},
- {id:'fumadora',n:'La Fumadora',img:'assets/pj-fumadora-bd-v130.webp',snd:'fumer',l:['Encore bleu ? J’adore.','Mmh… un homme bleu, c’est mon style.','Tu fumes, Thomas ? Non, tu bleuis.']},
+ {id:'policia',n:'La Policía',img:'assets/pj-policia-bd-v139.webp',snd:'policia',l:['Contrôle d’alcoolémie, señor !','Thomas, souffle dans le ballon.','Papiers, et une gorgée.']},
+ {id:'fumadora',n:'La Fumadora',img:'assets/pj-fumadora-bd-v139.webp',snd:'fumer',l:['Encore bleu ? J’adore.','Mmh… un homme bleu, c’est mon style.','Tu fumes, Thomas ? Non, tu bleuis.']},
  {id:'toro',n:'El Toro',img:'assets/pj-toro-bd-v130.webp',snd:'courir',l:['Olé ! Le taureau a vu bleu.','Je charge, ou tu bois ?','Même dans l’arène, personne n’est aussi bleu.']},
  {id:'roger',n:'Señor Roger',img:'assets/pj-roger-bd-v130.webp',snd:'mission',l:['Jeu, set et bleu bite.','Service gagnant : une gorgée pour Thomas.','Même à Wimbledon, jamais vu ce bleu.','Ton mariage ? Désolé Thomas, j’ai piscine.','L’invitation ? Mon agent a bien ri du budget.','Tu m’aimes plus qu’Ambre ? Entre nous, elle a un doute.','Vingt Grands Chelems, et je finis à te regarder boire.']},
  {id:'patron',n:'El Patrón',img:'assets/pj-patron-bd-v126.webp',snd:null,l:null}

@@ -13,9 +13,9 @@ const PLANS=[
   [1.5,'patron','pj-patron-bd-v126','El Patrón','Direction générale, tapas et transitions',1.95,'Écoute… Le mariage a changé.'],
   [4.73,'tecnico','pj-tecnico-bd-v126','El Técnico','Commentaires, larmes et ralentis',4.83,'Le toucher de velours ! La caresse !'],
   [7.73,'debilo','pj-debilo-bd-v126','El Débilo','N’a pas reçu le scénario',7.88,'Wesh, le sang… J’ai rien compris, mais t’inquiète, j’ai géré.'],
-  [11.52,'policia','pj-policia-bd-v126','El Policía','Contrôle des papiers du film',12.27,'Bon… Tranquille. Les papiers.'],
+  [11.52,'policia','pj-policia-bd-v139','El Policía','Contrôle des papiers du film',12.27,'Bon… Tranquille. Les papiers.'],
   [14.88,'roger','pj-roger-bd-v130','Señor Roger','Passait par là',15.08,'Pardonnez-moi… Je voulais simplement prendre un café.'],
-  [17.77,'fumadora','pj-fumadora-bd-v130','La Fumadora','Température du plateau',18.37,'Tranquilo, cariño… Saragosse sait garder les secrets.'],
+  [17.77,'fumadora','pj-fumadora-bd-v139','La Fumadora','Température du plateau',18.37,'Tranquilo, cariño… Saragosse sait garder les secrets.'],
   [21.51,'toro','pj-toro-bd-v130','El Toro','Premier rôle, selon lui',22.66,'Come on, boo me. Plus fort. I love it. (Allez, sifflez-moi. J’adore ça.)'],
   [25.45,'thomas','affiche-thomas-v116','et Thomas','dans le rôle du foie',0,''],
   [27.85,'titre','affiche-cases-v116','','',0,'']
@@ -36,7 +36,7 @@ const css=`#evgTeaserVid{position:fixed;inset:0;z-index:90;background:#000;overf
 #evgTeaserVid .noir:after,#evgTeaserVid .titre:after{display:none}
 #evgTeaserVid .noir span{padding:0 24px;opacity:0}
 #evgTeaserVid .titre{background:#1a0d28}
-#evgTeaserVid .plan img[src*='pj-toro']{object-position:40% 0}#evgTeaserVid .plan img[src*='pj-roger']{object-position:48% 0}#evgTeaserVid .plan img[src*='pj-fumadora']{object-position:76% 0}
+#evgTeaserVid .plan img[src*='pj-toro']{object-position:40% 0}#evgTeaserVid .plan img[src*='pj-roger']{object-position:48% 0}#evgTeaserVid .plan img[src*='pj-fumadora']{object-position:62% 0}#evgTeaserVid .plan img[src*='pj-policia']{object-position:44% 0}
 #evgTeaserVid .titre img{object-fit:contain;object-position:50% 45%}
 #evgTeaserVid button{position:absolute;z-index:4;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));min-height:44px;font:800 14px Inter,sans-serif;color:#fff;background:#120b20;border:1px solid #ffffff59;border-radius:12px;padding:0 16px}
 #evgTeaserVid button.son{right:auto;left:14px;background:#ffd166;color:#120b20;border-color:#ffd166}
