@@ -19,7 +19,7 @@ const PLANS=[
   [21.51,'debilo','pj-debilo-bd-v126','El Débilo','Toujours pas reçu le scénario',21.66,'Saragosse ? Attends… Thomas, il a des gosses avec Sara ?!'],
   [25.45,'toro','pj-toro-bd-v144','El Toro','Premier rôle, selon lui',26.6,'Come on, boo me. Plus fort. I love it. (Allez, sifflez-moi. J’adore ça.)'],
   [29.39,'thomas','thomas-cadre-v143','et Thomas','dans le rôle du foie',0,''],
-  [31.79,'titre','affiche-cases-v116','','',0,'']
+  [31.79,'titre','affiche-cases-v145','','',0,'']
 ];
 const DUREE=34.99;
 const css=`#evgTeaserVid{position:fixed;inset:0;z-index:90;background:#000;overflow:hidden;color:#fff;font-family:Inter,sans-serif}
