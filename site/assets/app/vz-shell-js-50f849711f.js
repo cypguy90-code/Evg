@@ -118,7 +118,7 @@ function buildMenu(){
     ['📻','Radio','Vice Zaragoza FM','linear-gradient(135deg,#58fff2,#2a6bff)',function(){var r=G('vzRadio');if(r)r()}],
     ['🎙️','Les 7 voix','Toute la troupe de Saragosse','linear-gradient(135deg,#c9a6ff,#5b2a9e)',function(){if(window.EVG_VOIX)EVG_VOIX.ouvrir();else if(window.vzPatron)vzPatron()}],
     ['📡','Les teasers','Transmissions brouillées','linear-gradient(135deg,#3a4256,#0b0712)',function(){if(window.evgTeasers)evgTeasers.ouvrir()}],
-    ['🎬','Bande-annonce','1 min 38, avec le son','linear-gradient(135deg,#ff9f5a,#a3214f)',function(){if(window.evgBandeAnnonce)evgBandeAnnonce()}]
+    ['🎬','Bande-annonce','1 min 52, avec le son','linear-gradient(135deg,#ff9f5a,#a3214f)',function(){if(window.evgBandeAnnonce)evgBandeAnnonce()}]
   ];
   var heroNames=HERO.map(function(h){return h[1].toLowerCase()}).concat(['el patrón','le téléphone de thomas','radio vice zaragoza']);
   var items=[];
