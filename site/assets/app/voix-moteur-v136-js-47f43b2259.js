@@ -159,7 +159,7 @@ function bruit(nom){
   return B?B():0;
 }
 
-/* ---- Vocoder facultatif d'El Débilo (Cyprien, 23/12) : éteint par défaut, choix gardé sur le téléphone ----
+/* ---- Autotune facultatif d'El Débilo (Cyprien, 23/12) : éteint par défaut, choix gardé sur le téléphone ----
    La voix est transformée avant la lecture, sur le téléphone : le son d'origine reste dans le cache et les autres voix ne passent jamais ici.
    Au moindre souci, la voix normale est jouée. */
 var ROBOT='evg_vocoder_debilo',robots={},ordreRobots=[];
@@ -167,43 +167,88 @@ function robotActif(){return lire(ROBOT)==='1'}
 function robotiser(id,texte,blob){
   if(id!=='debilo'||!robotActif())return Promise.resolve(blob);
   if(!robots[texte]){
-    robots[texte]=Promise.race([vocoder(blob),attendre(6000).then(function(){throw 0})]).catch(function(){delete robots[texte];return blob});
+    robots[texte]=Promise.race([vocoder(blob),attendre(9000).then(function(){throw 0})]).catch(function(){delete robots[texte];return blob});
     ordreRobots.push(texte);if(ordreRobots.length>6)delete robots[ordreRobots.shift()];
   }
   return robots[texte];
 }
-async function vocoder(blob){
-  var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,octets=await blob.arrayBuffer(),HZ=44100;
-  var son=await new Promise(function(ok,ko){var p=new OC(1,1,HZ).decodeAudioData(octets,ok,ko);if(p&&p.catch)p.catch(ko)});
-  var c=new OC(1,son.length,HZ),duree=son.duration,voix=c.createBufferSource(),bus=c.createGain(),synthe=c.createGain();
-  voix.buffer=son;
-  /* Le synthé : une petite mélodie de rappeur, plus un peu de souffle pour les consonnes. */
-  var notes=[110,110,130.81,110,146.83,130.81,110,98],pas=.42;
-  [[1,.5],[1.006,.4],[1.5,.22],[2,.3]].forEach(function(k){
-    var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';g.gain.value=k[1];
-    for(var i=0;i*pas<duree;i++)o.frequency.setTargetAtTime(notes[i%notes.length]*k[0],i*pas,.012);
-    o.connect(g);g.connect(synthe);o.start(0)});
-  var b=c.createBuffer(1,HZ,HZ),x=b.getChannelData(0),n=c.createBufferSource(),gn=c.createGain();
-  for(var i=0;i<HZ;i++)x[i]=Math.random()*2-1;
-  n.buffer=b;n.loop=true;gn.gain.value=.14;n.connect(gn);gn.connect(synthe);n.start(0);
-  /* Vingt bandes : le volume de la voix dans chaque bande ouvre la même bande du synthé. */
-  var abs=new Float32Array(1025);for(i=0;i<1025;i++)abs[i]=Math.abs(i/512-1);
-  var N=20,bas=130,haut=7800;
-  function bande(f,src){var a=c.createBiquadFilter(),d=c.createBiquadFilter();[a,d].forEach(function(y){y.type='bandpass';y.frequency.value=f;y.Q.value=5});src.connect(a);a.connect(d);return d}
-  for(i=0;i<N;i++){
-    var f=bas*Math.pow(haut/bas,i/(N-1)),r=c.createWaveShaper(),l=c.createBiquadFilter(),force=c.createGain(),porte=c.createGain();
-    r.curve=abs;l.type='lowpass';l.frequency.value=38;force.gain.value=16*Math.pow(f/bas,.35);porte.gain.value=0;
-    bande(f,voix).connect(r);r.connect(l);l.connect(force);force.connect(porte.gain);
-    bande(f,synthe).connect(porte);porte.connect(bus);
+/* Rend la main au téléphone toutes les 10 ms de calcul : un jeu 3D ne doit pas saccader. */
+function souffler(){var t=performance.now();return function(){if(performance.now()-t<10)return null;return attendre(0).then(function(){t=performance.now()})}}
+/* Hauteur de la voix toutes les 10 ms (méthode YIN), 0 quand il n'y a pas de note : consonnes, silences. */
+async function hauteurs(x,HZ,pause){
+  var D=4,R=HZ/D,n=Math.floor(x.length/D),y=new Float32Array(n),i,j,k,p;
+  for(i=0;i<n;i++)y[i]=(x[i*D]+x[i*D+1]+x[i*D+2]+x[i*D+3])/4;
+  var W=Math.round(R*.025),L1=Math.floor(R/420),L2=Math.ceil(R/75),pas=R/100,F=[],d=new Float32Array(L2+2);
+  for(var a=0;a+W+L2+1<n;a+=pas){
+    var o=Math.floor(a),e=0,somme=0,lag=0;for(i=0;i<W;i++)e+=y[o+i]*y[o+i];
+    if(e/W>1e-5){
+      d[0]=1;for(k=1;k<=L2+1;k++){var q=0;for(i=0;i<W;i++){j=y[o+i]-y[o+i+k];q+=j*j}somme+=q;d[k]=somme?q*k/somme:1}
+      for(k=L1;k<=L2;k++)if(d[k]<.2){while(k<L2&&d[k+1]<d[k])k++;lag=k;break}
+      if(lag){var u=d[lag-1],v=d[lag],w=d[lag+1],z=u-2*v+w;lag+=z>0?(u-w)/(2*z):0}
+    }
+    F.push(lag?R/lag:0);if(p=pause())await p;
   }
-  /* Un fond de vraie voix : on doit comprendre ses fausses rimes. */
-  var sec=c.createGain(),aigu=c.createBiquadFilter(),ga=c.createGain();
-  sec.gain.value=.22;voix.connect(sec);sec.connect(bus);aigu.type='highpass';aigu.frequency.value=4500;ga.gain.value=.5;voix.connect(aigu);aigu.connect(ga);ga.connect(bus);
-  relier.call(bus,c.destination);voix.start(0);
+  /* Sauts d'octave et trous isolés gommés. */
+  return F.map(function(f,i){var V=F.slice(Math.max(0,i-2),i+3).filter(Boolean).sort(function(a,b){return a-b});return V.length>=3?V[V.length>>1]:0});
+}
+/* La note visée : gamme de la mineur sans demi-tons, tenue tant que la voix ne s'en éloigne pas vraiment, sans glissade. C'est ce saut net qui fait l'autotune. */
+function notesVisees(F){
+  var G=[0,3,5,7,10],note=null,tenue=0;
+  function proche(m){var b=null;for(var o=2;o<7;o++)G.forEach(function(g){var c=9+12*o+g;if(b===null||Math.abs(c-m)<Math.abs(b-m))b=c});return b}
+  return F.map(function(f,i){
+    if(!f){if(!F[i+1]&&!F[i+2]&&!F[i+3])note=null;return 0}
+    var S=0,n=0;for(var k=Math.max(0,i-4);k<=i+8&&k<F.length;k++)if(F[k]){S+=69+12*Math.log2(F[k]/440);n++}
+    var m=S/n+MONTE,c=proche(m);
+    if(note===null||tenue>=9&&c!==note&&Math.abs(c-m)+.6<Math.abs(note-m)){note=c;tenue=0}
+    tenue++;return 440*Math.pow(2,(note-69)/12);
+  });
+}
+var MONTE=2; /* un peu plus haut que sa voix parlée, en demi-tons */
+/* Recale chaque vibration de la voix sur la note visée (PSOLA) : la hauteur change, le timbre et les mots restent. */
+async function recaler(x,HZ,F,N,pause){
+  var L=x.length,bas=new Float32Array(L),y=new Float32Array(L),poids=new Float32Array(L),i,s=0,p,M=[];
+  for(i=0;i<L;i++){s+=(x[i]-s)*.11;bas[i]=s}
+  function im(t){return Math.min(F.length-1,Math.max(0,Math.round(t/HZ*100-1.2)))}
+  var haut=0,creux=0;for(i=0;i<L;i++){if(bas[i]>haut)haut=bas[i];if(-bas[i]>creux)creux=-bas[i]}
+  var sens=haut>=creux?1:-1,t=0,avant=false;
+  while(t<L){
+    var f=F[im(t)],T=f?HZ/f:HZ*.006;
+    if(f){var a=Math.round(t-(avant?.18:.5)*T),b=Math.round(t+(avant?.18:.5)*T),best=-1e9,q=t;for(i=Math.max(0,a);i<=b&&i<L;i++)if(bas[i]*sens>best){best=bas[i]*sens;q=i}t=q}
+    if(!M.length||t>M[M.length-1].t)M.push({t:Math.round(t),T:T,v:!!f});
+    avant=!!f;t=Math.max(t,M[M.length-1].t)+T;
+  }
+  var k=0;t=M[0].t;
+  while(t<L){
+    while(k+1<M.length&&Math.abs(M[k+1].t-t)<=Math.abs(M[k].t-t))k++;
+    var g=M[k],r=Math.round(g.T),c=Math.round(t);
+    for(i=-r;i<r;i++){var e=c+i,o=g.t+i;if(e>=0&&e<L&&o>=0&&o<L){var h=.5+.5*Math.cos(Math.PI*i/r);y[e]+=x[o]*h;poids[e]+=h}}
+    var n=g.v&&N[im(t)];t+=n?HZ/n:g.T;
+    if(p=pause())await p;
+  }
+  for(i=0;i<L;i++)if(poids[i]>1)y[i]/=poids[i];
+  return y;
+}
+async function vocoder(blob){
+  var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,octets=await blob.arrayBuffer(),HZ=44100,pause=souffler();
+  var son=await new Promise(function(ok,ko){var p=new OC(1,1,HZ).decodeAudioData(octets,ok,ko);if(p&&p.catch)p.catch(ko)});
+  var z=son.getChannelData(0),F=await hauteurs(z,HZ,pause);
+  if(!F.some(Boolean))throw 0;
+  var chant=await recaler(z,HZ,F,notesVisees(F),pause);
+  /* Le studio : voix brillante et serrée, doublée légèrement à côté, avec un écho court. */
+  var c=new OC(1,son.length+Math.round(HZ*.45),HZ),b=c.createBuffer(1,chant.length,HZ),s=c.createBufferSource(),bas=c.createBiquadFilter(),air=c.createBiquadFilter(),comp=c.createDynamicsCompressor(),bus=c.createGain();
+  b.getChannelData(0).set(chant);s.buffer=b;bas.type='highpass';bas.frequency.value=110;air.type='highshelf';air.frequency.value=3200;air.gain.value=5;
+  comp.threshold.value=-26;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.12;
+  s.connect(bas);bas.connect(air);air.connect(comp);comp.connect(bus);
+  [[.013,.0022,.7,.3],[.021,.0026,.5,.24]].forEach(function(k){
+    var d=c.createDelay(.1),lfo=c.createOscillator(),g=c.createGain(),v=c.createGain();
+    d.delayTime.value=k[0];lfo.frequency.value=k[2];g.gain.value=k[1];v.gain.value=k[3];lfo.connect(g);g.connect(d.delayTime);comp.connect(d);d.connect(v);v.connect(bus);lfo.start(0)});
+  [[.19,.17],[.38,.07]].forEach(function(k){
+    var d=c.createDelay(1),f=c.createBiquadFilter(),v=c.createGain();d.delayTime.value=k[0];f.type='lowpass';f.frequency.value=2600;v.gain.value=k[1];comp.connect(d);d.connect(f);f.connect(v);v.connect(bus)});
+  relier.call(bus,c.destination);s.start(0);
   var fini=await new Promise(function(ok,ko){c.oncomplete=function(e){ok(e.renderedBuffer)};var p=c.startRendering();if(p&&p.then)p.then(ok,ko)});
   /* Même volume moyen que la voix d'origine, sans saturer. */
-  var y=fini.getChannelData(0),z=son.getChannelData(0),e1=0,e2=0,j,L=y.length;
-  for(j=0;j<L;j++){e1+=z[j]*z[j];e2+=y[j]*y[j]}
+  var y=fini.getChannelData(0),e1=0,e2=0,j,L=y.length;
+  for(j=0;j<z.length;j++){e1+=z[j]*z[j];e2+=y[j]*y[j]}
   if(!(e2>0))throw 0;
   var g=Math.sqrt(e1/e2),w=new DataView(new ArrayBuffer(44+L*2));
   function mot(o,t){for(var k=0;k<4;k++)w.setUint8(o+k,t.charCodeAt(k))}
@@ -616,17 +661,17 @@ function echanges(box,cle,nom,D){
     c.append(b);s.append(c)});
   box.append(s);
 }
-/* Interrupteur du vocoder, dans les rubriques d'El Débilo seulement. */
+/* Interrupteur de l'autotune, dans les rubriques d'El Débilo seulement. */
 function reglageRobot(){
   var b=el('button','pro'),t=el('span');b.type='button';b.setAttribute('role','switch');
-  t.append(el('b',null,'🤖 Vocoder'),el('small',null,'La voix d’El Débilo en robot chanteur'));b.append(t,el('i'));
+  t.append(el('b',null,'🎤 Autotune'),el('small',null,'El Débilo chante au lieu de parler'));b.append(t,el('i'));
   b.setAttribute('aria-checked',String(robotActif()));
   b.onclick=function(){
     var on=!robotActif();ecrire(ROBOT,on?'1':'0');robots={};ordreRobots=[];
     var r=libres.debilo;if(r)r.url=null; /* « Télécharger » suit le nouveau réglage */
     dlg.querySelectorAll('.pro').forEach(function(x){x.setAttribute('aria-checked',String(robotActif()))});
     if(encours&&encours.m.id==='debilo'){file=[];couper()}
-    info(robotActif()?'Vocoder allumé.':'Vocoder éteint.');maj();
+    info(robotActif()?'Autotune allumé.':'Autotune éteint.');maj();
   };
   return b;
 }
