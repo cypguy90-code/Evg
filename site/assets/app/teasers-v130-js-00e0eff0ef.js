@@ -6,7 +6,7 @@ const VUS='evg_teasers_vus',RELANCES='evg_teasers_relances',FIN=Date.parse('2027
 const P='assets/pj-',V='-bd-v126.webp';
 const QUI={
  patron:{n:'El Patrón',c:'#f5b942',i:P+'patron'+V},tecnico:{n:'El Técnico',c:'#16c172',i:P+'tecnico'+V,x:'50%'},debilo:{n:'El Débilo',c:'#c08bff',i:P+'debilo'+V},
- policia:{n:'El Policía',c:'#58a6ff',i:P+'policia'+V},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger-bd-v129.webp'},fumadora:{n:'La Fumadora',c:'#ff5c9f',i:P+'fumadora-bd-v129.webp'},toro:{n:'El Toro',c:'#ff7a4d',i:P+'toro-bd-v129.webp'},
+ policia:{n:'El Policía',c:'#58a6ff',i:P+'policia'+V},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger-bd-v130.webp'},fumadora:{n:'La Fumadora',c:'#ff5c9f',i:P+'fumadora-bd-v130.webp'},toro:{n:'El Toro',c:'#ff7a4d',i:P+'toro-bd-v129.webp'},
  thomas:{n:'Thomas',c:'#fff',i:'assets/affiche-thomas-v116.webp'},
  large:{n:'Toute la troupe',c:'#ffd166',i:'assets/cine-groupe-v118.webp'}
 };
