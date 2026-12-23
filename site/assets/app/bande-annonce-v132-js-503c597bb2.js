@@ -4,7 +4,7 @@
 (()=>{
 const FILMS=[
   {id:'baCarte',accueil:1,titre:'Le café',nom:'le film',video:'/assets/bande-annonce-cafe-v131.mp4',duree:'1 min 54',image:'/assets/bande-annonce-cafe-v131.webp'},
-  {titre:'La bande-annonce',nom:'la bande-annonce',video:'/assets/bande-annonce-v6.mp4'}
+  {titre:'La bande-annonce',nom:'la bande-annonce',video:'/assets/bande-annonce-v7.mp4'}
 ];
 const st=document.createElement('style');st.textContent=`
 .baCarte{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:10px 0;padding:0;border:1px solid #ffffff24;border-radius:18px;overflow:hidden;background:#120b20;color:#fff;text-align:left}
