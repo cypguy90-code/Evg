@@ -220,7 +220,8 @@ var SECTIONS=[
  ['👤','Changer de participant','Profil','profil qui es-tu utilisateur',call('panel','crew')],
  ['📲','Installer l’appli','Écran d’accueil','installer app pwa',call('installApp')],
  ['💬','Partager sur WhatsApp','Inviter','whatsapp partager lien',call('shareWhatsApp')],
- ['🎬','Revoir le teaser','Intro','teaser video intro',call('openGtaTeaser')]
+ ['🎬','Bande-annonce','Vidéo','bande annonce teaser video trailer film',call('evgBandeAnnonce')],
+ ['🎞️','Revoir l’ouverture','Affiche et générique','teaser intro generique affiche ouverture',call('openGtaTeaser')]
 ];
 function goPlace(name){
   return function(){
