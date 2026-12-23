@@ -58,7 +58,9 @@ var vols={},secours={},surTel={},reseau=window.fetch;
 var PRISES={"policia\nQué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.":'/assets/voix/policia-que-miras-bobo-v114.mp3'};
 /* Clés de la bible des personnages → clés d'ici. */
 var CLES={el_patron:'patron',el_tecnico:'tecnico',el_debilo:'debilo',el_policia:'policia',senor_roger:'roger',la_fumadora:'fumadora',el_toro:'toro'};
-function boiteCache(id){return 'evg-'+id+(id==='patron'?'-v1':'-voix-v1')}
+/* El Toro a changé de voix le 23/12 : nouvelle boîte, l'ancien son est effacé des téléphones. */
+function boiteCache(id){return 'evg-'+id+(id==='patron'?'-v1':id==='toro'?'-voix-v2':'-voix-v1')}
+try{caches.delete('evg-toro-voix-v1')}catch(e){}
 function marquer(id,t){(surTel[id]=surTel[id]||{})[t]=1}
 function obtenir(m,text){
   var n=m.id+'\n'+text;
@@ -485,10 +487,10 @@ var THEMES=[
 var IDEES={
   tecnico:['¡Atención! Thomas entre sur le terrain, et il a déjà soif !','¡Goool de Thomas! Le bar est en délire !','Carton rouge pour celui qui boit de l’eau !','Mi-temps ! Tout le monde au comptoir, ¡vamos!','La VAR confirme : c’est bien Thomas qui paie… ah non, jamais !','Señor Roger s’échauffe ! Non, pardon, c’est le serveur !','Ambre regarde le match, attention à la prochaine passe !'],
   debilo:['Wesh Thomas, c’est par où l’Espagne ?','J’ai commandé des tapas, y m’ont donné des petites assiettes, l’arnaque.','Moi j’suis pas bourré, c’est le sol qui bouge.','Señor Roger, c’est celui qui fait du vélo, non ?','Qui a vu ma chaussure ? L’autre, pas celle-là.','Bleu bite ! J’sais pas pourquoi, mais ça m’fait rire.','Ambre, si t’entends ça, c’est pas moi.'],
-  policia:['Qué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.','Bon… Tranquille. Les papiers.','Ça va, Thomas ? Tu veux un maté ?','T’es sur deux places. Voilà.','Arrête de pleurer sur mon badge, tu le mouilles.'],
+  policia:['Qué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.','Bueno… Tranquilo. Los papeles, s’il te plaît.','¿Todo bien, Thomas? ¿Querés un mate?','Estás en dos plazas. Deux places.','Dejá de llorar sobre mi placa, me la estás mojando.'],
   roger:['Pardonnez-moi… Je voulais simplement prendre un café.','Thomas, vous êtes bien à l’heure.','Volontiers. Un demi-verre, je vous en prie.','Celui-ci est pour vous. Et celui-là, pour Ambre.','Très joli geste. Peut-être un peu ambitieux.'],
   fumadora:['Tranquilo, cariño… Saragosse sait garder les secrets.','Tu rougis, Thomas… C’est la sangria ou c’est moi ?','Ay… Qué calor…','Pobrecito… Bois un verre d’eau.','Ambre a bon goût. Dis-lui de ma part.'],
-  toro:['Vas-y, siffle-moi. J’adore ça !','Ton problème, Thomas, c’est le gluten.','Les chiffres sont les chiffres.','Je te respecte beaucoup, hein. Mais je suis meilleur.','Rendez-vous à quatre heures trente. Méditation.']
+  toro:['Come on, whistle at me. I love it! Allez!','Your problem, Thomas, c’est le gluten.','The numbers are the numbers, mon ami.','I respect you, beaucoup. But I am better.','See you at four thirty. Méditation.']
 };
 var ouverts={},textes={},libres={},patLignes=null,commente=null;
 function idees(m){return m.id==='patron'?[].map.call(document.querySelectorAll('#vpChips button'),function(b){return b.textContent}):IDEES[m.id]||[]}
