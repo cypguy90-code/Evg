@@ -6,7 +6,7 @@ const VUS='evg_teasers_vus',RELANCES='evg_teasers_relances',FIN=Date.parse('2027
 const P='assets/pj-',V='-bd-v126.webp';
 const QUI={
  patron:{n:'El Patrón',c:'#f5b942',i:P+'patron'+V},tecnico:{n:'El Técnico',c:'#16c172',i:P+'tecnico'+V,x:'50%'},debilo:{n:'El Débilo',c:'#c08bff',i:P+'debilo'+V},
- policia:{n:'El Policía',c:'#58a6ff',i:P+'policia'+V},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger-bd-v130.webp'},fumadora:{n:'La Fumadora',c:'#ff5c9f',i:P+'fumadora-bd-v130.webp'},toro:{n:'El Toro',c:'#ff7a4d',i:P+'toro-bd-v129.webp'},
+ policia:{n:'El Policía',c:'#58a6ff',i:P+'policia'+V},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger-bd-v130.webp'},fumadora:{n:'La Fumadora',c:'#ff5c9f',i:P+'fumadora-bd-v130.webp'},toro:{n:'El Toro',c:'#ff7a4d',i:P+'toro-rire-bd-v131.webp',x:'10%'},
  thomas:{n:'Thomas',c:'#fff',i:'assets/affiche-thomas-v116.webp'},
  large:{n:'Toute la troupe',c:'#ffd166',i:'assets/cine-groupe-v118.webp'}
 };
@@ -416,7 +416,7 @@ const css=`.tz-non .tzMenu{display:none!important}.tz-non .vzMHero button:nth-la
 @keyframes tzFlotte{from{transform:scale(1.1) rotate(-1.6deg) translateX(-2%)}to{transform:scale(1.14) rotate(1.8deg) translateX(2%)}}
 @keyframes tzGlisse{from{transform:scale(1.1) translateX(-3%)}to{transform:scale(1.1) translateX(3%)}}
 @keyframes tzLent{from{transform:scale(1)}to{transform:scale(1.22)}}
-@keyframes tzFace{from{transform:scale(1.12)}to{transform:scale(1.22)}}
+@keyframes tzFace{from{transform:scale(1)}to{transform:scale(1.05)}}
 @keyframes tzPano{from{transform:scale(1.25) translateX(8%)}to{transform:scale(1.25) translateX(-8%)}}
 @keyframes tzCri{0%,100%{transform:scale(1.2) translate(0)}25%{transform:scale(1.22) translate(-6px,4px)}75%{transform:scale(1.22) translate(6px,-4px)}}
 #tzScene .ht{position:absolute;top:calc(16px + env(safe-area-inset-top));left:18px;right:8px;display:flex;align-items:center;justify-content:space-between;font:800 14px ui-monospace,Menlo,monospace;color:var(--q);text-shadow:0 1px 4px #000}
