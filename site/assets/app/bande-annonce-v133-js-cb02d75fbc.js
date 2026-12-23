@@ -1,9 +1,10 @@
 /* Bande-annonce (V123) : carte sur l'accueil, sous le compte à rebours, et lecteur plein écran avec le son.
    La vidéo ne se charge qu'au toucher. Pour en changer : déposer le nouveau fichier sous un nouveau nom et modifier FILMS.
-   V131 : « Le café » est sur l'accueil (evgLeCafe), la bande-annonce précédente dans le menu (evgBandeAnnonce). */
+   V133 : « Le café » refait avec les visages de face.
+ V131 : « Le café » est sur l'accueil (evgLeCafe), la bande-annonce précédente dans le menu (evgBandeAnnonce). */
 (()=>{
 const FILMS=[
-  {id:'baCarte',accueil:1,titre:'Le café',nom:'le film',video:'/assets/bande-annonce-cafe-v131.mp4',duree:'1 min 54',image:'/assets/bande-annonce-cafe-v131.webp'},
+  {id:'baCarte',accueil:1,titre:'Le café',nom:'le film',video:'/assets/bande-annonce-cafe-v133.mp4',duree:'1 min 54',image:'/assets/bande-annonce-cafe-v133.webp'},
   {titre:'La bande-annonce',nom:'la bande-annonce',video:'/assets/bande-annonce-v7.mp4'}
 ];
 const st=document.createElement('style');st.textContent=`
