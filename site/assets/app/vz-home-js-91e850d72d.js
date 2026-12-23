@@ -4,9 +4,9 @@
     var hero=document.querySelector('#tab-qg .hero')||document.querySelector('.hero');
     if(!hero||hero.classList.contains('vzL'))return;
     var P=[
-      ['c','assets/affiche-cases-v116.webp','','EVG Thomas, Saragosse Edition'],
+      ['c','assets/affiche-cases-v145.webp','','EVG Thomas, Saragosse Edition'],
       ['f','assets/vz-fumadora.svg','La Fumadora',''],
-      ['p','assets/affiche-thomas-v116.webp','Thomas',''],
+      ['p','assets/thomas-cadre-v143.webp','Thomas',''],
       ['ch','assets/vz-chicos.svg','Los chicos del Pilar',''],
       ['g','assets/vz-gordo.svg','El Gordo',''],
       ['t','assets/vz-toro.svg','Toro & Jabalí','']
