@@ -116,7 +116,7 @@ function buildMenu(){
     ['⭐','Most Wanted','Classement et points','linear-gradient(135deg,#ffd166,#f2a400)',function(){var s=G('showHQ');if(s)s('wanted')}],
     ['📱','Le tél de Thomas','Réponds à Ambre','linear-gradient(135deg,#43ffbe,#0f8f6e)',function(){if(window.openPhone)openPhone()}],
     ['📻','Radio','Vice Zaragoza FM','linear-gradient(135deg,#58fff2,#2a6bff)',function(){var r=G('vzRadio');if(r)r()}],
-    ['🎙️','Les 3 voix','El Patrón, El Técnico, El Débilo','linear-gradient(135deg,#c9a6ff,#5b2a9e)',function(){if(window.EVG_VOIX)EVG_VOIX.ouvrir();else if(window.vzPatron)vzPatron()}],
+    ['🎙️','Les 7 voix','Toute la troupe de Saragosse','linear-gradient(135deg,#c9a6ff,#5b2a9e)',function(){if(window.EVG_VOIX)EVG_VOIX.ouvrir();else if(window.vzPatron)vzPatron()}],
     ['📡','Les teasers','Transmissions brouillées','linear-gradient(135deg,#3a4256,#0b0712)',function(){if(window.evgTeasers)evgTeasers.ouvrir()}]
   ];
   var heroNames=HERO.map(function(h){return h[1].toLowerCase()}).concat(['el patrón','le téléphone de thomas','radio vice zaragoza']);
@@ -133,7 +133,7 @@ function buildMenu(){
   var hero=document.createElement('div');hero.className='vzMHero';
   HERO.forEach(function(h){var b=document.createElement('button');b.type='button';b.style.background=h[3];b.innerHTML='<i aria-hidden="true">'+h[0]+'</i><b>'+h[1]+'</b><span>'+h[2]+'</span>';b.onclick=run(h[4]);if(h[0]==='📡'){b.className='tzMenu'}hero.appendChild(b);if(h[0]!=='📡')items.push({t:h[1],s:'À la une',go:run(h[4])})});
   main.appendChild(hero);
-  [['patron','El Patrón'],['tecnico','El Técnico'],['debilo','El Débilo']].forEach(function(v){items.push({t:v[1],s:'Les 3 voix',go:run(function(){if(window.EVG_VOIX)EVG_VOIX.ouvrir(v[0]);else if(window.vzPatron)vzPatron()})})});
+  [['patron','El Patrón'],['tecnico','El Técnico'],['debilo','El Débilo'],['policia','El Policía'],['roger','Señor Roger'],['fumadora','La Fumadora'],['toro','El Toro']].forEach(function(v){items.push({t:v[1],s:'Les 7 voix',go:run(function(){if(window.EVG_VOIX)EVG_VOIX.ouvrir(v[0]);else if(window.vzPatron)vzPatron()})})});
   // Instantané
   var inst=tree.querySelector('.vzInstant');
   var dedupe=function(){if(!inst)return;inst.querySelectorAll('button').forEach(function(b){var t=clean(b.textContent).toLowerCase();if(/radio|patr/.test(t))b.hidden=true})};
