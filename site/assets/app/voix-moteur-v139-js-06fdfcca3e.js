@@ -499,9 +499,9 @@ var VISAGES={
   patron:{t:'pj-patron-tete-v127',p:['pj-patron-bd-v126']},
   tecnico:{t:'pj-tecnico-tete-v127',p:['pj-tecnico-bd-v126']},
   debilo:{t:'pj-debilo-tete-v127',p:['pj-debilo-bd-v126']},
-  policia:{t:'pj-policia-tete-v127',p:['pj-policia-bd-v126']},
+  policia:{t:'pj-policia-tete-bd-v139',p:['pj-policia-bd-v139']},
   roger:{t:'pj-roger-tete-bd-v130',p:['pj-roger-bd-v130']},
-  fumadora:{t:'pj-fumadora-tete-bd-v130',p:['pj-fumadora-bd-v130']},
+  fumadora:{t:'pj-fumadora-tete-bd-v139',p:['pj-fumadora-bd-v139']},
   toro:{t:'pj-toro-tete-bd-v130',p:['pj-toro-bd-v130','pj-toro-rire-bd-v131']}
 };
 function visage(e,m){
