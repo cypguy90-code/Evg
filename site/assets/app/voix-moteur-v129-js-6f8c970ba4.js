@@ -368,9 +368,9 @@ var VISAGES={
   tecnico:{t:'pj-tecnico-tete-v124',p:['pj-tecnico-v124']},
   debilo:{t:'pj-debilo-tete-v124',p:['pj-debilo-v124']},
   policia:{t:'pj-policia-tete-v124',p:['pj-policia-v124']},
-  roger:{t:'pj-roger-tete-v124',p:['pj-roger-v124']},
-  fumadora:{t:'pj-fumadora-tete-v124',p:['pj-fumadora-v124']},
-  toro:{t:'pj-toro-tete-v124',p:['pj-toro-v124']}
+  roger:{t:'pj-roger-tete-bd-v129',p:['pj-roger-bd-v129']},
+  fumadora:{t:'pj-fumadora-tete-bd-v129',p:['pj-fumadora-bd-v129']},
+  toro:{t:'pj-toro-tete-bd-v129',p:['pj-toro-bd-v129']}
 };
 function visage(e,m){
   var v=VISAGES[m.id];e.className=v?'vis':'';e.textContent=v?'':m.icone;e.style.backgroundImage=v?'url(/assets/'+v.t+'.webp)':'';return e;
