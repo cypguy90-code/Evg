@@ -6,9 +6,9 @@ const VUS='evg_teasers_vus',RELANCES='evg_teasers_relances',FIN=Date.parse('2027
 const P='assets/pj-',V='-bd-v126.webp';
 const QUI={
  patron:{n:'El Patrón',c:'#f5b942',i:P+'patron-bd-v142.webp'},tecnico:{n:'El Técnico',c:'#16c172',i:P+'tecnico'+V,x:'50%'},debilo:{n:'El Débilo',c:'#c08bff',i:P+'debilo'+V},
- policia:{n:'El Policía',c:'#58a6ff',i:P+'policia-bd-v139.webp'},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger-bd-v142.webp'},fumadora:{n:'La Fumadora',c:'#ff5c9f',i:P+'fumadora-bd-v142.webp'},toro:{n:'El Toro',c:'#ff7a4d',i:P+'toro-rire-bd-v131.webp',x:'10%'},
+ policia:{n:'El Policía',c:'#58a6ff',i:P+'policia-bd-v139.webp'},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger-bd-v142.webp'},fumadora:{n:'La Fumadora',c:'#ff5c9f',i:P+'fumadora-bd-v142.webp'},toro:{n:'El Toro',c:'#ff7a4d',i:P+'toro-bd-v144.webp'},
  thomas:{n:'Thomas',c:'#fff',i:'assets/thomas-cadre-v143.webp'},
- large:{n:'Toute la troupe',c:'#ffd166',i:'assets/cine-groupe-v143.webp'}
+ large:{n:'Toute la troupe',c:'#ffd166',i:'assets/cine-groupe-v144.webp'}
 };
 /* Tête d'affiche des épisodes qui ne portent pas le nom d'un personnage. */
 const TETE={noel:'toro',reveillon:'roger',charles:'debilo',clement:'fumadora',biz:'patron',match:'policia',alerte:'tecnico',tous:'large'},tete=t=>QUI[TETE[t.id]||t.id];
