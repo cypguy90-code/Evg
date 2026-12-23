@@ -15,12 +15,12 @@ const PLANS=[
   [7.73,'debilo','pj-debilo-bd-v126','El Débilo','N’a pas reçu le scénario',7.88,'Wesh, le sang… J’ai rien compris, mais t’inquiète, j’ai géré.'],
   [11.52,'policia','pj-policia-bd-v126','El Policía','Contrôle des papiers du film',12.27,'Bon… Tranquille. Les papiers.'],
   [14.88,'roger','pj-roger-bd-v130','Señor Roger','Passait par là',15.08,'Pardonnez-moi… Je voulais simplement prendre un café.'],
-  [17.57,'fumadora','pj-fumadora-bd-v130','La Fumadora','Température du plateau',18.17,'Tranquilo, cariño… Saragosse sait garder les secrets.'],
-  [21.31,'toro','pj-toro-bd-v130','El Toro','Premier rôle, selon lui',22.46,'Vas-y, siffle-moi. J’adore ça.'],
-  [24.47,'thomas','affiche-thomas-v116','et Thomas','dans le rôle du foie',0,''],
-  [26.87,'titre','affiche-cases-v116','','',0,'']
+  [17.77,'fumadora','pj-fumadora-bd-v130','La Fumadora','Température du plateau',18.37,'Tranquilo, cariño… Saragosse sait garder les secrets.'],
+  [21.51,'toro','pj-toro-bd-v130','El Toro','Premier rôle, selon lui',22.66,'Come on, boo me. Plus fort. I love it. (Allez, sifflez-moi. J’adore ça.)'],
+  [25.45,'thomas','affiche-thomas-v116','et Thomas','dans le rôle du foie',0,''],
+  [27.85,'titre','affiche-cases-v116','','',0,'']
 ];
-const DUREE=30;
+const DUREE=31;
 const css=`#evgTeaserVid{position:fixed;inset:0;z-index:90;background:#000;overflow:hidden;color:#fff;font-family:Inter,sans-serif}
 #evgTeaserVid .plan{position:absolute;inset:9vh 0 max(9vh,70px);visibility:hidden;overflow:hidden}
 #evgTeaserVid .plan.on{visibility:visible}
@@ -72,7 +72,7 @@ const muet=()=>{
 };
 /* L'affiche laisse le temps de charger le son et les images du générique. */
 if(!document.documentElement.classList.contains('evg-retour')&&!/[?&]tv/.test(location.search)){
-  son.src='/assets/generique-v116.mp3';PLANS.forEach(p=>{if(p[2])new Image().src='/assets/'+p[2]+'.webp'});
+  son.src='/assets/generique-v134.mp3';PLANS.forEach(p=>{if(p[2])new Image().src='/assets/'+p[2]+'.webp'});
 }
 function playTeaser(){
   if(document.getElementById('evgTeaserVid'))return;
@@ -106,7 +106,7 @@ function playTeaser(){
   const reprise=()=>{if(fini){document.removeEventListener('visibilitychange',reprise);return}if(!document.hidden&&!coupe&&!bouton){try{son.currentTime=t}catch(e){}lancer()}};
   document.addEventListener('visibilitychange',reprise);
   box.querySelector('.passer').addEventListener('click',end);
-  if(!son.src)son.src='/assets/generique-v116.mp3';
+  if(!son.src)son.src='/assets/generique-v134.mp3';
   try{son.currentTime=0}catch(e){}
   tour();if(!coupe)lancer();
 }
