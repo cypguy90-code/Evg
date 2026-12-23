@@ -399,7 +399,7 @@ const css=`.tz-non .tzMenu{display:none!important}.tz-non .vzMHero button:nth-la
 #tzScene,#tzListe{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:#fff;background:#050308;font-family:Inter,system-ui,sans-serif;box-sizing:border-box}
 #tzScene{padding:0;overflow:hidden}#tzScene::backdrop,#tzListe::backdrop{background:#050308}
 #tzScene .cad{position:absolute;left:0;right:0;top:calc(68px + env(safe-area-inset-top));bottom:calc(272px + env(safe-area-inset-bottom));overflow:hidden;background:#000}
-#tzScene .im{position:absolute;inset:-4%;background:50% 1%/cover no-repeat;opacity:0;transition:opacity .12s}
+#tzScene .im{position:absolute;inset:0;transform-origin:50% 12%;background:50% 1%/cover no-repeat;opacity:0;transition:opacity .12s}
 #tzScene .im.on{opacity:1}#tzScene .did .im{filter:brightness(.55) saturate(.7)}
 #tzScene .vo{position:absolute;inset:0;background:radial-gradient(#0000 55%,#000b),linear-gradient(#0000 70%,#000a)}
 #tzScene canvas{opacity:.07;mix-blend-mode:screen}#tzScene.fort canvas{opacity:.7;mix-blend-mode:normal}
@@ -411,12 +411,12 @@ const css=`.tz-non .tzMenu{display:none!important}.tz-non .vzMHero button:nth-la
 .pl-patron{animation:tzMonte 7s ease-out both}.pl-tecnico{animation:tzZoom 2.6s ease-in both}.pl-debilo{animation:tzFlotte 5s ease-in-out infinite alternate}.pl-policia{transform:scale(1)}
 .pl-roger,.pl-thomas{animation:tzGlisse 9s ease-out both}.pl-fumadora{animation:tzLent 11s linear both}.pl-toro{animation:tzFace 6s linear both}.pl-large{animation:tzPano 9s ease-in-out both}
 .pl-cri{animation:tzCri .16s linear 5,tzZoom 2.2s .8s ease-out both}
-@keyframes tzMonte{from{transform:scale(1.04) translateY(3%)}to{transform:scale(1.16)}}
+@keyframes tzMonte{from{transform:scale(1.14)}to{transform:scale(1.02)}}
 @keyframes tzZoom{from{transform:scale(1.02)}to{transform:scale(1.2)}}
 @keyframes tzFlotte{from{transform:scale(1.1) rotate(-1.6deg) translateX(-2%)}to{transform:scale(1.14) rotate(1.8deg) translateX(2%)}}
 @keyframes tzGlisse{from{transform:scale(1.1) translateX(-3%)}to{transform:scale(1.1) translateX(3%)}}
 @keyframes tzLent{from{transform:scale(1)}to{transform:scale(1.22)}}
-@keyframes tzFace{from{transform:scale(1.12)}to{transform:scale(1.28)}}
+@keyframes tzFace{from{transform:scale(1.12)}to{transform:scale(1.22)}}
 @keyframes tzPano{from{transform:scale(1.25) translateX(8%)}to{transform:scale(1.25) translateX(-8%)}}
 @keyframes tzCri{0%,100%{transform:scale(1.2) translate(0)}25%{transform:scale(1.22) translate(-6px,4px)}75%{transform:scale(1.22) translate(6px,-4px)}}
 #tzScene .ht{position:absolute;top:calc(16px + env(safe-area-inset-top));left:18px;right:8px;display:flex;align-items:center;justify-content:space-between;font:800 14px ui-monospace,Menlo,monospace;color:var(--q);text-shadow:0 1px 4px #000}
