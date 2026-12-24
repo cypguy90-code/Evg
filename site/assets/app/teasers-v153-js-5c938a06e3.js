@@ -476,7 +476,9 @@ function jouer(t,apercu){
   const carton=(...l)=>{ti.hidden=!l.length;ti.replaceChildren(...l)};
   const boutons=(...l)=>bs.replaceChildren(...l);
   const attendre=ms=>new Promise(r=>{h=setTimeout(r,ms)});
-  function parler(url){return new Promise(r=>{au.onended=()=>r(true);au.onerror=()=>r(false);au.onpause=()=>{if(!au.ended)r(false)};au.src=url;au.play().catch(()=>r(false))})}
+  /* Débit posé, sans changer le timbre : les voix brutes parlent trop vite. */
+  const DEBIT={narrateur:.87,patron:.86,policia:.84,fumadora:.88,roger:.92,debilo:.92,tecnico:.95,toro:.95};
+  function parler(url,v){return new Promise(r=>{au.preservesPitch=au.webkitPreservesPitch=true;au.defaultPlaybackRate=DEBIT[v]||1;au.onended=()=>r(true);au.onerror=()=>r(false);au.onpause=()=>{if(!au.ended)r(false)};au.src=url;au.playbackRate=au.defaultPlaybackRate;au.play().catch(()=>r(false))})}
   async function lancer(){
     const n=++tour;au.onended=au.onerror=au.onpause=null;voir(t.id);enCours=true;
     const voix=!muet();if(voix){au.src=VIDE;au.play().catch(()=>{});ouvrirBruits()}
@@ -500,8 +502,8 @@ function jouer(t,apercu){
       const url=voix?await Promise.race([son(v,dit),attendre(4000)]):null;if(n!==tour)return;
       const cri=/[A-ZÀ-Ý]{3,} [A-ZÀ-Ý ’,]{3,}/.test(ecrit);
       cad.classList.remove('did');nom.textContent='● '+QUI[v].n.toUpperCase();nom.style.color=QUI[v].c;dire(ecrit,cri?'cri':'');if(trad)tx.append(el('small',null,propre(trad)));if(v!=='narrateur')visage(v,cri);else if(p[4])visage(p[4]);
-      const ok=url&&await parler(url);if(n!==tour)return;
-      const apres=t.pas[i+1];await attendre(ok?(apres&&apres[0]==='*'?420:180):Math.max(1900,(ecrit.length+trad.length)*58));if(n!==tour)return;
+      const ok=url&&await parler(url,v);if(n!==tour)return;
+      const apres=t.pas[i+1];await attendre(ok?(apres&&apres[0]==='*'?520:380):Math.max(1900,(ecrit.length+trad.length)*58));if(n!==tour)return;
     }
     if(n===tour)chute();
   }
