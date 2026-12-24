@@ -220,7 +220,7 @@ var SECTIONS=[
  ['👤','Changer de participant','Profil','profil qui es-tu utilisateur',call('panel','crew')],
  ['📲','Installer l’appli','Écran d’accueil','installer app pwa',call('installApp')],
  ['💬','Partager sur WhatsApp','Inviter','whatsapp partager lien',call('shareWhatsApp')],
- ['🎬','Bande-annonce','Vidéo','bande annonce teaser video trailer film',call('evgBandeAnnonce')],
+ ['🎬','Les films','Regarder ou télécharger','films film extraits video telecharger hd les 8 tocards le cafe bande annonce teaser trailer',call('evgFilms')],
  ['🎞️','Revoir l’ouverture','Affiche et générique','teaser intro generique affiche ouverture',call('openGtaTeaser')]
 ];
 function goPlace(name){
