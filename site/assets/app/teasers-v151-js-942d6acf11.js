@@ -1,26 +1,30 @@
 /* Teasers (V132 : quinze épisodes de cinéma burlesque, les sept personnages avec leur propre voix), programmés jusqu'à la veille de l'EVG.
    Jamais plein écran d'office : un bandeau « appel entrant », et la scène démarre au toucher (l'iPhone exige ce toucher pour la voix).
    Un seul bandeau, pour la plus récente non vue. Le profil Thomas ne voit rien. Rien n'est écrit dans Firebase. */
+/* V151 : le Narrateur entre dans le feuilleton ; Paris et les caviars, « il court pas », El Policía ne voit qu'Antonella, silences plus longs (Cyprien, 24/12). */
 (()=>{
 const VUS='evg_teasers_vus',RELANCES='evg_teasers_relances',FIN=Date.parse('2027-02-26T00:00:00+01:00');
 const P='assets/pj-',V='-bd-v126.webp';
 const QUI={
  patron:{n:'El Patrón',c:'#f5b942',i:P+'patron-bd-v142.webp'},tecnico:{n:'El Técnico',c:'#16c172',i:P+'tecnico'+V,x:'50%'},debilo:{n:'El Débilo',c:'#c08bff',i:P+'debilo'+V},
  policia:{n:'El Policía',c:'#58a6ff',i:P+'policia-bd-v139.webp'},roger:{n:'Señor Roger',c:'#7be08a',i:P+'roger-bd-v142.webp'},fumadora:{n:'La Fumadora',c:'#ff5c9f',i:P+'fumadora-bd-v142.webp'},toro:{n:'El Toro',c:'#ff7a4d',i:P+'toro-bd-v144.webp'},
+ narrateur:{n:'Le Narrateur',c:'#e8dcc0'}, /* voix off : jamais de visage, il parle sur l'image en cours ou sur le plan donné en 5e */
  thomas:{n:'Thomas',c:'#fff',i:'assets/thomas-cadre-v143.webp'},
  large:{n:'Toute la troupe',c:'#ffd166',i:'assets/cine-groupe-v144.webp'}
 };
 /* Tête d'affiche des épisodes qui ne portent pas le nom d'un personnage. */
 const TETE={noel:'toro',reveillon:'roger',charles:'debilo',clement:'fumadora',biz:'patron',match:'policia',alerte:'tecnico',tous:'large'},tete=t=>QUI[TETE[t.id]||t.id];
-/* pas : [voix, ce qu'elle dit, texte affiché s'il diffère (cris en capitales), traduction française (El Toro parle anglais, El Policía espagnol)] ou ['*', didascalie jamais prononcée, bruitage, plan]. rep : [réponse, chute]. Dépôt public : ne rien écrire ici qui dévoile une surprise. */
+/* pas : [voix, ce qu'elle dit, texte affiché s'il diffère (cris en capitales), traduction française (El Toro parle anglais, El Policía espagnol)] ou ['*', didascalie jamais prononcée, bruitage, plan, durée minimale en ms]. rep : [réponse, chute]. Dépôt public : ne rien écrire ici qui dévoile une surprise. */
 const T=[
 {id:'patron',d:'2026-12-22T18:00',titre:'Le transfert',lieu:'Salle de presse du cartel. Midi.',a:'CONFÉRENCE DE PRESSE.\nAucune question ne sera écoutée.',b:'Prendre un micro',f:'LE CONTRAT EST SIGNÉ.\nIl manque juste Thomas.',pas:[
- ['*','Quarante micros. Aucun journaliste. El Patrón a tout installé lui-même.','photo','patron'],
+ ['narrateur','Midi. Une salle de presse. Quarante micros, aucun journaliste… Il a tout installé lui-même. Je préfère le dire tout de suite.','','','patron'],
  ['patron','Écoute… Thomas quitte le célibat. Libre de tout contrat, mais pas de tout soupçon.'],
  ['patron','Dernier match : le vingt-six février, à Saragosse. Un match à élimination directe. Surtout pour le foie.'],
  ['tecnico','Une question ! Est-ce que la mariée vient pour jouer… Ou pour soulever la coupe ?!','Une question ! Est-ce que la mariée vient pour jouer… OU POUR SOULEVER LA COUPE ?!'],
  ['patron','Moi tu me parles pas de coupe. Même chez le coiffeur.'],
  ['*','Son œil droit tressaute. Le cigare aussi.','silence','patron'],
+ ['debilo','Et elle a quel âge, la mariée ?'],
+ ['patron','Moi, tu me parles pas d’âge.'],
  ['debilo','Moi j’ai une question : c’est qui, Sara Gosse ? C’est la mariée ?'],
  ['patron','La mariée s’appelle Ambre.'],
  ['debilo','Wesh ! Et Sara, elle le sait ?'],
@@ -32,11 +36,11 @@ const T=[
  ['*','Des talons, au fond de la salle. Les quarante micros se redressent.','talon','fumadora'],
  ['fumadora','Continuez, cariño. J’adore les hommes qui parlent longtemps… avant de ne rien faire.'],
  ['patron','Nous… Le projet… est… dur. À expliquer.'],
- ['policia','Bueno… Yo solo venía por los canapés.','','Bon… Moi, je venais juste pour les petits-fours.'],
+ ['policia','Bueno… Yo venía por los canapés. En París se comía mejor. Se marcaba menos.','','Bon… Moi, je venais pour les petits-fours. À Paris, on mangeait mieux. On marquait moins.'],
  ['patron','Un seul mot à Thomas, et c’est le banc. Pas content ? Triplé de bancs.']],
  rep:[['Il est au courant ?','Le joueur l’apprendra par la presse. Le 26 février.'],['Bravo, Patrón','Merci. Question suivante.']]},
 {id:'noel',d:'2026-12-24T18:00',titre:'La crèche',lieu:'Grange du cartel. 24 décembre.',a:'SPECTACLE VIVANT.\nVivant, c’est vite dit.',b:'Pousser la porte',f:'RIDEAU.\nLe bœuf refuse de saluer.',pas:[
- ['*','Une étable. De la paille. Sept rôles. Trois volontaires pour jouer l’étoile.','piano','large'],
+ ['narrateur','La nuit de Noël. Une étable. Sept rôles… et trois volontaires pour jouer l’étoile. On n’est pas sortis de la paille.','','','large'],
  ['patron','Je serai Joseph. Il n’a rien demandé, il n’a rien fait, et on parle encore de lui. Quel service communication.'],
  ['toro','I am the star. Obviously.','','Je suis l’étoile. C’est évident.'],
  ['roger','L’étoile montre le chemin et se tait. Vous préférez peut-être l’âne ?'],
@@ -45,36 +49,39 @@ const T=[
  ['debilo','Meuh meuh meuh, dans la paille y a des… œufs, j’suis un bœuf… malheureux, j’ai mangé… mes deux… pneus !'],
  ['tecnico','Le bœuf a craqué ! Il est parti tout seul ! Personne n’est allé le chercher !','LE BŒUF A CRAQUÉ ! IL EST PARTI TOUT SEUL ! PERSONNE N’EST ALLÉ LE CHERCHER !'],
  ['fumadora','Et moi, je fais la Vierge.'],
- ['*','Un très long silence. L’auréole prend feu.','silence','fumadora'],
+ ['*','Un très long silence. L’auréole prend feu.','silence','fumadora',4200],
  ['fumadora','Quoi ? C’est un rôle de composition.'],
- ['policia','Bueno… ¿Oro ? Tengo ocho pelotas así. Traban la puerta. ¿Y este, de dónde sale ?','','Bon… De l’or ? J’ai huit ballons comme ça. Ils calent la porte. Et celui-là, il sort d’où ?'],
- ['patron','C’est de l’encens. Pour la mise en scène.'],
+ ['policia','Bueno… ¿Oro ? Tengo ocho pelotas así. Traban la puerta. Él todavía espera a los reyes magos.','','Bon… De l’or ? J’ai huit ballons comme ça. Ils calent la porte. Lui, il attend encore les rois mages.'],
+ ['patron','Pas content ? Triplé de rois mages.'],
  ['roger','Et dans le berceau ? Qui avons-nous mis ?'],
  ['*','Dans le berceau : une photo de Thomas. Avec un petit bandeau.','notif','thomas'],
  ['debilo','Attends… C’est lui, le gosse à Sara ?!'],
  ['patron','C’est Thomas. Il n’a pas de gosse. Et Saragosse, c’est une ville.'],
  ['debilo','Bah alors, c’est qui la mère ?!'],
- ['debilo','Il est né le divin… gamin ! Joyeux Noël, frère !']],
+ ['narrateur','Non. Non. Non. … Bon. Continuez.','','',''],
+ ['*','Tout le monde se penche sur le berceau. Quatre secondes. Personne ne trouve de blague.','silence','large',4600],
+ ['debilo','Yo, yo ! Il est né, le divin… radin ! Sonnez hautbois, résonnez… tondeuse ! Joyeux Noël, frère !']],
  rep:[['Magnifique','El Técnico pleure encore. Dans la paille.'],['Qui a eu l’idée ?','Une réflexion globale. Personne n’assume.']]},
 {id:'reveillon',d:'2026-12-31T18:00',titre:'Le gui',lieu:'Un salon. 23 h 58.',a:'MINUIT MOINS DEUX.\nQuelqu’un a accroché du gui.',b:'Ne pas lever la tête',f:'BONNE ANNÉE.\nLe gui est en garde à vue.',pas:[
- ['*','Une branche de gui. La Fumadora est dessous. Six hommes regardent ailleurs. Très mal.','guitare','fumadora'],
+ ['*','Une branche de gui. La Fumadora est dessous. Quatre hommes regardent ailleurs. Très mal. El Policía, lui, regarde l’heure.','guitare','fumadora'],
  ['fumadora','À minuit, je suis sous le gui, caballeros. Je n’ai pas froid aux yeux. Ni ailleurs.'],
  ['patron','Écoute… La bise a changé. Avant, c’était deux joues. Aujourd’hui, c’est une prise de risque.'],
  ['toro','I will be first. I am always first. One. Two. Three…','','Je serai le premier. Je suis toujours le premier. Un. Deux. Trois…'],
  ['fumadora','Vingt-cinq rebonds avant un baiser ? Mi amor… à vingt-cinq, moi, je dors.'],
  ['tecnico','Il s’avance… il se recoiffe… il transpire… C’est moi ! C’est moi qui transpire ! Remplacez-moi !','Il s’avance… il se recoiffe… il transpire… C’EST MOI ! C’EST MOI QUI TRANSPIRE ! REMPLACEZ-MOI !'],
- ['debilo','Moi j’embrasse tout le monde ! Bonne année, bon cassoulet, viens là qu’j’te fasse un… bisou… de… poulet !'],
+ ['debilo','Moi j’embrasse tout le monde ! Yo, yo ! Bonne année, bonne santé, j’ai mis l’réveil dans l’… escabeau ! Viens là qu’j’te fasse un bisou… de… poulet !'],
  ['*','El Débilo embrasse El Patrón. Sur le cigare.','pschit','patron'],
  ['patron','On n’en parlera plus jamais. C’est dans le contrat.'],
- ['policia','Bueno… Yo beso a mi madre. Por teléfono.','','Bon… Moi, j’embrasse ma mère. Au téléphone.'],
+ ['policia','Perdón, señora. Me tapa el teléfono. En Vice City todavía es de día. Me espera Antonella.','','Pardon, madame. Vous me cachez le téléphone. À Vice City, il fait encore jour. Antonella m’attend.'],
  ['roger','Pardonnez-moi, madame. Puis-je vous proposer… un manteau ?'],
  ['fumadora','Enfin un homme qui sait que ça commence par les épaules.'],
  ['*','Minuit. Tout le monde s’est avancé. Elle est déjà partie.','fusee','noir'],
- ['*','Sous le gui, il ne reste qu’El Toro. Les yeux fermés. La bouche en avant.','silence','toro'],
- ['toro','Twenty-four… Twenty-five… Hello ?','','Vingt-quatre… Vingt-cinq… Il y a quelqu’un ?']],
+ ['*','Sous le gui, il ne reste qu’El Toro. Les yeux fermés. La bouche en avant.','silence','toro',4200],
+ ['toro','Twenty-four… Twenty-five… Hello ?','','Vingt-quatre… Vingt-cinq… Il y a quelqu’un ?'],
+ ['narrateur','Il a attendu jusqu’à deux heures. … On lui a laissé la lumière.','','','']],
  rep:[['Et mon bisou ?','El Débilo arrive. Cours.'],['Bonne année','À toi aussi. Bois de l’eau.']]},
 {id:'tecnico',d:'2027-01-08T18:00',titre:'Le direct',lieu:'Chambre de Thomas. 3 h 12.',a:'EN DIRECT.\nIl ne se passe strictement rien.',b:'Mettre le son',f:'FIN DU DIRECT.\nThomas n’a rien entendu.',pas:[
- ['*','Une caméra. Une couette. Thomas dort. El Técnico chuchote dans une brosse à dents.','silence','thomas'],
+ ['narrateur','Trois heures douze. Un homme dort. Un autre le commente, dans une brosse à dents. … Je travaille avec ces gens-là.','','','thomas'],
  ['tecnico','Mesdames, messieurs… silence absolu… il est sur le côté gauche… son bon côté…'],
  ['patron','Écoute… Il dort. On rentre.'],
  ['tecnico','Attention… il bouge un orteil… Il se retourne ! Toute la couette ! Il a mis la couette dans le vent !','Attention… il bouge un orteil… IL SE RETOURNE ! TOUTE LA COUETTE ! IL A MIS LA COUETTE DANS LE VENT !'],
@@ -85,30 +92,33 @@ const T=[
  ['fumadora','Chut… Il parle en dormant. Il dit un prénom.'],
  ['*','Tout le monde s’approche. Même la caméra.','boum','thomas'],
  ['tecnico','Il dit… Am… Am… Ambre ! Il marque en dormant ! Sortez les pyjamas ! Ah non, il l’a déjà !','Il dit… Am… Am… AMBRE ! IL MARQUE EN DORMANT ! SORTEZ LES PYJAMAS ! AH NON, IL L’A DÉJÀ !'],
+ ['*','El Técnico baisse sa brosse à dents. Pour une fois, il regarde sans commenter.','silence','tecnico',4400],
  ['roger','Il a aussi dit Roger, il me semble. Deux fois. Je suis… très touché.','Il a aussi dit « Roger », il me semble. Deux fois. Je suis… très touché.'],
  ['debilo','Et moi ? Il a dit Débilo ?'],
  ['*','Thomas ronfle. Un seul coup. Très long.','moteur','debilo'],
- ['debilo','C’est mon blaze ! Il a fait mon scooter ! Brraaa ! J’pleure, frère !']],
+ ['debilo','C’est mon blaze ! Il a fait mon scooter ! Yo, yo ! Il ronfle, il ronfle, comme un… artichaut ! J’pleure, frère !']],
  rep:[['Encore !','Demain, il se brosse les dents. Prolongations possibles.'],['C’est légal ?','El Policía a dit : « Bueno… »']]},
 {id:'charles',d:'2027-01-14T19:00',titre:'La dégustation',lieu:'Cave du ministre Charles. 19 h.',a:'DÉGUSTATION À L’AVEUGLE.\nOn y voit déjà moins.',b:'Mettre le bandeau',f:'LE MINISTRE A TRANCHÉ.\nC’était du jus de pomme.',pas:[
- ['*','Sept bandeaux. Sept verres. Charles sert. Il n’a rien dit depuis mardi.','verre','noir'],
+ ['narrateur','Sept bandeaux. Sept verres. Charles sert. Il n’a rien dit depuis mardi. … C’est mon préféré.','','','noir'],
  ['patron','Je sens… du bois. De l’ambition. Et une légère fin de contrat.'],
  ['toro','I taste victory. With notes of me.','','Je goûte la victoire. Avec des notes de moi.'],
  ['tecnico','Il arrive en bouche… il élimine la langue… Il est seul face à la glotte… Au fond ! Le gosier n’a rien vu venir !','Il arrive en bouche… il élimine la langue… IL EST SEUL FACE À LA GLOTTE… AU FOND ! LE GOSIER N’A RIEN VU VENIR !'],
+ ['debilo','Il a quel âge, l’vin ?'],
+ ['patron','Moi, tu me parles pas d’âge.'],
  ['debilo','Moi j’sens rien. J’l’ai bu par la paille du policier.'],
  ['policia','Bueno… Con razón. Mi mate sabe a pies.','','Bon… Je comprends mieux. Mon maté a un goût de pieds.'],
  ['fumadora','Le mien est chaud, rond, il glisse… Oh, pardon. C’est la main d’El Patrón.'],
  ['*','El Patrón ne bouge plus. Il a cassé son verre.','verre','patron'],
  ['patron','C’est une… dégustation… intéressante.'],
  ['roger','Pour ma part, j’y trouve une grande honnêteté. Presque… une pomme.'],
- ['debilo','J’ai une rime pour l’alcool ! Quand j’picole, j’perds la… boussole, j’parle à une… casserole, elle s’appelle… Nicole !'],
+ ['debilo','J’ai une rime pour l’alcool ! Yo, yo ! Quand j’picole, j’perds la… boussole, j’parle à une… casserole, elle s’appelle… Bernard !'],
  ['*','Charles pose la bouteille. Tout le monde lève son bandeau. Jus de pomme.','silence','large'],
  ['tecnico','Du jus de pomme ! Il nous a tous couchés avec un goûter d’anniversaire !','DU JUS DE POMME ! IL NOUS A TOUS COUCHÉS AVEC UN GOÛTER D’ANNIVERSAIRE !'],
  ['patron','Alors pourquoi je suis assis par terre ?'],
  ['policia','Charles… Usted es un genio. Entre dos chupitos, agua. Es la ley.','','Charles… Vous êtes un génie. Entre deux chupitos, de l’eau. C’est la loi.']],
  rep:[['Je le savais','Tu en as redemandé quatre fois.'],['Et l’eau ?','Un verre entre deux. Ordre du ministre.']]},
 {id:'fumadora',d:'2027-01-18T19:00',titre:'La leçon de danse',lieu:'Un bar fermé. Une seule lampe.',a:'ELLE CHERCHE UN CAVALIER.\nIl fait déjà chaud.',b:'Entrer dans la danse',f:'LA MUSIQUE S’ARRÊTE.\nPas ton cœur.',pas:[
- ['*','Une guitare. Une lampe. Une robe qui a l’air de savoir des choses.','guitare','fumadora'],
+ ['narrateur','Un bar fermé. Une guitare. Une robe qui a l’air de savoir des choses… Bon. Quelqu’un pourrait ouvrir une fenêtre ?','','','fumadora'],
  ['fumadora','Thomas devra danser avec moi. Une fois. Alors j’essaie d’abord la marchandise.'],
  ['patron','Je me porte volontaire. Pour le collectif.'],
  ['fumadora','Ta main ici, Patrón. L’autre… Non. Ça, c’est ton cigare.'],
@@ -117,17 +127,18 @@ const T=[
  ['toro','I last five hours. No break. No water.','','Je tiens cinq heures. Sans pause. Sans boire.'],
  ['fumadora','Pobrecito… Et en face, elle dort depuis combien de temps ?'],
  ['tecnico','Oh, le tacle… il l’a pris… Les deux pieds décollés ! À hauteur d’orgueil !','Oh, le tacle… il l’a pris… LES DEUX PIEDS DÉCOLLÉS ! À HAUTEUR D’ORGUEIL !'],
- ['debilo','À moi ! Un pas à gauche, un pas à droite, j’suis en… claquettes, j’te casse… la patte !'],
+ ['debilo','À moi ! Yo, yo ! Un pas à gauche, un pas à droite, j’ai mis mes… claquettes dans la… ratatouille !'],
  ['*','Un orteil a craqué. Personne ne sait à qui.','verre','debilo'],
- ['policia','Bueno… Yo solo bailo con la pelota. Nunca me pisó.','','Bon… Moi, je danse qu’avec le ballon. Il m’a jamais marché sur les pieds.'],
+ ['policia','Perdón, señora. Yo solo bailo con Antonella. En la cocina. Descalzos.','','Pardon, madame. Moi, je danse qu’avec Antonella. Dans la cuisine. Pieds nus.'],
+ ['*','La Fumadora baisse sa cigarette. Elle est éteinte. Elle l’a toujours été.','silence','fumadora',4600],
  ['fumadora','Et toi, Roger ? Tu mènes, ou tu te laisses faire ?'],
  ['roger','Madame… Je préfère accompagner. On profite mieux de la vue.'],
  ['*','Personne n’avait jamais vu La Fumadora rougir.','piano','fumadora'],
  ['fumadora','Et Thomas… Il va danser en pensant à une autre. Ay… C’est la seule chose qui me donne vraiment chaud.']],
  rep:[['J’ai pas dansé','Je sais. Je t’ai regardé ne pas danser.'],['Il fait chaud, non ?','Non, cariño. C’est toi.']]},
 {id:'clement',d:'2027-01-23T18:00',titre:'Le casting',lieu:'Studio de Clément. Lumière blanche.',a:'CASTING.\nOn cherche un Thomas.',b:'S’asseoir devant la caméra',f:'RÔLE ATTRIBUÉ.\nÀ un balai.',pas:[
- ['*','Clément filme. Une chaise vide. Une pancarte : « Qui jouera Thomas ? »','clic','large'],
- ['patron','Je suis Thomas. Je me marie. J’ai les mêmes statistiques, en mieux.'],
+ ['narrateur','Un studio. Une chaise vide. Une pancarte : qui jouera Thomas ? … J’avais proposé mon nom. On m’a dit qu’on ne me voyait pas dans le rôle.','','','large'],
+ ['patron','Je suis Thomas. Je me marie. J’ai les mêmes statistiques, en mieux. Je cours un peu moins.'],
  ['*','Il a gardé le costume, le cigare et les gardes du corps.','silence','patron'],
  ['toro','I am Thomas. But I win at the end.','','Je suis Thomas. Mais à la fin, je gagne.'],
  ['roger','Pardonnez-moi… À la fin, il se marie.'],
@@ -136,7 +147,7 @@ const T=[
  ['fumadora','Je peux faire Ambre ?'],
  ['*','Clément a fait tomber le téléphone. Puis lui-même.','verre','fumadora'],
  ['fumadora','Trop fort ? Je peux la faire… habillée en noir.'],
- ['debilo','Moi j’suis le meilleur Thomas ! J’dis : wesh, j’suis Thomas, j’aime le… chocolat, les… pyjamas, et ma… Citroën… Picasso !'],
+ ['debilo','Moi j’suis le meilleur Thomas ! J’dis : yo, yo, j’suis Thomas, j’aime le… chocolat, les… pyjamas, et ma tante… Monique !'],
  ['policia','Bueno… Cambié los nombres en los camarines. El Patrón hace de burro.','','Bon… J’ai changé les noms sur les loges. El Patrón joue l’âne.'],
  ['patron','Clément. Qui a le rôle ?'],
  ['*','Clément tourne l’écran. Il a choisi le balai. Avec un bandeau.','notif','noir'],
@@ -147,7 +158,7 @@ const T=[
  ['debilo','Écoutez, la famille ! Le son du mariage ! J’l’ai écris en deux heures, et encore, y avait la sieste !'],
  ['*','Beat. Le placard tremble. Un balai tombe.','beat','debilo'],
  ['debilo','Thomas, t’es mon as, t’as la classe, comme une… tasse ! Tu t’maries, c’est joli, comme un… kebab… frites !'],
- ['*','Silence dans le placard.','silence','large'],
+ ['*','Silence dans le placard. Même les balais se regardent.','silence','large',4200],
  ['patron','Le rap a changé. Avant, ça rimait.'],
  ['debilo','Merci, frère !'],
  ['tecnico','Comme une tasse ! Personne n’avait osé la tasse ! Il a ouvert son pied et le lave-vaisselle !','COMME UNE TASSE ! PERSONNE N’AVAIT OSÉ LA TASSE ! IL A OUVERT SON PIED ET LE LAVE-VAISSELLE !'],
@@ -157,10 +168,11 @@ const T=[
  ['*','Tous les boutons de la console montent tout seuls.','guitare','fumadora'],
  ['policia','Bueno… Once tipos me marcaron. Ninguno me hizo tanto daño.','','Bon… Onze types m’ont marqué. Aucun m’a fait aussi mal.'],
  ['patron','Nous en presserons un seul exemplaire. Pour limiter les dégâts.'],
- ['debilo','Trop tard ! J’en ai vendu huit cents à la douane. Y m’en ont repris. Pour les interrogatoires.']],
+ ['debilo','Trop tard ! J’en ai vendu huit cents à la douane. Y m’en ont repris. Pour les interrogatoires.'],
+ ['narrateur','Je tiens à préciser que je n’ai participé à cette chanson… d’aucune façon.','','','']],
  rep:[['C’est un tube','Oui. Bouché.'],['Plus jamais ça','Trop tard. Tu l’as dans la tête.']]},
 {id:'biz',d:'2027-02-01T19:00',titre:'La bague',lieu:'Arrière-boutique du Débilo.',a:'ALLIANCES EN GROS.\nTrois pour le prix de quatre.',b:'Demander à voir',f:'ELLE EST COINCÉE.\nFélicitations.',pas:[
- ['*','Une valise s’ouvre. Quatre cents alliances. Et une sardine.','clic','debilo'],
+ ['narrateur','Une valise s’ouvre. Quatre cents alliances… et une sardine. Retenez bien la sardine. Elle ne sert à rien.','','','debilo'],
  ['debilo','Pour Thomas, y a l’or, y a l’argent, et y a le… métal. Celle-là, elle est tellement vraie qu’elle fait vert.'],
  ['policia','Bueno… ¿Esto es de oro ?','','Bon… C’est de l’or, ça ?'],
  ['debilo','C’est d’or-igine inconnue, monsieur.'],
@@ -174,31 +186,38 @@ const T=[
  ['toro','Congratulations. I give it two weeks.','','Félicitations. Je leur donne deux semaines.'],
  ['roger','J’ai un chocolat pour les grandes occasions. Il faudra le couper en deux.'],
  ['patron','Nous ne commenterons pas notre vie privée. Et la boîte de nuit, c’est toi qui conduis… chéri.'],
+ ['*','El Patrón tire encore un peu sur la bague. Moins fort.','silence','patron',4400],
  ['debilo','Il a dit chéri ! C’est le J, c’est le S, j’ai trouvé ma… princesse !']],
  rep:[['Vive les mariés','El Débilo a pleuré. El Patrón aussi, mais autrement.'],['Du savon ?','Essayé. Maintenant il sent la lavande.']]},
 {id:'policia',d:'2027-02-05T19:00',titre:'Le contrôle',lieu:'Une route d’Aragon. 14 h 30.',a:'POLICÍA.\nCoupez le moteur. Et la musique.',b:'Baisser la vitre',f:'VOUS POUVEZ CIRCULER.\nPas trop vite.',pas:[
  ['*','Une voiture. Un sifflet. Un homme très calme aspire son maté.','mate','policia'],
- ['policia','Bueno… Papeles, permiso, seguro. Y la copa.','','Bon… Papiers, permis, assurance. Et la coupe.'],
- ['patron','Quelle coupe ?'],
- ['policia','La de las orejas grandes. En el maletero. ¿No ?','','Celle aux grandes oreilles. Dans le coffre. Non ?'],
+ ['policia','Bueno… Buenas tardes. ¿Van lejos ? Es para charlar un rato.','','Bon… Bonjour. Vous allez loin ? C’est pour causer un peu.'],
+ ['patron','Nous sommes attendus.'],
+ ['policia','Yo también te esperaba. En París. En el segundo palo.','','Moi aussi, je t’attendais. À Paris. Au deuxième poteau.'],
+ ['patron','Je ne cours pas. Je me rends disponible.'],
+ ['policia','Seis caviares te di. Tres adentro. Tres en la tribuna.','','Six caviars, je t’ai donnés. Trois au fond. Trois dans la tribune.'],
+ ['patron','Ça fait deux triplés. Pas content ?'],
+ ['debilo','Des triplés ?! … Avec Sara ?!'],
+ ['policia','Abrí el maletero. Busco una copa. De orejas grandes.','','Ouvre le coffre. Je cherche une coupe. Avec de grandes oreilles.'],
  ['patron','Il y a de l’écho. Je n’entends plus que d’une oreille. La petite.'],
  ['debilo','Monsieur l’agent, le permis, Thomas y m’a permis ! Et l’assurance, bah regardez-moi : j’suis super sûr de moi !'],
  ['*','El Patrón se croit malin. Il fixe El Policía par-dessus ses lunettes.','silence','patron'],
  ['policia','Qué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.'],
- ['*','Longue aspiration. Un vautour fait demi-tour.','mate','noir'],
+ ['*','Longue aspiration. Un vautour fait demi-tour.','mate','noir',4200],
  ['patron','Je… regardais le paysage. Il est derrière vous. Il est très bien coiffé.'],
  ['tecnico','Qué miras, bobo ! Le petit l’a laissé assis sur l’autoroute ! Avec le ticket de péage dans la bouche !','QUÉ MIRAS, BOBO ! LE PETIT L’A LAISSÉ ASSIS SUR L’AUTOROUTE ! AVEC LE TICKET DE PÉAGE DANS LA BOUCHE !'],
  ['patron','Stop. Toi tu me parles pas de la puce argentine.'],
  ['fumadora','Et moi, agent ? Vous ne me fouillez pas ? C’est dommage… Je n’ai rien à cacher. J’ai même un peu fait exprès.'],
- ['*','Le maté est vide. Il continue d’aspirer.','mate','policia'],
- ['policia','Circulen. Y no me miren tanto. Me da vergüenza.','','Circulez. Et me regardez pas comme ça. Ça me gêne.']],
+ ['*','El Policía cherche d’où vient la voix. Il cherche poliment.','mate','policia',3600],
+ ['policia','Perdón, señora. No la había visto. … Circulen. Y no me miren tanto. Me da vergüenza.','','Pardon, madame. Je vous avais pas vue. … Circulez. Et me regardez pas comme ça. Ça me gêne.'],
+ ['narrateur','Il m’a regardé, moi aussi. … Je suis invisible. Il m’a regardé quand même.','','','']],
  rep:[['J’ai rien fait','C’est ce que disait le coffre.'],['Qué miras ?','Mauvaise idée. Il a posé son maté.']]},
 {id:'match',d:'2027-02-08T19:00',titre:'La partie de Uno',lieu:'Table du cartel. Lumière basse.',a:'PARTIE CLANDESTINE.\nLa mise : la place à côté de Thomas.',b:'Tirer une carte',f:'UNO.\nPersonne ne l’a dit à temps.',pas:[
- ['*','Sept joueurs. De la fumée. Une lampe qui grince. Un paquet de Uno.','boum','large'],
+ ['narrateur','Sept joueurs. De la fumée. Une lampe qui grince… et un jeu autorisé à partir de sept ans. Ils n’ont pas l’âge.','','','large'],
  ['patron','Celui qui gagne monte à côté de Thomas. Celui qui perd monte à côté d’El Toro.'],
  ['*','Tout le monde joue soudain très sérieusement.','clic','toro'],
  ['toro','Do not worry. I never lose. The rules lose.','','Rassurez-vous. Je ne perds jamais. C’est le règlement qui perd.'],
- ['debilo','Plus quatre en Y ! Allez pioche, mon p’tit… mioche, dans ta… sacoche… y a une… brioche !'],
+ ['debilo','Plus quatre en Y ! Yo, yo ! Pioche, pioche, mon p’tit… mioche, y a un poisson dans ta… valise !'],
  ['patron','Pas content.'],
  ['tecnico','Aïe, aïe, aïe… il retrousse la manche… Il pose un ! Deux ! Trois plus quatre !','Aïe, aïe, aïe… il retrousse la manche… IL POSE UN ! DEUX ! TROIS PLUS QUATRE !'],
  ['patron','Triplé.'],
@@ -212,7 +231,7 @@ const T=[
  ['roger','Pardonnez-moi… Je crois que j’ai gagné. Il y a un petit moment. Je n’osais pas vous interrompre.']],
  rep:[['+4','Tu es quelqu’un de dangereux.'],['J’ai triché','El Policía le savait. Il regardait ton jeu.']]},
 {id:'toro',d:'2027-02-12T19:00',titre:'La méditation',lieu:'Une salle blanche. 4 h 30 du matin.',a:'RESPIREZ.\nIl vous regarde respirer.',b:'Fermer les yeux',f:'SÉANCE TERMINÉE.\nIl a gagné à la relaxation.',pas:[
- ['*','Sept tapis. Une bougie. El Toro est assis plus haut que les autres.','poc','toro'],
+ ['narrateur','Quatre heures trente du matin. Sept tapis. Une bougie. Et lui, plus haut que les autres. … Je n’ai pas signé pour cet horaire.','','','toro'],
  ['toro','Close your eyes. Feel your weakness. Merci. Now look at mine : nothing.','','Fermez les yeux. Sentez votre faiblesse. Merci. Maintenant, regardez la mienne : rien.'],
  ['patron','Je visualise un objectif. Il est grand. Il brille. Il a deux… Bref. J’ai une crampe.'],
  ['toro','Today, we free Thomas from three poisons : the gluten, the fear… and Roger.','','Aujourd’hui, on libère Thomas de trois poisons : le gluten, la peur… et Roger.'],
@@ -226,10 +245,12 @@ const T=[
  ['policia','Bueno… Yo medito antes del tiro libre. Dos segundos. Después, gol.','','Bon… Moi, je médite avant le coup franc. Deux secondes. Après, y a but.'],
  ['*','Il expire enfin. La bougie se rallume.','pschit','noir'],
  ['toro','New world record.','','Nouveau record du monde.'],
- ['roger','Félicitations. Thomas s’est endormi à la deuxième phrase. Il souriait.']],
+ ['roger','Félicitations. Thomas s’est endormi à la deuxième phrase. Il souriait.'],
+ ['*','Ils sortent sur la pointe des pieds. El Toro reste. Il compte les tapis vides.','silence','toro',4800],
+ ['toro','Six. … It is a good score.','','Six. … C’est un bon score.']],
  rep:[['Je suis zen','Il est plus zen que toi. Il l’a mesuré.'],['J’ai dormi','Tout le monde a dormi. C’était le meilleur moment.']]},
 {id:'roger',d:'2027-02-19T19:00',titre:'La cravate',lieu:'Chez le tailleur. 11 h 00 min 00 s.',a:'LEÇON D’ÉLÉGANCE.\nPrière d’essuyer ses claquettes.',b:'Se tenir droit',f:'LA LEÇON EST FINIE.\nVotre nœud est très bien comme ça.',pas:[
- ['*','Un miroir. Une cravate. Señor Roger. Quelque part, un violon se recoiffe.','piano','roger'],
+ ['narrateur','Onze heures. Zéro minute. Zéro seconde. Señor Roger. … Pardon. Je baisse la voix.','','','roger'],
  ['roger','Une cravate, c’est comme un mariage. Si on serre trop fort, plus personne ne respire.'],
  ['patron','Moi, je les achète déjà nouées. Déjà photographiées. Déjà commentées.'],
  ['toro','My tie is tighter. Longer. And it won more.','','La mienne est plus serrée. Plus longue. Et elle a gagné plus.'],
@@ -243,8 +264,8 @@ const T=[
  ['roger','Madame… Permettez que j’ouvre une fenêtre.'],
  ['policia','Bueno… ¿Y Thomas ? ¿Sabe hacerse el nudo ?','','Bon… Et Thomas ? Il sait faire son nœud ?'],
  ['roger','Pas du tout. Ambre le lui fera. Il baissera les yeux, elle sourira… et ce sera le plus beau moment de la journée.'],
- ['*','El Patrón regarde par la fenêtre. Il y a de la poussière. Dans les deux yeux.','silence','patron'],
- ['patron','Le nœud a changé.']],
+ ['*','El Patrón regarde par la fenêtre. Il y a de la poussière. Dans les deux yeux.','silence','patron',4600],
+ ['patron','C’est le tailleur. Il coupe des oignons.']],
  rep:[['Et le mien ?','Il a du caractère. Beaucoup.'],['Je mets des baskets','Volontiers. Mais propres.']]},
 {id:'alerte',d:'2027-02-24T19:00',titre:'Le mauvais groupe',lieu:'Villa de Madrid. 19 h 02.',a:'MESSAGE ENVOYÉ.\nAu mauvais groupe.',b:'Regarder quand même',f:'THOMAS A LU.\nThomas a rien compris.',pas:[
  ['*','Un « ding ». Puis un silence de fin du monde.','notif','noir'],
@@ -258,19 +279,22 @@ const T=[
  ['roger','Ou bien… nous pourrions simplement écrire : Pardon, erreur.','Ou bien… nous pourrions simplement écrire : « Pardon, erreur ».'],
  ['*','Tout le monde trouve ça brutal.','silence','roger'],
  ['policia','Bueno… Está escribiendo.','','Bon… Il est en train d’écrire.'],
- ['*','Trois petits points. Ils durent une saison entière.','poc','thomas'],
+ ['narrateur','Trois petits points… Ils durent une saison entière. … Je n’aime pas ça. Je n’aime pas ça du tout.','','','thomas'],
  ['debilo','Il a répondu ! C’est quoi ce PowerPoint ? Encore l’anniversaire de Chantal ?','Il a répondu ! « C’est quoi ce PowerPoint ? Encore l’anniversaire de Chantal ? »'],
  ['patron','Qui est Chantal ?'],
  ['debilo','J’sais pas, mais j’ai mis : oui. Et j’ai mis : apporte des chips.'],
  ['patron','Le renseignement a changé. Il s’appelle Chantal.']],
  rep:[['Ouf','Ne dis plus jamais ouf. Ça porte malheur.'],['C’est qui, Chantal ?','Personne ne le sait. Même pas Chantal.']]},
 {id:'tous',d:'2027-02-25T18:00',titre:'La veille',lieu:'Un parking. Deux voitures. Le soleil descend.',a:'DERNIÈRE SÉANCE.\nToute la troupe est là.',b:'Monter en voiture',f:'',pas:[
- ['*','Deux voitures. Un soleil énorme. Sept ombres marchent au ralenti.','guitare','large'],
+ ['narrateur','Deux voitures. Un soleil énorme. Sept ombres, au ralenti… Retenez bien cette image. Demain, ils seront ridicules.','','','large'],
  ['*','El Débilo aussi. Mais à côté. Il a perdu une claquette.','scooter','debilo'],
  ['patron','Écoute… Demain, c’est la finale. J’ai dit finale. Et je n’ai même pas tremblé.'],
  ['*','Sa main tremble. À son doigt, la bague est toujours coincée.','silence','patron'],
  ['debilo','T’inquiète, chéri. J’suis là.'],
  ['policia','Bueno… Mañana voy con ustedes. Dejé Vice City para arrestar al Patrón. Lo arresto el lunes.','','Bon… Demain, je viens avec vous. J’ai quitté Vice City pour arrêter El Patrón. Je l’arrêterai lundi.'],
+ ['patron','Tu disais déjà ça à Paris.'],
+ ['policia','En París te daba la pelota. Mañana te doy una mano.','','À Paris, je te donnais le ballon. Demain, je te donne un coup de main.'],
+ ['*','El Patrón remet ses lunettes noires. Le soleil est déjà couché.','silence','patron',4400],
  ['tecnico','Le petit vient avec nous… Le petit vient avec nous ! Enterrez-moi ici ! Non, là, près du coffre !','Le petit vient avec nous… LE PETIT VIENT AVEC NOUS ! ENTERREZ-MOI ICI ! NON, LÀ, PRÈS DU COFFRE !'],
  ['toro','I will be the best guest. I will also be the best man. And the best car.','','Je serai le meilleur invité. Et le meilleur témoin. Et la meilleure voiture.'],
  ['fumadora','Thomas, ce soir, il dort contre elle. Demain, il danse avec moi. Et dimanche… il rentre en courant. C’est comme ça que je les aime.'],
@@ -281,6 +305,9 @@ const T=[
  ['patron','…comme une tasse.'],
  ['*','El Patrón a chanté. Il niera.','silence','patron'],
  ['patron','Carte d’identité. Chargeur. Et pas un mot à Thomas.'],
+ ['debilo','Frère… Si ça commence demain… ça finit quand ?'],
+ ['*','Sept ombres regardent leurs chaussures. Même El Toro ne compte plus.','silence','large',5600],
+ ['patron','… On roulera doucement.'],
  ['*','Les phares s’allument. Un par un.','moteur','noir'],
  ['patron','Demain, Saragosse.']],
  rep:[['On est prêts','Non. Mais on y va.'],['J’ai pas fait mon sac','Il te reste une nuit. Cours.']]}
@@ -466,13 +493,13 @@ function jouer(t,apercu){
       if(p[0]==='*'){
         /* Gag muet : on lit, on regarde, personne ne parle. */
         cad.classList.add('did');nom.textContent='';dire(p[1],'did');visage(p[3]);
-        await attendre(Math.max(1900,p[1].length*52,bruit(p[2])+250));if(n!==tour)return;continue;
+        await attendre(Math.max(1900,p[1].length*52,bruit(p[2])+250,p[4]||0));if(n!==tour)return;continue;
       }
       const [v,dit]=p,ecrit=p[2]||dit,trad=p[3]||'';
       /* Une phrase pas prête en 4 s passe en texte seul : la scène ne se bloque jamais. */
       const url=voix?await Promise.race([son(v,dit),attendre(4000)]):null;if(n!==tour)return;
       const cri=/[A-ZÀ-Ý]{3,} [A-ZÀ-Ý ’,]{3,}/.test(ecrit);
-      cad.classList.remove('did');nom.textContent='● '+QUI[v].n.toUpperCase();nom.style.color=QUI[v].c;dire(ecrit,cri?'cri':'');if(trad)tx.append(el('small',null,propre(trad)));visage(v,cri);
+      cad.classList.remove('did');nom.textContent='● '+QUI[v].n.toUpperCase();nom.style.color=QUI[v].c;dire(ecrit,cri?'cri':'');if(trad)tx.append(el('small',null,propre(trad)));if(v!=='narrateur')visage(v,cri);else if(p[4])visage(p[4]);
       const ok=url&&await parler(url);if(n!==tour)return;
       const apres=t.pas[i+1];await attendre(ok?(apres&&apres[0]==='*'?420:180):Math.max(1900,(ecrit.length+trad.length)*58));if(n!==tour)return;
     }
@@ -489,7 +516,7 @@ function jouer(t,apercu){
       boutons(...bout)})));
   }
   brouille();dire(t.a);boutons(btn('go',t.b,lancer),btn('li2','Plus tard',fermer));
-  d.showModal();preparer(t);new Set([...t.pas.map(p=>p[0]==='*'?p[3]:p[0]),'large']).forEach(k=>{const p=QUI[k];if(p)new Image().src=p.i});
+  d.showModal();preparer(t);new Set([...t.pas.map(p=>p[0]==='*'?p[3]:p[0]==='narrateur'?p[4]:p[0]),'large']).forEach(k=>{const p=QUI[k];if(p)new Image().src=p.i});
 }
 
 /* ---- Bandeau d'appel ---- */
