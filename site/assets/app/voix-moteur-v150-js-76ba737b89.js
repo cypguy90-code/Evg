@@ -293,7 +293,7 @@ async function vocoder(blob){
 }
 
 /* ---- Débit propre à chaque voix, sans changer la hauteur ---- */
-var DEBIT={patron:.97,tecnico:1.07,debilo:1.12,policia:.96,roger:.98,fumadora:.96,toro:1,narrateur:1.04};
+var DEBIT={patron:.97,tecnico:1.07,debilo:1.12,policia:.96,roger:.98,fumadora:.96,toro:1,narrateur:1};
 function debit(a,id){try{a.preservesPitch=a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=DEBIT[id]||1}catch(e){}}
 
 /* ---- File d'attente ---- */
