@@ -36,6 +36,13 @@ repliques:[
 {e:'notif reussite',t:"El Patrón dice que es el mejor. Está bien. Hace falta un segundo. Un deuxième."},
 {e:'federer',t:"¿Querés ver a Roger, Thomas? Sé dónde toma su café. Tranquilo. Peinate un poco."},
 {e:'federer',t:"Bueno… Ya van veinticinco. Podés hablar, El Toro. … ¿Terminaste? D’accord. No escuché nada."},
+{e:'apero',t:"Las patatas bravas, c’est bien… Bon, c’est pas une milanesa ou un asado, quoi."},
+{e:'reussite',t:"Bravo, Thomas. Es lindo. Maman aurait mis plus de fromage."},
+{e:'echec',t:"No pasa nada. Une milanesa aussi, ça tombe. On la ramasse, on dit rien."},
+{e:'sortie',t:"La basílica, c’est grand. C’est joli. Ça sent pas la milanesa, mais c’est joli."},
+{e:'federer',t:"Vingt-quatre titres, El Toro. Sí. Et ta maman, elle fait quoi le dimanche ?"},
+{e:'notif',t:"Ambre, tu la gardes. Des femmes comme ça, y en a pas deux. Comme la milanesa de maman."},
+{e:'pause',t:"La Fumadora ? No la vi. Antonella m’appelait."},
 {e:'lendemain',t:"Buenos días. Despacito. Tu cabeza está mal estacionada. En doble fila."},
 {e:'fin',t:"Estuvo lindo, Thomas. Volvé tranquilo. Saludos a Ambre. … No lloro. Es la radio que pierde agua."}
 ]});
