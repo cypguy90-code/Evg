@@ -10,7 +10,7 @@
  V131 : « Le café » est sur l'accueil (evgLeCafe), la bande-annonce précédente dans le menu (evgBandeAnnonce). */
 (()=>{
 const FILMS=[
-  {id:'baCarte',accueil:1,titre:'Les 8 tocards',nom:'le film',video:'/films/les-8-tocards-v3.mp4',mo:28,hd:'/films/les-8-tocards-v3-hd.mp4',hdMo:121,duree:'11 min 42',image:'/assets/film-8-tocards-v152.webp'},
+  {id:'baCarte',accueil:1,titre:'Les 8 tocards',nom:'le film',video:'/films/les-8-tocards-v4.mp4',mo:30,hd:'/films/les-8-tocards-v4-hd.mp4',hdMo:127,duree:'14 min 24',image:'/assets/film-8-tocards-v152.webp'},
   {titre:'Le café',nom:'le film',video:'/assets/bande-annonce-cafe-v146.mp4',mo:12,duree:'2 min 23',image:'/assets/bande-annonce-cafe-v144.webp'},
   {titre:'La bande-annonce',nom:'la bande-annonce',video:'/assets/bande-annonce-v11.mp4',mo:11,duree:'2 min 07',image:'/assets/affiche-groupe-v145.webp'}
 ];
