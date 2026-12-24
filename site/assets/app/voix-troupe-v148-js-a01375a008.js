@@ -8,7 +8,7 @@
 if(!window.EVG_VOIX)return;
 var BOBO="Qué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.";
 EVG_VOIX.module({
-id:'policia',nom:'El Policía',icone:'👮',c1:'#6db3ff',c2:'#12305e',titre:'El Diez. Timide, gaucher, farceur',
+id:'policia',nom:'El Policía',icone:'👮',c1:'#6db3ff',c2:'#12305e',titre:'El Diez. Zéro show, un maté, trois dixièmes',
 repliques:[
 {e:'pause defi',t:BOBO},
 {e:'accueil',t:"Bueno… Me dicen El Diez. No es la nota. Es la camiseta. Le maillot."},
@@ -33,7 +33,7 @@ repliques:[
 {e:'notif',t:"La copa en el coffre… Ah. Todavía no. La próxima, Patrón."},
 {e:'notif accueil',t:"La pelota no se mancha. Tu camisa, sí. Cambiate. Ta chemise, amigo."},
 {e:'notif sortie',t:"Dejé Vice City y a Antonella solo para venir a joderte, Patrón. … Entonces… Los papeles."},
-{e:'notif reussite',t:"El Patrón dice que es el mejor. Está bien. Hace falta un segundo. Un deuxième."},
+{e:'notif reussite',t:"El Patrón dice que es el mejor. Está bien. Yo no discuto. Je bois mon maté."},
 {e:'federer',t:"¿Querés ver a Roger, Thomas? Sé dónde toma su café. Tranquilo. Peinate un poco."},
 {e:'federer',t:"Bueno… Ya van veinticinco. Podés hablar, El Toro. … ¿Terminaste? D’accord. No escuché nada."},
 {e:'apero',t:"Las patatas bravas, c’est bien… Bon, c’est pas une milanesa ou un asado, quoi."},

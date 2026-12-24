@@ -47,7 +47,7 @@ const T=[
  ['fumadora','Et moi, je fais la Vierge.'],
  ['*','Un très long silence. L’auréole prend feu.','silence','fumadora'],
  ['fumadora','Quoi ? C’est un rôle de composition.'],
- ['policia','Bueno… ¿Oro ? En casa tengo ocho. Pelotas. ¿Y este, de dónde sale ?','','Bon… De l’or ? J’en ai huit, chez moi. Des ballons. Et celui-là, il sort d’où ?'],
+ ['policia','Bueno… ¿Oro ? Tengo ocho pelotas así. Traban la puerta. ¿Y este, de dónde sale ?','','Bon… De l’or ? J’ai huit ballons comme ça. Ils calent la porte. Et celui-là, il sort d’où ?'],
  ['patron','C’est de l’encens. Pour la mise en scène.'],
  ['roger','Et dans le berceau ? Qui avons-nous mis ?'],
  ['*','Dans le berceau : une photo de Thomas. Avec un petit bandeau.','notif','thomas'],
@@ -191,7 +191,7 @@ const T=[
  ['patron','Stop. Toi tu me parles pas de la puce argentine.'],
  ['fumadora','Et moi, agent ? Vous ne me fouillez pas ? C’est dommage… Je n’ai rien à cacher. J’ai même un peu fait exprès.'],
  ['*','Le maté est vide. Il continue d’aspirer.','mate','policia'],
- ['policia','Circulen. A los once años, ya los habría gambeteado a todos. Caminando.','','Circulez. À onze ans, je vous aurais déjà tous dribblés. En marchant.']],
+ ['policia','Circulen. Y no me miren tanto. Me da vergüenza.','','Circulez. Et me regardez pas comme ça. Ça me gêne.']],
  rep:[['J’ai rien fait','C’est ce que disait le coffre.'],['Qué miras ?','Mauvaise idée. Il a posé son maté.']]},
 {id:'match',d:'2027-02-08T19:00',titre:'La partie de Uno',lieu:'Table du cartel. Lumière basse.',a:'PARTIE CLANDESTINE.\nLa mise : la place à côté de Thomas.',b:'Tirer une carte',f:'UNO.\nPersonne ne l’a dit à temps.',pas:[
  ['*','Sept joueurs. De la fumée. Une lampe qui grince. Un paquet de Uno.','boum','large'],
