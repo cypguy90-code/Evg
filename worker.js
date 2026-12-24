@@ -18,7 +18,8 @@ Object.assign(VOICES, {
 });
 const MAX = 600;
 const AUDIO = { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" };
-// Clé de cache serveur : une même phrase dite par la même voix n'est générée qu'une fois par centre Cloudflare.
+// Clé de cache : une même phrase dite par la même voix n'est générée qu'une fois.
+// Cache du centre Cloudflare d'abord, puis KV « SONS », commun à tous (la génération peut prendre 16 s).
 async function cacheKey(request, voice, text) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(voice + "\n" + text));
   const hex = [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -42,13 +43,23 @@ async function tts(request, env, ctx) {
     const hit = await store.match(k);
     if (hit) return new Response(hit.body, { status: 200, headers: AUDIO });
   } catch { store = null; }
-  let r = null;
+  const nom = k && k.url.split("/").pop();
+  if (nom && env.SONS) try {
+    const garde = await env.SONS.get(nom, "arrayBuffer");
+    if (garde && garde.byteLength) {
+      if (store) ctx.waitUntil(store.put(k, new Response(garde, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=7776000" } })).catch(() => {}));
+      return new Response(garde, { status: 200, headers: { ...AUDIO, "X-Voix": "kv" } });
+    }
+  } catch {}
+  let r = null, essais = "";
   for (const model of ["s3-pro-free", "s2.1-pro-free"]) {
+    const debut = Date.now();
     r = await fetch("https://api.fish.audio/v1/tts", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", model },
       body: JSON.stringify({ text, reference_id: voice, format: "mp3" }),
     });
+    essais += `${model}:${r.status}:${Date.now() - debut}ms `;
     if (r.ok || r.status === 401 || r.status === 403) break;
   }
   if (!r.ok) return new Response(await r.text(), { status: r.status });
@@ -57,7 +68,8 @@ async function tts(request, env, ctx) {
     const copy = new Response(audio, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=7776000" } });
     ctx.waitUntil(store.put(k, copy).catch(() => {}));
   }
-  return new Response(audio, { status: 200, headers: AUDIO });
+  if (nom && env.SONS && audio.byteLength) ctx.waitUntil(env.SONS.put(nom, audio).catch(() => {}));
+  return new Response(audio, { status: 200, headers: { ...AUDIO, "X-Voix": essais.trim() } });
 }
 // Safari (iPhone) ne lit une vidéo que si le serveur répond par morceaux, ce que les fichiers statiques ne font pas.
 async function video(request, env) {
