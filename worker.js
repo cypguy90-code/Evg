@@ -9,6 +9,7 @@ const VOICES = {
   roger: "bc8a7f6efa82493ba54eb68d92b10b70",
   fumadora: "8fd85428102b407d837af305ce8cd6c3",
   toro: "2c9f9216619b4657b48843840c0ca76e",
+  narrateur: "045017eac4724d89970cc0dd089afcd3", // voix off, invisible à l'écran
 };
 // Clés de la bible des personnages, acceptées aussi.
 Object.assign(VOICES, {
