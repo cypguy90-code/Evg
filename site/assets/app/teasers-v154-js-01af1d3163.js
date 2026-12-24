@@ -477,7 +477,7 @@ function jouer(t,apercu){
   const boutons=(...l)=>bs.replaceChildren(...l);
   const attendre=ms=>new Promise(r=>{h=setTimeout(r,ms)});
   /* Débit posé, sans changer le timbre : les voix brutes parlent trop vite. */
-  const DEBIT={narrateur:.87,patron:.86,policia:.84,fumadora:.88,roger:.92,debilo:.92,tecnico:.95,toro:.95};
+  const DEBIT={narrateur:.75,patron:.74,policia:.72,fumadora:.76,roger:.78,debilo:.79,tecnico:.81,toro:.81};
   function parler(url,v){return new Promise(r=>{au.preservesPitch=au.webkitPreservesPitch=true;au.defaultPlaybackRate=DEBIT[v]||1;au.onended=()=>r(true);au.onerror=()=>r(false);au.onpause=()=>{if(!au.ended)r(false)};au.src=url;au.playbackRate=au.defaultPlaybackRate;au.play().catch(()=>r(false))})}
   async function lancer(){
     const n=++tour;au.onended=au.onerror=au.onpause=null;voir(t.id);enCours=true;
