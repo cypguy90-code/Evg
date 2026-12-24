@@ -7,7 +7,7 @@
     "directory": "./site",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/.netlify/*", "/assets/bande-annonce*", "/assets/intro.mp4"]
+    "run_worker_first": ["/api/*", "/.netlify/*", "/films/*", "/assets/bande-annonce*", "/assets/intro.mp4"]
   },
   "observability": { "enabled": true },
   "kv_namespaces": [{ "binding": "PUSH", "id": "c18b90c3c27d4fbb95d04cbd06550d1f" }, { "binding": "SONS", "id": "1f646704caee4950b61db9bad44d1898" }],

@@ -98,11 +98,53 @@ async function video(request, env) {
   headers.set("Content-Length", String(fin - debut + 1));
   return new Response(octets.slice(debut, fin + 1), { status: 206, headers });
 }
+// Longs films : Cloudflare refuse les fichiers de plus de 25 Mio, ils sont donc découpés dans site/assets/films/
+// (morceaux de PART octets, nommés 00.bin, 01.bin…) et recollés ici, à la volée.
+const PART = 4 * 1024 * 1024;
+const FILMS = {
+  "les-8-tocards-v3": 27763304,
+  "les-8-tocards-v3-hd": 120931342,
+};
+async function film(request, env, ctx) {
+  const url = new URL(request.url);
+  const nom = url.pathname.slice("/films/".length).replace(/\.mp4$/, "");
+  if (!Object.hasOwn(FILMS, nom)) return new Response("Film introuvable", { status: 404 });
+  const n = FILMS[nom];
+  const headers = new Headers({ "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=31536000, immutable" });
+  let debut = 0, fin = n - 1, status = 200;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") || "");
+  if (m && (m[1] || m[2])) {
+    debut = m[1] ? +m[1] : Math.max(0, n - +m[2]);
+    fin = m[1] && m[2] ? Math.min(+m[2], n - 1) : n - 1;
+    if (debut >= n || debut > fin) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${n}` } });
+    headers.set("Content-Range", `bytes ${debut}-${fin}/${n}`);
+    status = 206;
+  }
+  headers.set("Content-Length", String(fin - debut + 1));
+  if (request.method === "HEAD") return new Response(null, { status, headers });
+  const { readable, writable } = new FixedLengthStream(fin - debut + 1);
+  ctx.waitUntil((async () => {
+    for (let i = Math.floor(debut / PART); i * PART <= fin; i++) {
+      const r = await env.ASSETS.fetch(new URL(`/assets/films/${nom}/${String(i).padStart(2, "0")}.bin`, url));
+      if (!r.ok) throw new Error(`morceau ${i} : ${r.status}`);
+      const a = Math.max(debut - i * PART, 0), b = Math.min(fin - i * PART + 1, PART);
+      if (a === 0 && (b === PART || fin === n - 1)) await r.body.pipeTo(writable, { preventClose: true });
+      else {
+        const w = writable.getWriter();
+        await w.write(new Uint8Array(await r.arrayBuffer(), a, b - a));
+        w.releaseLock();
+      }
+    }
+    await writable.close();
+  })().catch((e) => writable.abort(e).catch(() => {}))); // lecture interrompue par le téléphone : normal
+  return new Response(readable, { status, headers });
+}
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/fish-tts" || url.pathname === "/.netlify/functions/fish-tts") return tts(request, env, ctx);
     if (url.pathname.startsWith("/api/push/")) return push(request, env);
+    if (url.pathname.startsWith("/films/")) return film(request, env, ctx);
     if (/\.mp4$/.test(new URL(request.url).pathname) && request.headers.has("Range")) return video(request, env);
     return env.ASSETS.fetch(request);
   },
