@@ -17,6 +17,7 @@ Object.assign(VOICES, {
   senor_roger: VOICES.roger, la_fumadora: VOICES.fumadora, el_toro: VOICES.toro,
 });
 const MAX = 600;
+const GARDE = { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=7776000", "X-Kv": "1" };
 const AUDIO = { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" };
 // Clé de cache : une même phrase dite par la même voix n'est générée qu'une fois.
 // Cache du centre Cloudflare d'abord, puis KV « SONS », commun à tous (la génération peut prendre 16 s).
@@ -41,13 +42,21 @@ async function tts(request, env, ctx) {
     store = caches.default;
     k = await cacheKey(request, voice, text);
     const hit = await store.match(k);
-    if (hit) return new Response(hit.body, { status: 200, headers: AUDIO });
+    if (hit) {
+      // Son d'avant le KV : on l'y range au passage, pour les autres centres.
+      if (env.SONS && !hit.headers.has("X-Kv")) {
+        const b = await hit.arrayBuffer();
+        ctx.waitUntil(env.SONS.put(k.url.split("/").pop(), b).then(() => store.put(k, new Response(b, { headers: GARDE }))).catch(() => {}));
+        return new Response(b, { status: 200, headers: { ...AUDIO, "X-Voix": "range" } });
+      }
+      return new Response(hit.body, { status: 200, headers: { ...AUDIO, "X-Voix": "cache" } });
+    }
   } catch { store = null; }
   const nom = k && k.url.split("/").pop();
   if (nom && env.SONS) try {
     const garde = await env.SONS.get(nom, "arrayBuffer");
     if (garde && garde.byteLength) {
-      if (store) ctx.waitUntil(store.put(k, new Response(garde, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=7776000" } })).catch(() => {}));
+      if (store) ctx.waitUntil(store.put(k, new Response(garde, { headers: GARDE })).catch(() => {}));
       return new Response(garde, { status: 200, headers: { ...AUDIO, "X-Voix": "kv" } });
     }
   } catch {}
@@ -64,11 +73,11 @@ async function tts(request, env, ctx) {
   }
   if (!r.ok) return new Response(await r.text(), { status: r.status });
   const audio = await r.arrayBuffer();
-  if (store && audio.byteLength) {
-    const copy = new Response(audio, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=7776000" } });
-    ctx.waitUntil(store.put(k, copy).catch(() => {}));
-  }
-  if (nom && env.SONS && audio.byteLength) ctx.waitUntil(env.SONS.put(nom, audio).catch(() => {}));
+  if (audio.byteLength) ctx.waitUntil((async () => {
+    let garde = false;
+    if (nom && env.SONS) garde = await env.SONS.put(nom, audio).then(() => true, () => false);
+    if (store) await store.put(k, new Response(audio, { headers: garde ? GARDE : { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=7776000" } })).catch(() => {});
+  })());
   return new Response(audio, { status: 200, headers: { ...AUDIO, "X-Voix": essais.trim() } });
 }
 // Safari (iPhone) ne lit une vidéo que si le serveur répond par morceaux, ce que les fichiers statiques ne font pas.
