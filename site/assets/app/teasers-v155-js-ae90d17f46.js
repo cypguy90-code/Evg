@@ -202,7 +202,7 @@ const T=[
  ['patron','Il y a de l’écho. Je n’entends plus que d’une oreille. La petite.'],
  ['debilo','Monsieur l’agent, le permis, Thomas y m’a permis ! Et l’assurance, bah regardez-moi : j’suis super sûr de moi !'],
  ['*','El Patrón se croit malin. Il fixe El Policía par-dessus ses lunettes.','silence','patron'],
- ['policia','Qué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.'],
+ ['policia','Qué miras, bobo ? Andá p’allá, bobo.'],
  ['*','Longue aspiration. Un vautour fait demi-tour.','mate','noir',4200],
  ['patron','Je… regardais le paysage. Il est derrière vous. Il est très bien coiffé.'],
  ['tecnico','Qué miras, bobo ! Le petit l’a laissé assis sur l’autoroute ! Avec le ticket de péage dans la bouche !','QUÉ MIRAS, BOBO ! LE PETIT L’A LAISSÉ ASSIS SUR L’AUTOROUTE ! AVEC LE TICKET DE PÉAGE DANS LA BOUCHE !'],
@@ -396,7 +396,7 @@ function friture(c,vive){
 
 /* ---- Voix : générée par le serveur, gardée sur le téléphone par le moteur des voix ---- */
 /* Prise contrôlée : la voix générée prononce mal cette phrase une fois sur deux. */
-const PRISE='/assets/voix/policia-que-miras-bobo-v114.mp3';
+const PRISE='/assets/voix/policia-que-miras-bobo-v155.mp3';
 const sons={};
 function son(v,t){
   const k=v+t;if(sons[k])return sons[k];
@@ -477,7 +477,7 @@ function jouer(t,apercu){
   const boutons=(...l)=>bs.replaceChildren(...l);
   const attendre=ms=>new Promise(r=>{h=setTimeout(r,ms)});
   /* Débit posé, sans changer le timbre : les voix brutes parlent trop vite. */
-  const DEBIT={narrateur:.75,patron:.74,policia:.72,fumadora:.76,roger:.78,debilo:.79,tecnico:.81,toro:.81};
+  const DEBIT={narrateur:.93,patron:.94,policia:.92,fumadora:.95,roger:.96,debilo:.96,tecnico:1,toro:1};
   function parler(url,v){return new Promise(r=>{au.preservesPitch=au.webkitPreservesPitch=true;au.defaultPlaybackRate=DEBIT[v]||1;au.onended=()=>r(true);au.onerror=()=>r(false);au.onpause=()=>{if(!au.ended)r(false)};au.src=url;au.playbackRate=au.defaultPlaybackRate;au.play().catch(()=>r(false))})}
   async function lancer(){
     const n=++tour;au.onended=au.onerror=au.onpause=null;voir(t.id);enCours=true;
@@ -503,7 +503,7 @@ function jouer(t,apercu){
       const cri=/[A-ZÀ-Ý]{3,} [A-ZÀ-Ý ’,]{3,}/.test(ecrit);
       cad.classList.remove('did');nom.textContent='● '+QUI[v].n.toUpperCase();nom.style.color=QUI[v].c;dire(ecrit,cri?'cri':'');if(trad)tx.append(el('small',null,propre(trad)));if(v!=='narrateur')visage(v,cri);else if(p[4])visage(p[4]);
       const ok=url&&await parler(url,v);if(n!==tour)return;
-      const apres=t.pas[i+1];await attendre(ok?(apres&&apres[0]==='*'?520:380):Math.max(1900,(ecrit.length+trad.length)*58));if(n!==tour)return;
+      const apres=t.pas[i+1];await attendre(ok?(apres&&apres[0]==='*'?600:470):Math.max(1900,(ecrit.length+trad.length)*58));if(n!==tour)return;
     }
     if(n===tour)chute();
   }

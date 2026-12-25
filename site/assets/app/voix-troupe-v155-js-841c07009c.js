@@ -6,7 +6,7 @@
    « Qué miras, bobo ? » n'est jamais une salutation : contrôles, provocations et regards insistants seulement. */
 (function(){
 if(!window.EVG_VOIX)return;
-var BOBO="Qué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.";
+var BOBO="Qué miras, bobo ? Andá p’allá, bobo.";
 EVG_VOIX.module({
 id:'policia',nom:'El Policía',icone:'👮',c1:'#6db3ff',c2:'#12305e',titre:'El Diez. Zéro show, un maté, trois dixièmes',
 repliques:[

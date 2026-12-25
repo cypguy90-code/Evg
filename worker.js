@@ -37,6 +37,11 @@ async function tts(request, env, ctx) {
     if (Object.hasOwn(VOICES, body.voice)) voice = VOICES[body.voice];
   } catch {}
   if (!text) return new Response("Texte vide", { status: 400 });
+  // Réplique phare d'El Policía : toujours la prise contrôlée, en espagnol, partout.
+  if (voice === VOICES.policia && /^\W*qu[eé] mir[aá]s,? bobo\W/i.test(text)) {
+    const p = await env.ASSETS.fetch(new URL("/assets/voix/policia-que-miras-bobo-v155.mp3", request.url));
+    if (p.ok) return new Response(p.body, { status: 200, headers: { ...AUDIO, "X-Voix": "prise" } });
+  }
   let store = null, k = null;
   try {
     store = caches.default;
