@@ -59,7 +59,7 @@ function erreur(s,m){
 /* Récupère la voix : cache du téléphone d'abord, serveur ensuite. Une même phrase n'est jamais demandée deux fois en même temps. */
 var vols={},secours={},surTel={},reseau=window.fetch;
 /* Prises gardées dans le site : la voix d'El Policía mâche parfois « Qué miras, bobo ? », celle-ci a été contrôlée. */
-var PRISES={"policia\nQué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.":'/assets/voix/policia-que-miras-bobo-v114.mp3'};
+var PRISES={"policia\nQué miras, bobo ? Andá p’allá, bobo.":'/assets/voix/policia-que-miras-bobo-v155.mp3'};
 /* Clés de la bible des personnages → clés d'ici. */
 var CLES={el_patron:'patron',el_tecnico:'tecnico',el_debilo:'debilo',el_policia:'policia',senor_roger:'roger',la_fumadora:'fumadora',el_toro:'toro'};
 /* El Toro a changé de voix le 23/12 : nouvelle boîte, l'ancien son est effacé des téléphones. */
@@ -76,7 +76,7 @@ async function chercher(m,text){
   try{cache=await caches.open(boiteCache(m.id));res=await cache.match(k);if(!res&&m.id==='patron')res=await cache.match('/__patron-cache/'+encodeURIComponent(text))}catch(e){}
   if(res){marquer(m.id,text);return res.blob()}
   if(secours[n])return secours[n];
-  var prise=PRISES[n]||m.id==='policia'&&/^\W*qu[eé] miras,? bobo\W+tu regardes quoi, idiot\W+anda p.all[aá]\W+passe ton chemin\W*$/i.test(text)&&'/assets/voix/policia-que-miras-bobo-v114.mp3';
+  var prise=PRISES[n]||m.id==='policia'&&/^\W*qu[eé] mir[aá]s,? bobo\W/i.test(text)&&'/assets/voix/policia-que-miras-bobo-v155.mp3';
   if(prise)try{var pr=await reseau.call(window,prise);if(pr.ok&&/audio/.test(pr.headers.get('content-type')||'')){var pb=await pr.blob();secours[n]=pb;if(cache)cache.put(k,new Response(pb,{headers:{'Content-Type':'audio/mpeg'}})).then(function(){marquer(m.id,text)},function(){});return pb}}catch(e){}
   if(!navigator.onLine)throw 'reseau';
   var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},45000);
@@ -632,7 +632,7 @@ var THEMES=[
 var IDEES={
   tecnico:['IL LUI A LAISSÉ LA CARTE DE VISITE ! AVEC LE NUMÉRO DE SA MÈRE !','Le toucher de velours… LA CARESSE ! Je pleure, et on n’a pas commencé !','Sortez les pyjamas ! ET UN PETIT POUR THOMAS !','Carton rouge pour celui qui boit de l’eau !','C’EST QUOI TON POSTE, THOMAS ? ARRIÈRE-BOUTEILLE GAUCHE !','La VAR confirme : THOMAS EST HORS-JEU DEPUIS L’APÉRO !','Ambre regarde le match ! TOUT LE MONDE DEBOUT, ET CEUX QUI PEUVENT PAS, ASSIS !'],
   debilo:['Yo, yo ! J’m’appelle Débilo, j’ai mangé un… radio !','Yo ! Thomas il est petit, comme un… mercredi !','J’suis pas bourré, c’est le sol qui… carotte !','Yo, yo ! Bleu bite, bleu bite, j’ai cassé mes… pommes de terre !','Qui a vu ma claquette ? Yo ! Elle est partie avec ma… moustache !','C’est qui Sara ? Elle a des gosses, et moi j’ai une… brosse ! Oh ! Ça rime !','Ambre, si t’entends ça, c’est pas moi, c’est mon… pois chiche !'],
-  policia:['Qué miras, bobo ? Tu regardes quoi, idiot ? Anda p’allá, passe ton chemin.','Bueno… Tranquilo. Los papeles, s’il te plaît.','¿Todo bien, Thomas? ¿Querés un mate?','Estás en dos plazas. Y sos uno solo. Bravo.','Dejá de llorar sobre mi placa, me la estás oxidando.'],
+  policia:['Qué miras, bobo ? Andá p’allá, bobo.','Bueno… Tranquilo. Los papeles, s’il te plaît.','¿Todo bien, Thomas? ¿Querés un mate?','Estás en dos plazas. Y sos uno solo. Bravo.','Dejá de llorar sobre mi placa, me la estás oxidando.'],
   roger:['Pardonnez-moi… Je voulais simplement prendre un café.','Vous êtes à l’heure, Thomas. Je suis troublé.','Volontiers. Un demi-verre. Le reste, en silence.','Un carré pour vous, un carré pour Ambre. Égalité.','Très joli geste. Un peu ambitieux, pour une olive.'],
   fumadora:['Tranquilo, cariño… Je ne mords pas. Pas tout de suite.','Tu rougis, Thomas… C’est la sangria, ou c’est moi ?','Ay… Qué calor… Quelqu’un a une fenêtre ? Ou une excuse ?','Bois de l’eau, pobrecito. Tu fumes, et c’est moi qui ai la cigarette.','Ambre a bon goût. Je sens que tu es encore chaud.'],
   toro:['Come on, whistle at me. I love it! Allez!','Your problem, Thomas, c’est le gluten. And you.','I respect you, beaucoup. From very far. From above.','See you at four thirty. I will be fresh. You will be en dessous of a table.','I am not arrogant. I am précis.']
