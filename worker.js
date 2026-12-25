@@ -107,7 +107,7 @@ async function video(request, env) {
 // (morceaux de PART octets, nommés 00.bin, 01.bin…) et recollés ici, à la volée.
 const PART = 4 * 1024 * 1024;
 const FILMS = {
-  "les-8-tocards-v6": 37397180, // lien de test, pas encore sur l'accueil
+  "les-8-tocards-v7": 40858228, // lien de test, pas encore sur l'accueil
   "les-8-tocards-v4": 30339517,
   "les-8-tocards-v4-hd": 127094834,
   "les-8-tocards-v3": 27763304,
